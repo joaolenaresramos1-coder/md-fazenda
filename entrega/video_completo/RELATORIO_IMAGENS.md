@@ -15,7 +15,7 @@ As tomadas têm em média 4 s, igual ao modelo.
 
 ## Quais itens têm imagem literal e quais têm imagem aproximada
 
-A Pexels (pela API) não funcionou, e o YouTube não é acessível daqui. As imagens vêm de duas fontes:
+Com a internet liberada, o download da Pexels voltou a funcionar; YouTube, Bilibili e Wikimedia bloqueiam este servidor. As imagens vêm de duas fontes:
 - clipes da Pexels já baixados antes;
 - clipes do **Mixkit**, que tem licença gratuita, inclusive para uso comercial, e dispensa atribuição.
 
@@ -23,34 +23,34 @@ Na tabela, **literal** quer dizer que a imagem mostra exatamente o que a fala di
 
 | # | Item | Imagem | O que aparece |
 |---|------|--------|---------------|
-| 1 | Arroz (Ásia) | **Literal** | Arrozais alagados, corte manual, debulha, colheitadeira de esteira, descarga no caminhão |
-| 2 | Lagostim (Louisiana) | Parcial | Barco nos alagados e lagostim cozido. **Falta** o barco com roda de metal esvaziando armadilhas |
-| 3 | Raiz de lótus (China) | Aproximada | Flores e tanques de lótus, gente na lama. **Falta** a colheita da raiz com mangueira |
-| 4 | Cana (Brasil) | Aproximada | Canavial e açúcar; a colheitadeira e o transbordo são de lavoura de grãos. **Falta** a colheitadeira de cana |
-| 5 | Juta | **Literal** | Feixes de juta na água, separação da fibra |
-| 6 | Café (Brasil) | Parcial | Colheita manual e grãos. **Falta** a colheitadeira de hastes vibratórias |
-| 7 | Chá (Quênia/Japão) | Parcial | Colhedores nas fileiras, encostas de chá. **Falta** a máquina japonesa |
-| 8 | Sal marinho (RN) | **Literal** | Salinas aéreas, montanhas de sal |
-| 9 | Açaí (Pará) | Aproximada | Floresta e rios amazônicos, palmeiras. **Falta** o peconheiro subindo |
-| 10 | Banana (Equador) | Parcial | Bananal, cachos, transporte. **Falta** o cabo aéreo nítido e a lavagem |
-| 11 | Arroz selvagem | Aproximada | Barcos a remo em lago, grãos de arroz. **Falta** a canoa com varetas |
-| 12 | Dendê | Aproximada | Palmeiras. **Falta** o corte do cacho com a vara |
-| 13 | Taro (Havaí) | Aproximada | Trabalho em campo alagado de lama |
-| 14 | Cacau | Parcial | Fruto aberto, sementes, chocolate |
-| 15 | Arroz-peixe | Aproximada | Peixes no tanque, pesca com rede, arrozais |
-| 16 | Pimenta-do-reino | **Literal** | Colheita na trepadeira, debulha, secagem |
-| 17 | Agrião | Aproximada | Folhas verdes, riachos, feira |
-| 18 | Borracha | Parcial | Seringal (fileiras de seringueiras). **Falta** a sangria noturna |
-| 19 | Baunilha | Parcial | Flor e favas de baunilha |
-| 20 | Sagu | Aproximada | Pântanos, mangue, floresta |
-| 21 | Coco | Parcial | Coqueiros, cachos de coco verde, cocos empilhados. **Falta** o escalador com laço nos pés |
-| 22 | Durian | Aproximada | Feira de frutas, paisagem tailandesa, porto chinês |
-| 23 | Mandioca | Aproximada | Colheita em campo, descascando raiz com faca |
-| 24 | Cúrcuma | Aproximada | Mapa da Índia por satélite, sacos de especiarias |
-| 25 | Castanha-do-pará | Aproximada | Floresta tropical, árvores gigantes, chuva |
+| 1 | Arroz (Ásia) | **Literal** | Arrozais alagados, corte manual, debulha, colheitadeira de esteira, descarga |
+| 2 | Lagostim (Louisiana) | **Quase literal** | Barco de motor com hélice no alagado, pesca com rede pequena, lagostim |
+| 3 | Raiz de lótus | Aproximada | Tanques de lótus, gente na lama (falta a raiz sendo puxada) |
+| 4 | Cana (Brasil) | Parcial | Colheitadeira com caminhão ao lado (lavoura de grãos), cana, moenda |
+| 5 | Juta | **Literal** | Feixes na água, separação da fibra |
+| 6 | Café (Brasil) | Parcial | Colheita manual, cafezais, cesto de grãos, secagem ao sol |
+| 7 | Chá | Parcial | Colhedores nas fileiras, plantações aéreas |
+| 8 | Sal marinho | **Literal** | Salinas, montanhas de sal |
+| 9 | Açaí | Aproximada | Homem na árvore colhendo, rio Amazonas, barcos |
+| 10 | Banana | Parcial | Bananal, cachos sendo carregados |
+| 11 | Arroz selvagem | **Quase literal** | Canoa no lago (vista de dentro), homem remando, grãos caindo |
+| 12 | Dendê | Aproximada | Palmeiras, corte com facão |
+| 13 | Taro (Havaí) | Parcial | Folha de taro, Havaí (Diamond Head), trabalho no campo |
+| 14 | Cacau | **Quase literal** | Fruto no pé, fruto aberto com polpa, secagem ao sol, chocolate |
+| 15 | Arroz-peixe | Parcial | Aéreo de pesca no campo, rede, peixes |
+| 16 | Pimenta-do-reino | **Literal** | Colheita, escada, peneira, secagem |
+| 17 | Agrião | Parcial | Colheita de folhas na horta, água de nascente |
+| 18 | Borracha | Parcial | Seringal (falta a sangria noturna) |
+| 19 | Baunilha | Parcial | Flor de orquídea, favas sendo cortadas, secagem |
+| 20 | Sagu | Aproximada | Pântanos e mangue aéreos, amido/grãos |
+| 21 | Coco | Parcial | Homem na árvore, cocos, corte da casca com facão |
+| 22 | Durian | Aproximada | Fruta espinhosa no pé (jaca), homens colhendo na árvore, porto chinês |
+| 23 | Mandioca | Parcial | Colheita de raiz no campo, descascando |
+| 24 | Cúrcuma | Aproximada | Cavando a terra, especiarias, pilão |
+| 25 | Castanha-do-pará | Parcial | Floresta, chão da floresta com frutos, rio |
 | 26 | Espinafre-d'água | Parcial | Mercado flutuante e barcos nos canais |
-| 27 | Palmito pupunha | Aproximada | Palmeiras, corte com faca |
-| 28 | Terraços de Ifugao | **Literal** | Terraços de arroz e colheita manual |
+| 27 | Palmito pupunha | Aproximada | Palmeiras, corte com facão |
+| 28 | Terraços de Ifugao | **Literal** | Terraços de arroz nas montanhas, colheita manual |
 
 **Para deixar 100% literal:** me mande clipes curtos, de 5 a 20 s (baixados do YouTube ou de onde você quiser), dos itens marcados como "Aproximada" ou "Falta". Eu troco as tomadas no ponto exato da fala e renderizo de novo. O plano de cenas já está pronto, então a troca é rápida.
 
