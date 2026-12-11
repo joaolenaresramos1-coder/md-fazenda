@@ -1,6 +1,6 @@
 # Campos Alagados: vídeo completo (16:28) com a sua narração
 
-**Arquivos:** `campos_alagados_completo.mp4` (versão leve, 92 MB, no GitHub) e `campos_alagados_completo_ALTA.mp4` (alta qualidade, 554 MB, só nesta sessão). É 1280x720, 30 fps, com áudio em -16 LUFS.
+**Arquivos:** `campos_alagados_completo.mp4` (versão leve, 92 MB, no GitHub) e `campos_alagados_completo_ALTA.mp4` (alta qualidade, ~400 MB, só nesta sessão). É 1280x720, 30 fps, com áudio em -16 LUFS.
 
 **Estrutura**, igual à dos vídeos modelo:
 - trailer de abertura com zoom aéreo;
