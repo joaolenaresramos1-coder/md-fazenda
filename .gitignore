@@ -4,3 +4,4 @@ __pycache__/
 
 # loops em 4K passam de 100 MB (limite do GitHub): ficam só na máquina/entregues à parte
 canal/video2/loops/*_4k.mp4
+canal/video2/rascunho/
