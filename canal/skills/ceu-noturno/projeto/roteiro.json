@@ -1,0 +1,353 @@
+[
+ {
+  "id": "h1",
+  "txt": "Cada estrela desse céu é código."
+ },
+ {
+  "id": "h2",
+  "txt": "Nada de desenho, nada de vídeo de IA, nada de banco de imagens.",
+  "tts": "Nada de desenho, nada de vídeo de inteligência artificial, nada de banco de imagens."
+ },
+ {
+  "id": "h3",
+  "txt": "Três mil estrelas, uma aurora, vaga-lumes, e um lago que reflete tudo."
+ },
+ {
+  "id": "h4",
+  "txt": "Quem escreveu cada linha foi o Claude Code. E eu vou te mostrar o método inteiro.",
+  "tts": "Quem escreveu cada linha foi o Clóde Côude. E eu vou te mostrar o método inteiro."
+ },
+ {
+  "id": "h5",
+  "txt": "Inclusive os erros reais que aconteceram no caminho. Um deles trocou a fonte de vários textos, sem dar nenhum aviso."
+ },
+ {
+  "id": "h6",
+  "txt": "E no final, tudo o que foi usado vai de graça na descrição. O motor, os scripts, e a skill do Claude Code.",
+  "tts": "E no final, tudo o que foi usado vai de graça na descrição. O motor, os scripts, e a esquíl do Clóde Côude."
+ },
+ {
+  "id": "p1",
+  "txt": "Parte um. Do código ao vídeo.",
+  "gap": 0.9
+ },
+ {
+  "id": "v1",
+  "txt": "Primeiro, a pergunta que todo mundo faz. Como um código vira um vídeo?"
+ },
+ {
+  "id": "v2",
+  "txt": "A cena é uma página web comum. Um canvas, e uma função chamada render, que recebe um tempo em segundos.",
+  "tts": "A cena é uma página web comum. Um canvas, e uma função chamada rénder, que recebe um tempo em segundos."
+ },
+ {
+  "id": "v3",
+  "txt": "Você pede o segundo doze, ela desenha exatamente o segundo doze."
+ },
+ {
+  "id": "v4",
+  "txt": "Aí um navegador sem tela abre essa página, e tira um print de cada frame. Trinta por segundo.",
+  "tts": "Aí um navegador sem tela abre essa página, e tira um print de cada frêime. Trinta por segundo."
+ },
+ {
+  "id": "v5",
+  "txt": "No fim, o ffmpeg junta os prints e o áudio num arquivo de vídeo.",
+  "tts": "No fim, o éfe-éfe-émpeg junta os prints e o áudio num arquivo de vídeo."
+ },
+ {
+  "id": "v6",
+  "txt": "O detalhe que faz tudo funcionar: a cena não tem sorteio de verdade."
+ },
+ {
+  "id": "v7",
+  "txt": "Os números aleatórios saem de uma semente fixa. Então o mesmo tempo gera sempre o mesmo frame.",
+  "tts": "Os números aleatórios saem de uma semente fixa. Então o mesmo tempo gera sempre o mesmo frêime."
+ },
+ {
+  "id": "v8",
+  "txt": "E isso deixa dividir o trabalho. Quatro abas do navegador, cada uma renderizando um pedaço do vídeo."
+ },
+ {
+  "id": "v9",
+  "txt": "Na prévia desse vídeo, foram quatro mil seiscentos e sessenta e quatro frames, em menos de cinco minutos.",
+  "tts": "Na prévia desse vídeo, foram quatro mil seiscentos e sessenta e quatro frêimes, em menos de cinco minutos."
+ },
+ {
+  "id": "p2",
+  "txt": "Parte dois. O céu.",
+  "gap": 0.9
+ },
+ {
+  "id": "c1",
+  "txt": "Todo céu de anime começa com um degradê."
+ },
+ {
+  "id": "c2",
+  "txt": "O jeito óbvio é ir do preto pro azul. Fica com cara de papel de parede."
+ },
+ {
+  "id": "c3",
+  "txt": "O que funciona são três cores. Azul-marinho no topo, violeta no meio, e um brilho quente no horizonte."
+ },
+ {
+  "id": "c4",
+  "txt": "Cada estrela é só uma linha de números. Posição, tamanho, brilho e cor."
+ },
+ {
+  "id": "c5",
+  "txt": "São três mil linhas dessas, todas geradas pela mesma semente."
+ },
+ {
+  "id": "c6",
+  "txt": "Agora, se todas piscarem no mesmo ritmo, olha o que acontece."
+ },
+ {
+  "id": "c7",
+  "txt": "Vira pisca-pisca de Natal."
+ },
+ {
+  "id": "c8",
+  "txt": "A correção: cada estrela ganha a sua própria velocidade e o seu próprio ponto de partida. E só uma em cada dez pisca de verdade. As outras quase não mexem."
+ },
+ {
+  "id": "c9",
+  "txt": "Catorze estrelas mais fortes ganham um brilho em cruz. É o detalhe que deixa com cara de anime."
+ },
+ {
+  "id": "p3",
+  "txt": "Parte três. A aurora.",
+  "gap": 0.9
+ },
+ {
+  "id": "a1",
+  "txt": "Já a aurora é a parte difícil."
+ },
+ {
+  "id": "a2",
+  "txt": "Uma faixa sólida, parada, parece uma cortina de plástico."
+ },
+ {
+  "id": "a3",
+  "txt": "Aurora de verdade são cortinas de luz. Verde embaixo, tons de rosa e vermelho mais no alto, sumindo no escuro."
+ },
+ {
+  "id": "a4",
+  "txt": "No código, são três cortinas. Cada uma é feita de colunas finas, e cada coluna sobe e desce com ondas de seno."
+ },
+ {
+  "id": "a5",
+  "txt": "E cada cortina ondula numa velocidade diferente. É isso que dá vida."
+ },
+ {
+  "id": "a6",
+  "txt": "Agora, um erro real. A primeira aurora que o Claude desenhou saiu assim.",
+  "tts": "Agora, um erro real. A primeira aurora que o Clóde desenhou saiu assim."
+ },
+ {
+  "id": "a7",
+  "txt": "Cheia de listras verticais, como um pente. E roxa demais."
+ },
+ {
+  "id": "a8",
+  "txt": "As listras vinham de colunas sobrepostas, com o brilho somado, e de um padrão de raios regular demais."
+ },
+ {
+  "id": "a9",
+  "txt": "A correção foi desenhar a aurora numa tela com um quarto da largura e da altura, e ampliar com um leve desfoque. As listras somem, e ainda fica mais leve de calcular."
+ },
+ {
+  "id": "a10",
+  "txt": "Pra cor, mais verde na base das cortinas, e um céu mais azul-marinho atrás."
+ },
+ {
+  "id": "p4",
+  "txt": "Parte quatro. O lago.",
+  "gap": 0.9
+ },
+ {
+  "id": "l1",
+  "txt": "O reflexo mais simples é copiar o céu de cabeça pra baixo."
+ },
+ {
+  "id": "l2",
+  "txt": "Só que isso parece um espelho, não água."
+ },
+ {
+  "id": "l3",
+  "txt": "A correção: cortar o reflexo em faixas de dois pixels, e empurrar cada faixa um pouquinho pro lado, com ondas de seno.",
+  "tts": "A correção: cortar o reflexo em faixas de dois píxels, e empurrar cada faixa um pouquinho pro lado, com ondas de seno."
+ },
+ {
+  "id": "l4",
+  "txt": "Quanto mais perto de você, maior o deslocamento. Assim a água ganha profundidade."
+ },
+ {
+  "id": "l5",
+  "txt": "Depois, escurecer. A água reflete pouca luz quando você olha pra baixo, e reflete bem mais perto do horizonte."
+ },
+ {
+  "id": "l6",
+  "txt": "Então o lago escurece aos poucos. Uns dezoito por cento lá no fundo, e mais da metade aqui na frente."
+ },
+ {
+  "id": "l7",
+  "txt": "Por último, uns traços finos de brilho na superfície, que mudam seis vezes por segundo."
+ },
+ {
+  "id": "p5",
+  "txt": "Parte cinco. Vaga-lumes e profundidade.",
+  "gap": 0.9
+ },
+ {
+  "id": "g1",
+  "txt": "Cada vaga-lume segue o seu próprio caminho, uma soma de ondas lentas."
+ },
+ {
+  "id": "g2",
+  "txt": "E o brilho não liga e desliga. Ele acende devagar, como se respirasse."
+ },
+ {
+  "id": "g3",
+  "txt": "Mais um erro real. Os primeiros vaga-lumes tinham um halo enorme."
+ },
+ {
+  "id": "g4",
+  "txt": "Pareciam manchas de luz fora de foco, não insetos."
+ },
+ {
+  "id": "g5",
+  "txt": "A correção foi um halo bem menor, e um centro mais forte."
+ },
+ {
+  "id": "g6",
+  "txt": "Pra profundidade, três serras de montanha. Quanto mais longe, mais clara, com uma névoa entre uma e outra."
+ },
+ {
+  "id": "g7",
+  "txt": "E a aurora acende de leve a borda de cada serra."
+ },
+ {
+  "id": "p6",
+  "txt": "Parte seis. A voz e o som.",
+  "gap": 0.9
+ },
+ {
+  "id": "s1",
+  "txt": "A narração é escrita pro ouvido. Frases curtas, uma por linha, e cada linha vira um arquivo de áudio."
+ },
+ {
+  "id": "s2",
+  "txt": "O tempo de cada fala vira a linha do tempo do vídeo. A imagem se ajusta à voz, nunca o contrário."
+ },
+ {
+  "id": "s3",
+  "txt": "Na prévia desse vídeo, a voz era uma voz gratuita, que roda no próprio computador."
+ },
+ {
+  "id": "s4",
+  "txt": "E tem um problema: o Claude não consegue ouvir áudio. Então como saber se a voz falou certo?",
+  "tts": "E tem um problema: o Clóde não consegue ouvir áudio. Então como saber se a voz falou certo?"
+ },
+ {
+  "id": "s5",
+  "txt": "Ele pediu pra outra inteligência artificial transcrever o áudio de volta pra texto."
+ },
+ {
+  "id": "s6",
+  "txt": "Vídeo de IA voltou como vídeo de ar. E a palavra skill voltou como esse que o.",
+  "tts": "Vídeo de í-á voltou como vídeo de ar. E a palavra esquíl voltou como esse que o."
+ },
+ {
+  "id": "s7",
+  "txt": "Onde o texto voltava errado, a frase era reescrita do jeito que se fala, e testada de novo."
+ },
+ {
+  "id": "s8",
+  "txt": "A música também é código. Acordes longos e uns sininhos com eco, sempre no mesmo volume embaixo da voz."
+ },
+ {
+  "id": "s9",
+  "txt": "Antes do plano final, um segundo de silêncio. Pra quando a imagem entrar, ela bater."
+ },
+ {
+  "id": "s10",
+  "txt": "E um erro real aqui também: no plano final, a música ficou baixa demais. O volume foi medido em decibéis, e corrigido."
+ },
+ {
+  "id": "p7",
+  "txt": "Parte sete. O que ninguém te conta.",
+  "gap": 0.9
+ },
+ {
+  "id": "m1",
+  "txt": "Lembra da fonte que trocou sozinha?"
+ },
+ {
+  "id": "m2",
+  "txt": "A fonte dos títulos ganhou o nome de Serif. Parece inofensivo.",
+  "tts": "A fonte dos títulos ganhou o nome de Sérif. Parece inofensivo."
+ },
+ {
+  "id": "m3",
+  "txt": "Só que, escrito sem aspas, serif é uma palavra reservada do CSS. Em vários textos, o navegador ignorou a fonte e usou uma genérica. Sem erro nenhum.",
+  "tts": "Só que, escrito sem aspas, sérif é uma palavra reservada do cê-ésse-ésse. Em vários textos, o navegador ignorou a fonte e usou uma genérica. Sem erro nenhum."
+ },
+ {
+  "id": "m4",
+  "txt": "A correção foi só trocar o nome. Mas só deu pra perceber porque alguns frames foram renderizados antes, e conferidos um por um.",
+  "tts": "A correção foi só trocar o nome. Mas só deu pra perceber porque alguns frêimes foram renderizados antes, e conferidos um por um."
+ },
+ {
+  "id": "m5",
+  "txt": "O segundo erro: na troca de um slide pro outro, os dois títulos apareciam um em cima do outro."
+ },
+ {
+  "id": "m6",
+  "txt": "A correção: o slide que sai some primeiro, e só depois o próximo entra."
+ },
+ {
+  "id": "m7",
+  "txt": "Por isso, a regra mais importante: antes de renderizar o vídeo inteiro, renderize alguns frames soltos, e olhe cada um.",
+  "tts": "Por isso, a regra mais importante: antes de renderizar o vídeo inteiro, renderize alguns frêimes soltos, e olhe cada um."
+ },
+ {
+  "id": "f1",
+  "txt": "Agora, tudo junto. Cinco camadas, uma câmera subindo devagar.",
+  "gap": 0.9
+ },
+ {
+  "id": "f2",
+  "txt": "Vinte segundos. Seiscentos frames. Tudo código.",
+  "tts": "Vinte segundos. Seiscentos frêimes. Tudo código.",
+  "gap": 1.0,
+  "hold": 20.0
+ },
+ {
+  "id": "e1",
+  "txt": "Tudo isso está na descrição, de graça."
+ },
+ {
+  "id": "e2",
+  "txt": "O motor da cena, os slides desse vídeo, os scripts de render, de voz e de áudio, e a skill do Claude Code com todas essas regras.",
+  "tts": "O motor da cena, os slides desse vídeo, os scripts de rénder, de voz e de áudio, e a esquíl do Clóde Côude com todas essas regras."
+ },
+ {
+  "id": "e3",
+  "txt": "Você coloca a pasta em ponto claude, barra skills, no seu projeto, e pede a sua noite numa frase.",
+  "tts": "Você coloca a pasta em ponto clóde, barra esquíls, no seu projeto, e pede a sua noite numa frase."
+ },
+ {
+  "id": "e4",
+  "txt": "Vai precisar de Node, Playwright, Python e ffmpeg instalados. Está tudo explicado no arquivo.",
+  "tts": "Vai precisar de Nôude, Plêiraite, Páiton e éfe-éfe-émpeg instalados. Está tudo explicado no arquivo."
+ },
+ {
+  "id": "e5",
+  "txt": "E qual céu eu faço no próximo vídeo? Lua cheia sobre o mar, ou chuva de meteoros na cidade?"
+ },
+ {
+  "id": "e6",
+  "txt": "Me conta nos comentários.",
+  "post": 2.5
+ }
+]

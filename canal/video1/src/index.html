@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prévia — Céu noturno de anime com Claude Code</title>
+<style>
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2); font-weight: 500; }
+
+:root {
+  --bg0: #0b1020; --bg1: #151c30; --creme: #f2ede3; --muted: #8a92a6; --ambar: #e9a23b;
+  --vermelho: #e0604f; --card: #1b2236; --linha: rgba(255,255,255,.09);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg0); }
+#palco { position: relative; width: 1280px; height: 720px; overflow: hidden;
+  background: radial-gradient(ellipse 80% 70% at 72% 18%, #222b45 0%, #141a2d 52%, #0a0e1c 100%);
+  font-family: 'Sans', sans-serif; color: var(--creme); }
+#fundo { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.shot { position: absolute; inset: 0; opacity: 0; display: none; }
+.full { position: absolute; inset: 0; width: 1280px; height: 720px; transform-origin: 50% 50%; }
+.kicker { position: absolute; left: 64px; top: 46px; font: 500 13px 'Mono', monospace; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+.titulo { position: absolute; left: 64px; top: 66px; font: 600 44px/1.1 'News', serif; letter-spacing: -.01em; color: var(--creme); }
+.hl { background: linear-gradient(transparent 64%, rgba(233,162,59,.55) 64%, rgba(233,162,59,.55) 92%, transparent 92%) no-repeat; background-size: 0% 100%; padding: 0 2px; }
+.card { position: absolute; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.03); background: #000; }
+.card canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.legenda { position: absolute; font: 400 12px 'Mono', monospace; color: #7d8599; text-align: center; }
+.chip { position: absolute; padding: 6px 13px; border-radius: 999px; font: 600 13px 'Sans', sans-serif; white-space: nowrap;
+  background: rgba(12,15,28,.82); color: #e9e6df; border: 1px solid rgba(255,255,255,.12); }
+.chip.ambar { background: var(--ambar); color: #1c1407; border-color: transparent; }
+.carimbo { position: absolute; padding: 6px 16px; border: 3px solid var(--vermelho); color: var(--vermelho); border-radius: 6px;
+  font: 700 30px 'News', serif; letter-spacing: .06em; text-transform: uppercase; background: rgba(20,10,12,.55); transform-origin: 50% 50%; }
+.nota { position: absolute; background: #f6e3a1; color: #3b2f12; padding: 12px 16px; font: 500 italic 19px 'News', serif;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35); transform: rotate(2.5deg); }
+.nota small { display: block; font: 400 11px 'Mono', monospace; font-style: normal; color: #8a7444; margin-top: 4px; }
+.janela { position: absolute; border-radius: 12px; background: #0e111b; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; }
+.janela .barra { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.06); font: 400 12.5px 'Mono', monospace; color: #8a92a6; }
+.janela .barra i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.janela pre { padding: 18px 22px; font: 400 17px/1.62 'Mono', monospace; color: #e8e4da; white-space: pre; }
+.janela pre .k { color: #8a92a6; } .janela pre .n { color: var(--ambar); } .janela pre .s { color: #9ad6a4; }
+.cursor { display: inline-block; width: 9px; height: 19px; background: var(--ambar); vertical-align: -3px; }
+.mini { position: absolute; width: 330px; height: 78px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+.mini .num { font: 500 40px 'News', serif; color: var(--ambar); width: 26px; }
+.mini .nome { font: 600 22px 'News', serif; } .mini .sub { font: 400 11.5px 'Mono', monospace; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.mini .bola { width: 30px; height: 30px; border-radius: 50%; margin-left: auto; border: 2px solid rgba(255,255,255,.25); }
+.mini.ativo { background: var(--ambar); border-color: transparent; } .mini.ativo .num, .mini.ativo .nome { color: #1c1407; } .mini.ativo .sub { color: #5a3f10; }
+.riscado { position: absolute; font: 500 34px 'News', serif; color: #a5abb9; }
+.riscado b { position: absolute; left: -6px; top: 54%; height: 3px; background: var(--vermelho); width: 0; }
+.parte { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 26px; }
+.parte .grande { font: 500 190px/1 'News', serif; color: var(--ambar); margin-top: -30px; }
+.parte .pk { font: 500 13px 'Mono', monospace; letter-spacing: .22em; color: var(--muted); }
+.parte .pt { font: 600 64px/1 'News', serif; margin-top: 8px; }
+.pasta { position: absolute; width: 190px; height: 140px; }
+.pasta .aba { position: absolute; left: 0; top: 0; width: 80px; height: 26px; background: #d98d22; border-radius: 10px 10px 0 0; }
+.pasta .corpo { position: absolute; left: 0; top: 16px; width: 190px; height: 124px; background: linear-gradient(#f0ad45, #e39a2e); border-radius: 4px 12px 12px 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 16px; font: 500 14px 'Mono', monospace; color: #3d2706; }
+.pasta .tag { position: absolute; right: -16px; top: -2px; background: var(--vermelho); color: #fff; font: 700 13px 'Sans', sans-serif; padding: 4px 9px; border-radius: 4px; transform: rotate(8deg); letter-spacing: .06em; }
+#progresso { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 8px; opacity: 0; }
+#progresso span { padding: 6px 14px; border-radius: 999px; font: 500 13px 'Sans', sans-serif; color: #7d8599; border: 1px solid rgba(255,255,255,.1); background: rgba(10,13,24,.6); }
+#progresso span.on { background: var(--ambar); color: #1c1407; border-color: transparent; font-weight: 600; }
+#progresso span.ok { color: #c9cdd6; }
+#selo { position: absolute; right: 34px; bottom: 26px; width: 74px; height: 56px; opacity: 0; }
+#selo .aba { position: absolute; left: 0; top: 0; width: 30px; height: 12px; background: #d98d22; border-radius: 5px 5px 0 0; }
+#selo .corpo { position: absolute; top: 7px; width: 74px; height: 49px; background: linear-gradient(#f0ad45, #e39a2e); border-radius: 2px 6px 6px 6px; font: 500 7.5px 'Mono', monospace; color: #3d2706; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+#selo .tag { position: absolute; right: -10px; top: -6px; background: var(--vermelho); color: #fff; font: 700 8px 'Sans', sans-serif; padding: 2px 5px; border-radius: 3px; transform: rotate(8deg); }
+.contador { position: absolute; font: 500 64px/1 'News', serif; color: var(--creme); }
+.contador small { font: 400 13px 'Mono', monospace; color: var(--muted); letter-spacing: .12em; margin-left: 10px; text-transform: uppercase; }
+.pergunta { position: absolute; left: 64px; top: 56px; padding: 12px 20px; border-radius: 10px; background: rgba(8,10,20,.72); font: 600 34px 'News', serif; }
+.opcao { position: absolute; width: 520px; height: 120px; border-radius: 16px; background: rgba(242,237,227,.94); color: #1a1a22; display: flex; align-items: center; gap: 22px; padding: 0 28px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.opcao .l { font: 600 56px 'News', serif; color: var(--ambar); } .opcao .t { font: 600 28px/1.15 'News', serif; }
+.logo { position: absolute; left: 0; right: 0; top: 248px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.logo .nome { font: 600 50px 'News', serif; letter-spacing: -.01em; }
+.logo .tag2 { font: 400 15px 'Sans', sans-serif; color: var(--muted); }
+.trilha { position: absolute; height: 34px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <canvas id="fundo" width="1920" height="1080"></canvas>
+  <div id="shots"></div>
+  <div id="progresso"><span>1 · Céu</span><span>2 · Aurora</span><span>3 · Lago</span><span>4 · Cena final</span></div>
+  <div id="selo"><div class="aba"></div><div class="corpo">ceu-noturno/</div><div class="tag">GRÁTIS</div></div>
+</div>
+<script src="timeline.js"></script>
+<script src="noite.js"></script>
+<script src="video.js"></script>
+</body>
+</html>

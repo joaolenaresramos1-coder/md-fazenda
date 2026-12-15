@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-600-normal.woff2); font-weight: 600; }
+body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0;width:1280px;height:720px}
+.t{position:absolute;left:56px;top:400px;font:700 120px/0.95 News;color:#f2ede3;text-shadow:0 8px 40px rgba(0,0,0,.7)}
+.t span{color:#e9a23b}
+.c{position:absolute;left:62px;top:356px;font:500 22px Mono;letter-spacing:.2em;color:#cfd3dd;text-shadow:0 2px 10px #000}
+.p{position:absolute;right:60px;bottom:56px;width:190px;height:140px}
+.p .a{position:absolute;left:0;top:0;width:80px;height:26px;background:#d98d22;border-radius:10px 10px 0 0}
+.p .b{position:absolute;top:16px;width:190px;height:124px;background:linear-gradient(#f0ad45,#e39a2e);border-radius:4px 12px 12px 12px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;box-sizing:border-box;font:500 15px Mono;color:#3d2706}
+.p .g{position:absolute;right:-18px;top:-4px;background:#e0604f;color:#fff;font:600 20px Sans;padding:5px 12px;border-radius:5px;transform:rotate(8deg)}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="c">100% CÓDIGO · CLAUDE CODE</div>
+<div class="t">Céu de anime<br><span>sem desenhar</span></div>
+<div class="p"><div class="a"></div><div class="b">ceu-noturno/</div><div class="g">GRÁTIS</div></div>
+<script src="noite.js"></script>
+<script>Noite.draw(document.getElementById('c'), {t: 25, cam: 0.55, lake: 'ripple', aurora: 1, fireflies: 1});</script>
+</body></html>

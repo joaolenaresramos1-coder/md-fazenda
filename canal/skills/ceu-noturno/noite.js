@@ -94,7 +94,15 @@ const Noite = (() => {
   const CABANA = { x: 1385, y: HOR - 2, w: 120, h: 62 };
 
   // ---------- aurora ----------
-  let faixa = null;
+  let faixa = null, faixaV1 = null;
+  function fazFaixaV1() {            // cores da 1ª versão (roxa demais)
+    faixaV1 = document.createElement('canvas'); faixaV1.width = 4; faixaV1.height = 256;
+    const c = faixaV1.getContext('2d'), g = c.createLinearGradient(0, 256, 0, 0);
+    g.addColorStop(0, 'rgba(140,255,190,0)'); g.addColorStop(0.06, 'rgba(150,255,195,1)');
+    g.addColorStop(0.3, 'rgba(70,230,170,0.75)'); g.addColorStop(0.62, 'rgba(120,150,230,0.35)');
+    g.addColorStop(0.85, 'rgba(210,100,210,0.22)'); g.addColorStop(1, 'rgba(210,100,210,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 4, 256);
+  }
   function fazFaixa() {
     faixa = document.createElement('canvas'); faixa.width = 4; faixa.height = 256;
     const c = faixa.getContext('2d'), g = c.createLinearGradient(0, 256, 0, 0);
@@ -193,6 +201,16 @@ const Noite = (() => {
       const g = c.createLinearGradient(0, 0.18 * H + dy * 0.5, 0, 0.42 * H + dy * 0.5);
       g.addColorStop(0, 'rgba(210,100,210,0.55)'); g.addColorStop(1, 'rgba(80,240,170,0.6)');
       c.fillStyle = g; c.fillRect(0, 0.18 * H + dy * 0.5, W, 0.24 * H);
+      c.restore(); return;
+    }
+    if (o.auroraV1) {                 // 1ª versão real: colunas sobrepostas, raios regulares, sem desfoque
+      for (const k of cortinas) for (let x = -20; x < W + 20; x += 5) {
+        const base = k.y0 + dy * 0.5 + Math.sin(x * k.k1 + t * k.v1 + k.f) * k.a + Math.sin(x * k.k2 - t * k.v2) * k.a * 0.45;
+        const i1 = 0.5 + 0.5 * Math.sin(x * 0.0043 + t * 0.21 + k.f * 2), i2 = 0.5 + 0.5 * Math.sin(x * 0.0111 - t * 0.37 + k.f);
+        const I = Math.pow(i1 * (0.4 + 0.6 * i2), 1.6) * Math.max(0, Math.min(1, x / 300, (W - x) / 300)) * k.i;
+        const h = k.h * (0.75 + 0.25 * Math.sin(x * 0.09 + t * 1.3 + k.f) * Math.sin(x * 0.023 - t * 0.5));
+        c.globalAlpha = Math.min(1, I * 0.42 * forca); c.drawImage(faixaV1, x, base - h, 6.5, h + 18);
+      }
       c.restore(); return;
     }
     const A = offscreen(Math.round(W / 4), Math.round(H / 4) + 1), a = A.getContext('2d');
@@ -329,16 +347,17 @@ const Noite = (() => {
       const y = l.y + dy + Math.sin(t * l.f1 * 0.8 + l.p2) * 26 + Math.cos(t * l.f2 * 1.3 + l.p1) * 9;
       const b = Math.pow(0.5 + 0.5 * Math.sin(t * l.fb + l.pb), 2.4) * f;   // acende devagar, como respiração
       if (b < 0.02) continue;
-      const R2 = 17 * l.s;
+      const R2 = (o.lumeV1 ? 26 : 17) * l.s;
       const g = c.createRadialGradient(x, y, 0, x, y, R2);
-      g.addColorStop(0, `rgba(250,255,190,${b})`); g.addColorStop(0.12, `rgba(225,255,130,${0.75 * b})`); g.addColorStop(0.35, `rgba(200,255,110,${0.18 * b})`); g.addColorStop(1, 'rgba(200,255,120,0)');
+      if (o.lumeV1) { g.addColorStop(0, `rgba(235,255,160,${0.9 * b})`); g.addColorStop(0.18, `rgba(210,255,120,${0.35 * b})`); }
+      else { g.addColorStop(0, `rgba(250,255,190,${b})`); g.addColorStop(0.12, `rgba(225,255,130,${0.75 * b})`); g.addColorStop(0.35, `rgba(200,255,110,${0.18 * b})`); } g.addColorStop(1, 'rgba(200,255,120,0)');
       c.fillStyle = g; c.fillRect(x - R2, y - R2, R2 * 2, R2 * 2);
     }
     c.globalCompositeOperation = 'source-over';
   }
 
   function draw(canvas, o) {
-    if (!via) { fazVia(); fazFaixa(); fazGrao(); }
+    if (!via) { fazVia(); fazFaixa(); fazFaixaV1(); fazGrao(); }
     const c = canvas.getContext('2d'), esc = canvas.width / W;
     const dy = (o.cam ?? 0) * 260;            // câmera subindo: o chão desce
     // 1) parte de cima num canvas separado (é ele que o lago reflete)

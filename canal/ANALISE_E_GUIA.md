@@ -1,5 +1,7 @@
 # Análise do canal de referência + guia do nosso canal
 
+> Antes de publicar, leia o `VERIFICACAO.md`: ele lista o que é comprovadamente verdade e o que estava errado na prévia.
+
 Este guia analisa os 3 vídeos enviados, todos do canal **Code Frames** ("Film-quality animation, made with Claude Code"), e mostra como montar um canal em português com a mesma proposta.
 
 ---
