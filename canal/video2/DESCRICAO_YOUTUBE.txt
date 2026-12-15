@@ -1,0 +1,31 @@
+Como fazer um pôr do sol no mar só com código, usando o Claude Code: céu, nuvens iluminadas, mar que reflete o céu, farol, veleiro e capim no vento. E no final, com o mesmo código, a cena vira uma noite de lua cheia. Sem desenho, sem vídeo de IA, sem banco de imagens. Mostro o método inteiro, inclusive os erros reais do caminho.
+
+🎁 SKILL GRÁTIS (tudo o que foi usado neste vídeo):
+[COLE AQUI O LINK DA SKILL]
+
+O que vem na pasta:
+• SKILL.md: as regras e o passo a passo para o Claude Code
+• mar.js: o motor da cena, com o modo sol e o modo lua
+• projeto/: os slides deste vídeo, o roteiro, e os scripts de voz (tts.py), render (render.js), trilha (audio.py) e loop (loop.js + fazloop.py)
+
+Como usar:
+1. Coloque a pasta em .claude/skills/ dentro do seu projeto
+2. Abra o Claude Code e peça o seu mar numa frase (ex.: "um mar ao amanhecer")
+3. Precisa de Node, Playwright, Python e ffmpeg (instruções no LEIA-ME.md)
+
+⏱️ Capítulos
+0:00 Cena pronta: tudo é código
+0:44 A regra da capa
+1:27 Céu e nuvens iluminadas
+2:34 O mar que reflete o céu (e o erro das manchas)
+3:50 Penhasco, farol e primeiro plano
+4:59 Luz e acabamento (e o sol que sumiu)
+5:46 Mesmo código, outra luz: lua cheia
+6:35 Tudo junto: do pôr do sol à noite
+7:02 Skill grátis
+
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: Google Gemini TTS. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
+
+Esse vídeo responde a pergunta do anterior: lua cheia sobre o mar. E a chuva de meteoros na cidade? Fica pro próximo, se vocês quiserem. Comenta aí 👇
+
+#claudecode #animação #pordosol #programação #ia
