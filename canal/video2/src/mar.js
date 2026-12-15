@@ -151,18 +151,21 @@ const Mar = (() => {
 
   // ---------- cache das camadas estáticas ----------
   const cache = {};
+  let Q = 1;                                 // resolução das camadas: 1 = 1080p, 2 = 4K
+  const INFO = { pinceladas: 0 };
   function estatico(luz, textura) {
-    const k = P.nome + (luz ? 'L' : 'l') + (textura ? 'T' : 't');
+    const k = P.nome + Q + (luz ? 'L' : 'l') + (textura ? 'T' : 't');
     if (cache[k]) return cache[k];
     const R = rng(4242);
-    const SW = W + 2 * M, SH = HOR + 24;
+    const SW = W + 2 * M, SH = HOR + 24, CW = SW * Q, CH = SH * Q, Rd = rng(4243);
     // céu, pixel a pixel
-    const ceu = offscreen(SW, SH), cc = ceu.getContext('2d'), im = cc.createImageData(SW, SH), d = im.data;
-    for (let j = 0; j < SH; j++) for (let i = 0; i < SW; i++) {
-      const c = corCeu(i - M, j), p = (j * SW + i) * 4, z = (R() - 0.5) * 3;
+    const ceu = offscreen(CW, CH), cc = ceu.getContext('2d'), im = cc.createImageData(CW, CH), d = im.data;
+    for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+      const c = corCeu(i / Q - M, j / Q), p = (j * CW + i) * 4, z = (Rd() - 0.5) * 3;
       d[p] = c[0] + z; d[p + 1] = c[1] + z; d[p + 2] = c[2] + z; d[p + 3] = 255;
     }
     cc.putImageData(im, 0, 0);
+    cc.setTransform(Q, 0, 0, Q, 0, 0);
     if (P.estrelas) {
       const Rs = rng(31337);
       for (let q = 0; q < 2600; q++) {
@@ -172,11 +175,12 @@ const Mar = (() => {
       }
     }
     // nuvens, pixel a pixel, em meia resolução
-    const NW = SW / 2, NH = Math.ceil(SH / 2);
+    const NW = CW / 2, NH = Math.ceil(CH / 2);
+    const alfaW = (x, y) => alfaN[((y * Q / 2) | 0) * NW + ((x * Q / 2) | 0)] || 0;   // x, y do mundo (+M)
     const nuv = offscreen(NW, NH), nc = nuv.getContext('2d'), ni = nc.createImageData(NW, NH), nd = ni.data;
     const alfaN = new Float32Array(NW * NH);
     for (let j = 0; j < NH; j++) for (let i = 0; i < NW; i++) {
-      const x = i * 2 - M + 1, y = j * 2 + 1;
+      const x = (i * 2 + 1) / Q - M, y = (j * 2 + 1) / Q;
       const dd = dens(x, y, 5);
       if (dd <= 0) continue;
       const a = smooth(0, 0.3, dd), p = (j * NW + i) * 4;
@@ -196,15 +200,16 @@ const Mar = (() => {
     }
     nc.putImageData(ni, 0, 0);
     cc.imageSmoothingQuality = 'high';
-    cc.drawImage(nuv, 0, 0, SW, NH * 2);
+    cc.drawImage(nuv, 0, 0, SW, NH * 2 / Q);
     // pinceladas: amostram a própria cor e esticam na horizontal
     if (textura) {
-      const px = cc.getImageData(0, 0, SW, SH).data;
+      const px = cc.getImageData(0, 0, CW, CH).data;
       const pinc = (n, cond, rx0, rx1, ry0, ry1, al) => {
         for (let q = 0; q < n; q++) {
-          const x = R() * SW, y = R() * SH, ii = (x / 2) | 0, jj = (y / 2) | 0;
-          const a = alfaN[jj * NW + ii] || 0; if (!cond(a)) continue;
-          const sx = clamp((x + (R() - 0.5) * 8) | 0, 0, SW - 1), sy = clamp((y + (R() - 0.5) * 5) | 0, 0, SH - 1), p = (sy * SW + sx) * 4, z = (R() - 0.5) * 14;
+          const x = R() * SW, y = R() * SH;
+          const a = alfaW(x, y); if (!cond(a)) continue;
+          const sx = clamp(((x + (R() - 0.5) * 8) * Q) | 0, 0, CW - 1), sy = clamp(((y + (R() - 0.5) * 5) * Q) | 0, 0, CH - 1), p = (sy * CW + sx) * 4, z = (R() - 0.5) * 14;
+          INFO.pinceladas++;
           cc.fillStyle = `rgba(${px[p] + z | 0},${px[p + 1] + z | 0},${px[p + 2] + z | 0},${al})`;
           cc.beginPath(); cc.ellipse(x, y, rx0 + R() * (rx1 - rx0), ry0 + R() * (ry1 - ry0), (R() - 0.5) * 0.5, 0, TAU); cc.fill();
         }
@@ -225,20 +230,20 @@ const Mar = (() => {
       if (rim && luz) { caminho(-1.5, -1.5); c.fillStyle = rim; c.fill(); }
       caminho(0, 0); c.fillStyle = cor; c.fill();
     };
-    const lon = offscreen(SW, SH), lc = lon.getContext('2d'); lc.translate(M, 0);
+    const lon = offscreen(CW, CH), lc = lon.getContext('2d'); lc.setTransform(Q, 0, 0, Q, M * Q, 0);
     const Sr = P.serras;
     serra(lc, 1400, 2080, 40, 2, Sr[0], null);
     serra(lc, 1560, 2080, 22, 5, Sr[1], Sr[2]);
     serra(lc, 820, 1070, 30, 8, Sr[3], Sr[4]);
     serra(lc, 1000, 1110, 11, 11, Sr[5], null);
     // fonte do reflexo: céu + nuvens + morros
-    const refl = offscreen(SW, SH), rc = refl.getContext('2d'); rc.drawImage(ceu, 0, 0); rc.drawImage(lon, 0, 0);
-    const reflData = rc.getImageData(0, 0, SW, SH).data;
+    const refl = offscreen(CW, CH), rc = refl.getContext('2d'); rc.drawImage(ceu, 0, 0); rc.drawImage(lon, 0, 0);
+    const reflData = rc.getImageData(0, 0, CW, CH).data;
     // raios de luz: máscara do que brilha sem nuvem, borrada para fora a partir do sol
     const RS = 4, rw = SW / RS, rh = Math.ceil(SH / RS);
     const mk = offscreen(rw, rh), mc = mk.getContext('2d'), mi = mc.createImageData(rw, rh);
     for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) {
-      const x = i * RS - M, y = j * RS, a = alfaN[((j * RS / 2) | 0) * NW + ((i * RS / 2) | 0)] || 0;
+      const x = i * RS - M, y = j * RS, a = alfaW(i * RS, j * RS);
       const v = (1 - a) * Math.exp(-Math.hypot(x - SUN.x, y - SUN.y) / 110) * 255, p = (j * rw + i) * 4;
       mi.data[p] = v * P.facho[0] / 255; mi.data[p + 1] = v * P.facho[1] / 255 * 0.75; mi.data[p + 2] = v * P.facho[2] / 255 * 0.5; mi.data[p + 3] = 255;
     }
@@ -250,7 +255,7 @@ const Mar = (() => {
       const s = 1 + k2 * 0.045; rr.globalAlpha = 0.055 * (1 - k2 / 44);
       rr.setTransform(s, 0, 0, s, sx * (1 - s), sy * (1 - s)); rr.drawImage(mk, 0, 0);
     }
-    const fachos = offscreen(SW, SH), fx2 = fachos.getContext('2d');
+    const fachos = offscreen(CW, CH), fx2 = fachos.getContext('2d'); fx2.setTransform(Q, 0, 0, Q, 0, 0);
     if (luz) {
       fx2.globalCompositeOperation = 'lighter';
       for (let k2 = 0; k2 < P.fachos; k2++) {
@@ -263,13 +268,14 @@ const Mar = (() => {
     }
     // penhasco, pixel a pixel
     const PX0 = -M, PY0 = 250, PW = 900 + M, PH = 830;
-    const pen = offscreen(PW, PH), pc = pen.getContext('2d'), pi = pc.createImageData(PW, PH), pd = pi.data;
+    const PWq = PW * Q, PHq = PH * Q;
+    const pen = offscreen(PWq, PHq), pc = pen.getContext('2d'), pi = pc.createImageData(PWq, PHq), pd = pi.data;
     const Lp = norm3(1, 0.04, -0.62);
     const alt = (x, y) => fbm(x * 0.012, y * 0.03, 5) + 0.5 * fbm(x * 0.045 + 3, y * 0.02, 3) + 0.16 * Math.sin(y * 0.1 + fbm(x * 0.008, y * 0.01, 3) * 9);
-    for (let j = 0; j < PH; j++) {
-      const y = PY0 + j, bx = borda(y);
-      for (let i = 0; i < PW; i++) {
-        const x = PX0 + i, ty = topo(x);
+    for (let j = 0; j < PHq; j++) {
+      const y = PY0 + j / Q, bx = borda(y);
+      for (let i = 0; i < PWq; i++) {
+        const x = PX0 + i / Q, ty = topo(x);
         if (y < ty || x > bx || y > pe(x)) continue;
         const e = bx - x, prof = y - ty;
         const faceT = 1 - smooth(6, 22 + 110 * fbm(y * 0.01, 5.5, 3), e);
@@ -289,19 +295,20 @@ const Mar = (() => {
         }
         let [r, g, b] = luzPedra(alb, nx, ny, nz, Lp, luz);
         if (luz) { const rim = (smooth(3.5, 0, e) + smooth(3, 0, prof) * smooth(200, 600, x) * 0.6) * 0.9; r += P.rim[0] * rim; g += P.rim[1] * rim; b += P.rim[2] * rim; }
-        const nev = 0.13 + 0.07 * (1 - j / PH);                  // névoa leve
-        const p = (j * PW + i) * 4;
+        const nev = 0.13 + 0.07 * (1 - j / PHq);                 // névoa leve
+        const p = (j * PWq + i) * 4;
         pd[p] = mix(r, P.nev[0], nev); pd[p + 1] = mix(g, P.nev[1], nev); pd[p + 2] = mix(b, P.nev[2], nev); pd[p + 3] = 255;
       }
     }
     pc.putImageData(pi, 0, 0);
+    pc.setTransform(Q, 0, 0, Q, 0, 0);
     // pedras na base do penhasco e no primeiro plano (luz vinda do sol)
     const pedra = (cv, ox, oy, cx, cy, rx, ry, seed, alb0, wet) => {
-      const c = cv.getContext('2d'), x0 = Math.floor(cx - rx * 1.3), y0 = Math.floor(cy - ry * 1.3), w = Math.ceil(rx * 2.6), h = Math.ceil(ry * 2.6);
+      const c = cv.getContext('2d'), x0 = Math.floor(cx - rx * 1.3), y0 = Math.floor(cy - ry * 1.3), w = Math.ceil(rx * 2.6) * Q, h = Math.ceil(ry * 2.6) * Q;
       const t = offscreen(w, h), tc = t.getContext('2d'), ti = tc.createImageData(w, h), td = ti.data;
       const L = norm3(SUN.x - cx, (SUN.y - cy) * 0.6, -220);
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        const x = x0 + i, y = y0 + j, dx = (x - cx) / rx, dy = (y - cy) / ry;
+        const x = x0 + i / Q, y = y0 + j / Q, dx = (x - cx) / rx, dy = (y - cy) / ry;
         const per = (fbm(Math.atan2(dy, dx) * 1.5 + seed, seed, 3) - 0.5) * 0.45;
         const r2 = dx * dx + dy * dy + per;
         if (r2 >= 1 || dy > 0.55) continue;
@@ -318,7 +325,7 @@ const Mar = (() => {
         }
         const p = (j * w + i) * 4; td[p] = r; td[p + 1] = g; td[p + 2] = b; td[p + 3] = 255 * smooth(1, 0.975, r2);
       }
-      tc.putImageData(ti, 0, 0); c.drawImage(t, x0 - ox, y0 - oy);
+      tc.putImageData(ti, 0, 0); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(t, (x0 - ox) * Q, (y0 - oy) * Q); c.restore();
     };
     for (const [cx, rx, ry] of [[-60, 70, 34], [40, 56, 26], [150, 44, 20], [300, 38, 16], [612, 50, 22], [665, 30, 15]]) {
       const cy = topo(cx) + ry * 0.2;
@@ -346,47 +353,48 @@ const Mar = (() => {
       }
     }
     if (textura) { // pinceladas no penhasco: horizontais na pedra, verticais no capim
-      const px = pc.getImageData(0, 0, PW, PH).data;
+      const px = pc.getImageData(0, 0, PWq, PHq).data;
       for (let q = 0; q < 26000; q++) {
-        const i = (R() * PW) | 0, j = (R() * PH) | 0, p = (j * PW + i) * 4; if (px[p + 3] < 255) continue;
+        const i = (R() * PW) | 0, j = (R() * PH) | 0, p = ((j * Q) * PWq + i * Q) * 4; if (px[p + 3] < 255) continue;
         const x = PX0 + i, y = PY0 + j, cap = y - topo(x) < 18, z = (R() - 0.5) * 12;
+        INFO.pinceladas++;
         pc.fillStyle = `rgba(${px[p] + z | 0},${px[p + 1] + z | 0},${px[p + 2] + z | 0},.5)`;
         pc.beginPath(); pc.ellipse(i, j, cap ? 1.2 : 2 + R() * 5, cap ? 2 + R() * 3 : 1 + R() * 1.5, (R() - 0.5) * 0.4, 0, TAU); pc.fill();
       }
       pc.globalCompositeOperation = 'destination-in'; // pinceladas não saem do penhasco
-      const msk = offscreen(PW, PH), mc2 = msk.getContext('2d'); mc2.putImageData(new ImageData(new Uint8ClampedArray(px), PW, PH), 0, 0);
-      pc.drawImage(msk, 0, 0); pc.globalCompositeOperation = 'source-over';
+      const msk = offscreen(PWq, PHq), mc2 = msk.getContext('2d'); mc2.putImageData(new ImageData(new Uint8ClampedArray(px), PWq, PHq), 0, 0);
+      pc.setTransform(1, 0, 0, 1, 0, 0); pc.drawImage(msk, 0, 0); pc.globalCompositeOperation = 'source-over';
     }
     // rochedo no mar
-    const roc = offscreen(200, 260);
+    const roc = offscreen(200 * Q, 260 * Q);
     pedra(roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140, ROCHEDO.cx, ROCHEDO.cy, ROCHEDO.rx, ROCHEDO.ry, 7, [104, 78, 90], true);
     pedra(roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140, ROCHEDO.cx + 44, 738, 30, 36, 8, [100, 76, 88], true);
     pedra(roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140, ROCHEDO.cx - 40, 744, 22, 24, 9, [100, 76, 88], true);
     // primeiro plano: morro + pedras
     const FX0 = -M, FY0 = 820, FW = 1220 + M, FH = H - FY0;
-    const fre = offscreen(FW, FH), fc = fre.getContext('2d'), fi = fc.createImageData(FW, FH), fd = fi.data;
-    for (let j = 0; j < FH; j++) for (let i = 0; i < FW; i++) {
-      const x = FX0 + i, y = FY0 + j, ty = morroF(x); if (y < ty) continue;
+    const FWq = FW * Q, FHq = FH * Q;
+    const fre = offscreen(FWq, FHq), fc = fre.getContext('2d'), fi = fc.createImageData(FWq, FHq), fd = fi.data;
+    for (let j = 0; j < FHq; j++) for (let i = 0; i < FWq; i++) {
+      const x = FX0 + i / Q, y = FY0 + j / Q, ty = morroF(x); if (y < ty) continue;
       const prof = y - ty, est = textura ? fbm(x * 0.05, y * 0.012, 4) : 0.5;
       let r = 34 + est * 22, g = 28 + est * 18, b = 44 + est * 16;
       if (luz) { const rim = smooth(7, 0, prof) * (0.35 + 0.65 * smooth(0, 1000, x)); r += P.rim[0] * rim; g += P.rim[1] * rim * 0.88; b += P.rim[2] * rim * 0.85; }
-      const p = (j * FW + i) * 4; fd[p] = r; fd[p + 1] = g; fd[p + 2] = b; fd[p + 3] = 255 * smooth(-1, 1, prof);
+      const p = (j * FWq + i) * 4; fd[p] = r; fd[p + 1] = g; fd[p + 2] = b; fd[p + 3] = 255 * smooth(-1, 1, prof);
     }
     fc.putImageData(fi, 0, 0);
     pedra(fre, FX0, FY0, 300, 968, 118, 70, 11, [70, 58, 72], false);
     pedra(fre, FX0, FY0, 150, 1012, 86, 52, 12, [66, 54, 70], false);
     pedra(fre, FX0, FY0, 560, 1030, 60, 34, 13, [70, 58, 72], false);
     // pedra grande do canto direito, molhada, no mar
-    const pdir = offscreen(520, 300);
+    const pdir = offscreen(520 * Q, 300 * Q);
     pedra(pdir, 1400, 820, 1800, 1006, 170, 108, 21, [62, 50, 66], true);
     pedra(pdir, 1400, 820, 1650, 1052, 92, 50, 22, [74, 60, 76], true);
     pedra(pdir, 1400, 820, 1560, 1068, 40, 22, 23, [74, 60, 76], true);
 
-    return cache[k] = { fachos, ceu, lon, refl, reflData, SW, SH, raios, rw, rh, pen, PX0, PY0, roc, fre, FX0, FY0, pdir };
+    return cache[k] = { fachos, ceu, lon, refl, reflData, SW, SH, CW, CH, raios, rw, rh, pen, PX0, PY0, PW, PH, roc, fre, FX0, FY0, FW, FH, pdir };
   }
 
   // ---------- 4. mar, pixel a pixel (cada frame) ----------
-  const SEA_S = 1;                            // resolução cheia
   let mar = null;
   function alturaOnda(u, v, t) {
     return vn(u * 0.8 + t * 0.05, v * 2.4 - t * 0.55) * 0.55
@@ -394,19 +402,19 @@ const Mar = (() => {
       + vn(u * 4.6 + 3.1, v * 9.3 - t * 1.5) * 0.15;
   }
   function desenhaMar(c, o, S) {
-    const sw = W / SEA_S, sh = Math.ceil((H - HOR) / SEA_S);
-    if (!mar) { mar = offscreen(sw, sh); mar.img = mar.getContext('2d').createImageData(sw, sh); }
-    const d = mar.img.data, src = S.reflData, SW = S.SW, SH = S.SH, t = o.t, pan = o.pan || 0;
+    const sw = W * Q, sh = Math.ceil((H - HOR) * Q);
+    if (!mar || mar.width !== sw) { mar = offscreen(sw, sh); mar.img = mar.getContext('2d').createImageData(sw, sh); }
+    const d = mar.img.data, src = S.reflData, CW = S.CW, CH = S.CH, t = o.t, pan = o.pan || 0;
     for (let j = 0; j < sh; j++) {
-      const dy = (j + 0.5) * SEA_S, z = 260 / dy, fade = smooth(0.5, 24, dy);
+      const dy = (j + 0.5) / Q, z = 260 / dy, fade = smooth(0.5, 24, dy);
       const Rf = 0.28 + 0.72 * Math.exp(-dy / 150);
       const dr = mix(34, 10, dy / 470), dg = mix(30, 12, dy / 470), db = mix(70, 34, dy / 470);
       const KX = (14 + dy * 0.02) * fade, KZ = (18 + dy * 0.22) * fade, v = z * 4.0;
       for (let i = 0; i < sw; i++) {
-        const x = (i + 0.5) * SEA_S, u = (x - W / 2) * z * 0.022, e = 0.03;
+        const x = (i + 0.5) / Q, u = (x - W / 2) * z * 0.022, e = 0.03;
         const h0 = alturaOnda(u, v, t), su = (alturaOnda(u + e, v, t) - h0) / e, sv = (alturaOnda(u, v + e, t) - h0) / e;
-        const rx = clamp((x + su * KX + M - pan * 0.15) | 0, 0, SW - 1), ry = clamp((HOR - dy + sv * KZ) | 0, 0, SH - 1);
-        const q = (ry * SW + rx) * 4, p = (j * sw + i) * 4;
+        const rx = clamp(((x + su * KX + M - pan * 0.15) * Q) | 0, 0, CW - 1), ry = clamp(((HOR - dy + sv * KZ) * Q) | 0, 0, CH - 1);
+        const q = (ry * CW + rx) * 4, p = (j * sw + i) * 4;
         let r = src[q], g = src[q + 1], b = src[q + 2];
         const brilho = 1 + 0.75 * smooth(196, 250, g);
         const kf = 0.78 * brilho; d[p] = mix(dr, r * kf, Rf); d[p + 1] = mix(dg, g * kf * 0.95, Rf); d[p + 2] = mix(db, b * 0.8, Rf); d[p + 3] = 255;
@@ -414,7 +422,7 @@ const Mar = (() => {
     }
     mar.getContext('2d').putImageData(mar.img, 0, 0);
     c.imageSmoothingQuality = 'high';
-    c.drawImage(mar, 0, HOR, W, sh * SEA_S);
+    c.drawImage(mar, 0, HOR, W, sh / Q);
   }
 
   // traços de onda e cintilação do sol na água
@@ -666,7 +674,7 @@ const Mar = (() => {
   // ---------- frame ----------
   // o: { t, pan (-1..1), zoom (1..), luz, textura, bloom, raios, vento, barco, camadas }
   function draw(canvas, o) {
-    P = PAL[o.modo || 'sol']; Object.assign(SUN, P.astro);
+    P = PAL[o.modo || 'sol']; Object.assign(SUN, P.astro); Q = o.q ?? (canvas.width > 2000 ? 2 : 1);
     const luz = o.luz !== false, textura = o.textura !== false, cam = o.camadas ?? 9;
     const S = estatico(luz, textura); if (!graos) fazGrao();
     const c = canvas.getContext('2d'), esc = canvas.width / W, z = o.zoom ?? 1, pan = (o.pan ?? 0) * 40;
@@ -675,11 +683,11 @@ const Mar = (() => {
     const oo = { ...o, pan: pan };
     c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#100c20'; c.fillRect(0, 0, canvas.width, canvas.height);
     base(0.15);
-    c.drawImage(cam >= 2 ? S.refl : S.ceu, -M, 0);                 // céu + nuvens + morros
+    c.drawImage(cam >= 2 ? S.refl : S.ceu, -M, 0, S.SW, S.SH);                 // céu + nuvens + morros
     if (cam < 2) { c.save(); c.globalAlpha = 1; c.restore(); }
     if (o.raios !== false && luz && cam >= 2) { c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.5 + 0.12 * Math.sin(o.t * 0.4); c.drawImage(S.raios, -M, 0, S.rw * 4, S.rh * 4); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
     if (o.raios !== false && luz && cam >= 2) { c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.8 + 0.2 * Math.sin(o.t * 0.5);
-      c.translate(SUN.x, SUN.y); c.rotate(Math.sin(o.t * 0.1) * 0.012); c.translate(-SUN.x, -SUN.y); c.drawImage(S.fachos, -M, 0); c.restore(); }
+      c.translate(SUN.x, SUN.y); c.rotate(Math.sin(o.t * 0.1) * 0.012); c.translate(-SUN.x, -SUN.y); c.drawImage(S.fachos, -M, 0, S.SW, S.SH); c.restore(); }
     if (cam >= 3 && P.gaivotas) gaivotas(c, o);
     base(0.15);
     if (cam >= 4) {
@@ -693,8 +701,8 @@ const Mar = (() => {
     // rochedo + reflexo, veleiro + reflexo
     base(0.35);
     if (cam >= 5) {
-      c.save(); c.globalAlpha = 0.3; c.translate(0, ROCHEDO.base * 1.6 + 2); c.scale(1, -0.6); c.drawImage(S.roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140); c.restore();
-      c.drawImage(S.roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140);
+      c.save(); c.globalAlpha = 0.3; c.translate(0, ROCHEDO.base * 1.6 + 2); c.scale(1, -0.6); c.drawImage(S.roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140, 200, 260); c.restore();
+      c.drawImage(S.roc, ROCHEDO.cx - 100, ROCHEDO.cy - 140, 200, 260);
       if (o.barco !== false) {
         c.save(); c.globalAlpha = 0.45; c.translate(0, (BARCO.y + 8) * 2.1); c.scale(1, -1.1); veleiro(c, o.t, luz); c.restore();
         veleiro(c, o.t, luz);
@@ -704,22 +712,22 @@ const Mar = (() => {
     base(0.55);
     if (cam >= 6) {
       { const g = c.createLinearGradient(0, 780, 0, 900); g.addColorStop(0, 'rgba(22,12,36,.8)'); g.addColorStop(1, 'rgba(22,12,36,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(-M, 780); c.lineTo(790, 780); c.lineTo(900, 900); c.lineTo(-M, 900); c.fill(); }
-      c.drawImage(S.pen, S.PX0, S.PY0);
+      c.drawImage(S.pen, S.PX0, S.PY0, S.PW, S.PH);
       farol(c, o, luz);
       desenhaCapimTopo(c, o, luz);
       base(0.35); espuma(c, o);
     }
     base(1);
     if (cam >= 7) {
-      c.drawImage(S.pdir, 1400, 820);
-      c.drawImage(S.fre, S.FX0, S.FY0);
+      c.drawImage(S.pdir, 1400, 820, 520, 300);
+      c.drawImage(S.fre, S.FX0, S.FY0, S.FW, S.FH);
       desenhaFrente(c, o, luz);
       poeira(c, o);
     }
     // pós
     c.setTransform(1, 0, 0, 1, 0, 0);
     if (o.bloom !== false && luz) bloom(c, canvas, o.bloomForca ?? 1);
-    if (luz) { if (!grade) grade = offscreen(canvas.width, canvas.height); const gc = grade.getContext('2d'); gc.drawImage(canvas, 0, 0);
+    if (luz) { if (!grade || grade.width !== canvas.width) grade = offscreen(canvas.width, canvas.height); const gc = grade.getContext('2d'); gc.drawImage(canvas, 0, 0);
       c.filter = 'contrast(1.1) saturate(1.12)'; c.drawImage(grade, 0, 0); c.filter = 'none'; }
     c.setTransform(esc, 0, 0, esc, 0, 0);
     const v = c.createRadialGradient(W * 0.6, H * 0.5, H * 0.3, W / 2, H / 2, H * 1.05);
@@ -731,5 +739,6 @@ const Mar = (() => {
     }
   }
 
-  return { draw, W, H, HOR, SUN };
+  const info = () => ({ ...INFO, capim: LAM.length, flores: FLOR.length, capimTopo: CAPT.length, tracos: TRACOS.length, brilhos: ESTRELAS.length, poeira: POEIRA.length });
+  return { draw, info, W, H, HOR, SUN };
 })();

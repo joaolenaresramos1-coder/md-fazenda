@@ -1,0 +1,76 @@
+Esse pôr do sol é código. Cada nuvem, cada onda, cada folha de capim.
+Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens.
+São sete camadas. Um mar que reflete o céu de verdade, um farol, um veleiro, e mais de mil e oitocentas folhas de capim no vento.
+Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros reais do caminho.
+E no final, com o mesmo código, esse pôr do sol vira uma noite de lua cheia.
+No último vídeo eu perguntei: lua cheia sobre o mar, ou chuva de meteoros na cidade? Esse aqui responde a primeira.
+E tudo vai de graça na descrição. O motor da cena, os scripts, e a skill do Claude Code.
+
+Parte um. A regra da capa.
+Dessa vez, eu dei uma regra antes de começar.
+A cena precisa ser bonita o bastante pra virar a capa do vídeo. E precisa funcionar pequena, do tamanho de uma miniatura.
+Isso virou uma lista. Primeiro plano com detalhe, de cinco a sete camadas de profundidade, uma luz principal clara, e textura pintada.
+O jeito de virar vídeo é o mesmo do último. Uma página que desenha qualquer segundo, um navegador sem tela tirando um print de cada frame, e o ffmpeg juntando tudo.
+A diferença é o quanto cada frame calcula. Aqui, boa parte da imagem é calculada pixel por pixel.
+
+Parte dois. Céu e nuvens.
+O céu é um degradê de sete cores. Do índigo lá em cima, passando pelo roxo e pelo rosa, até o laranja no horizonte.
+Em volta do sol, três brilhos somados, cada um de um tamanho. E no meio, o disco.
+As nuvens começam como formas simples. Algumas elipses, misturadas com ruído, pra borda ficar fofa.
+Agora, a luz. O jeito óbvio é pintar a nuvem de uma cor só. Fica com cara de recorte de papel.
+O que funciona: cada pixel da nuvem dá até seis passos na direção do sol, e soma quanta nuvem encontra no caminho.
+Muita nuvem no caminho, o pixel fica na sombra, roxo. Pouca nuvem, ele acende em laranja.
+E a borda fina, bem perto do sol, ganha um brilho a mais. É a luz atravessando a nuvem.
+Isso é pesado. Então as nuvens são calculadas uma vez só, em meia resolução, e guardadas.
+Por cima, mais de trinta e sete mil pinceladas. Cada uma pega a cor que já está ali, e espalha um pouquinho.
+
+Parte três. O mar.
+O mar é a parte mais cara. A cada frame, são quase novecentos mil pixels de água, calculados um por um.
+Em cada pixel, três camadas de ondas, andando em direções e velocidades diferentes.
+Das ondas sai a inclinação da água. E a inclinação diz pra onde o reflexo olha no céu.
+O reflexo é o próprio céu, de cabeça pra baixo, entortado pelas ondas. Por isso o sol e as nuvens aparecem na água sozinhos.
+Perto do horizonte, a água reflete quase tudo. Aqui na frente, só uns trinta por cento. O resto é a cor do fundo do mar.
+Em cima, traços de onda e brilhos em cruz, piscando no caminho do sol.
+Agora, um erro real. A primeira versão do mar saiu assim. Cheia de manchas, com contorno duro.
+As ondas eram grandes demais, o reflexo olhava longe demais no céu, e um corte seco no brilho desenhava contornos.
+A correção levou algumas rodadas. Ondas menores, um reflexo mais contido, um brilho que sobe suave, e o mar em resolução cheia.
+Outro erro real. O reflexo do veleiro saiu espelhado na linha errada. O barco virou uma ampulheta.
+
+Parte quatro. Penhasco, farol e primeiro plano.
+O penhasco também é calculado pixel por pixel, mas uma vez só.
+O ruído vira um relevo. E o relevo decide pra onde cada pedacinho da pedra está virado, e quanta luz ele recebe.
+A luz do sol vem de trás e acende a borda. A luz do céu vem de cima. E um pouco de luz do mar vem de baixo.
+Aqui o erro real apareceu duas vezes. Com o relevo forte demais, a parede ficou cheia de escorridos laranja.
+A solução foi aceitar a luz. Com o sol atrás, a parede da frente fica na sombra. Ela ficou escura e limpa, e a luz ficou só nas bordas.
+Os tufos de capim também deram errado. Espalhados por igual, pareciam papel de parede. Agrupados em nove saliências, viraram vegetação.
+O farol é desenho vetorial. Um degradê faz a torre parecer redonda. Sombra de um lado, luz quente do outro.
+Lá em cima, dois fachos de luz giram. Quando um deles aponta pra câmera, a lanterna dá um clarão.
+No primeiro plano, mil trezentas e sessenta e nove folhas de capim, e sessenta e oito flores.
+O vento é a soma de duas ondas lentas e um ruído. Ele passa pelo campo como uma rajada.
+
+Parte cinco. Luz e acabamento.
+Faltava o brilho. O bloom é uma cópia pequena da imagem, só com as partes mais claras, borrada e somada por cima.
+Erro real: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.
+A correção foi subir o corte. Só o sol, a água brilhando e as lanternas passam pro bloom.
+Outro erro real, e o mais curioso. O sol sumiu.
+Os raios de luz eram uma mancha borrada pra fora do sol, empilhada quarenta vezes. Somado, isso estourava tudo em volta.
+A mancha ficou mais estreita e mais fraca. E vieram dezesseis fachos desenhados, partindo do sol, bem de leve.
+No fim, um pouco de contraste, uma vinheta, e um grão de filme.
+
+Parte seis. Mesmo código, outra luz.
+Agora, a parte que responde o último vídeo.
+Todas as cores da cena saem de um lugar só. Uma paleta, com as cores do céu, das nuvens, das pedras e das bordas.
+Pra virar noite, o código troca a paleta, sobe um pouco a lua, e acende duas mil e seiscentas estrelas.
+O resto é igual. A mesma conta das nuvens, agora iluminadas pela lua. O mesmo mar, agora refletindo um céu azul.
+O farol e as janelas continuam quentes. No meio de tudo azul, são eles que puxam o olho.
+E a mesma poeira dourada que flutuava no pôr do sol, no escuro, vira vaga-lume.
+Na hora de usar, muda uma palavra só. Modo sol, ou modo lua.
+
+Agora, tudo junto. Sete camadas, e uma câmera passeando devagar.
+Em alta definição, cada frame leva cerca de um terço de segundo pra calcular. Em 4K, cerca de um segundo.
+
+Tudo isso está na descrição, de graça.
+O motor da cena com o modo sol e o modo lua, os scripts de render, de voz e de áudio, e a skill do Claude Code.
+Você coloca a pasta em ponto claude, barra skills, no seu projeto, e pede o seu mar numa frase.
+Vai precisar de Node, Playwright, Python e ffmpeg instalados. Está tudo explicado no arquivo.
+E a chuva de meteoros na cidade? Fica pro próximo, se vocês quiserem. Me conta nos comentários.

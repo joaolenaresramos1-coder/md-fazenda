@@ -5,6 +5,8 @@
 <script src="mar.js"></script>
 <script>
 const cv = document.getElementById('c');
+const q0 = new URLSearchParams(location.search);
+if (q0.get('k') === '4') { cv.width = 3840; cv.height = 2160; }
 window.go = (o) => { const t0 = performance.now(); Mar.draw(cv, o); return performance.now() - t0; };
 const q = new URLSearchParams(location.search);
 if (q.has('t')) go({ t: +q.get('t') });
