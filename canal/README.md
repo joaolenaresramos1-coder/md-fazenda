@@ -13,7 +13,13 @@
 | `ANALISE_E_GUIA.md` | Análise do canal de referência e guia do nosso canal |
 | `previa/` | Prévia antiga, **não publicar** (tem afirmações erradas, veja `VERIFICACAO.md`) |
 
-## Refazer o vídeo com a voz boa (Gemini ou ElevenLabs)
+## 🎬 Vídeo 2, pronto para publicar: `video2/`
+
+Farol no mar: pôr do sol e lua cheia com o mesmo código. Vídeo `video2/farol-no-mar-claude-code.mp4` (7min34, 1080p, voz Charon),
+`video2/NARRACAO.txt`, `video2/TITULO.txt`, `video2/DESCRICAO_YOUTUBE.txt`, `video2/VERIFICACAO.md`,
+skill grátis `farol-no-mar.zip`, loops sem texto em `video2/loops/`. Detalhes em `video2/README.md`.
+
+## Refazer o vídeo 1 com a voz boa (Gemini ou ElevenLabs)
 
 ```bash
 cd canal/video1/src

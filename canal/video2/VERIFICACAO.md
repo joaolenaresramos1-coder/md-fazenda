@@ -12,7 +12,7 @@ Cada afirmação da narração e onde ela pode ser conferida. Código: `src/mar.
 | c2 | três brilhos somados | `corCeu`: g1, g2, g3 (tamanhos 380, 110 e 52) |
 | c5 | até seis passos na direção do sol | laço `for (k2 = 1; k2 <= 6; ...)`, 15 unidades por passo, para se passar do sol |
 | c8 | nuvens em meia resolução, calculadas uma vez | `NW = CW / 2`; resultado guardado em `cache[k]` |
-| c9 | mais de trinta e sete mil pinceladas, no céu, nas nuvens e no penhasco | `Mar.info().pinceladas` = 37.087 no modo sol (cerca de 26,7 mil no céu e nas nuvens e 10,4 mil no penhasco) |
+| c9 | mais de trinta e sete mil pinceladas, no céu, nas nuvens e no penhasco | `Mar.info().pinceladas` = 37.087 no modo sol (26.672 no céu e nas nuvens + 10.415 no penhasco, medido com `Mar.info().pincPen`; na lua, 37.085) |
 | m1 | quase novecentos mil pixels de água a cada frame | 1920 × (1080 − 612) = 898.560, calculados em `desenhaMar` a cada frame |
 | m3 | três camadas de ondas | `alturaOnda`: 3 termos de ruído com direções e velocidades diferentes |
 | m6 | perto do horizonte reflete quase tudo; na frente, uns trinta por cento | `Rf = 0.28 + 0.72·exp(−dy/150)`: 1,0 no horizonte, 0,312 na borda de baixo |
