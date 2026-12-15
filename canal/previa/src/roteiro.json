@@ -1,0 +1,138 @@
+[
+ {
+  "id": "h1",
+  "txt": "Cada estrela desse céu é código."
+ },
+ {
+  "id": "h2",
+  "txt": "Nada de desenho, nada de vídeo de IA, nada de banco de imagens.",
+  "tts": "Nada de desenho, nada de vídeo de inteligência artificial, nada de banco de imagens."
+ },
+ {
+  "id": "h3",
+  "txt": "Três mil estrelas, uma aurora, vaga-lumes, e um lago que reflete tudo."
+ },
+ {
+  "id": "h4",
+  "txt": "O Claude Code escreveu cada pixel do zero.",
+  "tts": "O Clóde Côude escreveu cada píxel do zero."
+ },
+ {
+  "id": "h5",
+  "txt": "Fica até o fim pra ver o erro que transformou meu céu numa árvore de Natal."
+ },
+ {
+  "id": "h6",
+  "txt": "E no final, a skill completa é sua, de graça.",
+  "tts": "E no final, a esquíl completa é sua, de graça."
+ },
+ {
+  "id": "p1",
+  "txt": "Parte um. O céu.",
+  "gap": 0.9
+ },
+ {
+  "id": "c1",
+  "txt": "Todo céu de anime começa com um degradê."
+ },
+ {
+  "id": "c2",
+  "txt": "Mas de preto pra azul, parece papel de parede."
+ },
+ {
+  "id": "c3",
+  "txt": "O truque são três cores. Azul-marinho no topo, violeta no meio, e um brilho quente no horizonte."
+ },
+ {
+  "id": "c4",
+  "txt": "Cada estrela é só uma linha de números. Posição, tamanho, brilho."
+ },
+ {
+  "id": "c5",
+  "txt": "E aqui está o erro. Na primeira versão, todas piscavam juntas."
+ },
+ {
+  "id": "c6",
+  "txt": "Parecia pisca-pisca de Natal."
+ },
+ {
+  "id": "c7",
+  "txt": "A correção: cada estrela ganha o seu próprio ritmo. E só uma em cada dez pisca de verdade."
+ },
+ {
+  "id": "p2",
+  "txt": "Parte dois. A aurora.",
+  "gap": 0.9
+ },
+ {
+  "id": "a1",
+  "txt": "Já a aurora é a parte difícil."
+ },
+ {
+  "id": "a2",
+  "txt": "Uma faixa sólida parece uma cortina de plástico."
+ },
+ {
+  "id": "a3",
+  "txt": "Aurora de verdade são cortinas de luz, em camadas. Verde embaixo, rosa no alto, sumindo no escuro."
+ },
+ {
+  "id": "a4",
+  "txt": "E cada cortina ondula numa velocidade diferente. É isso que dá vida."
+ },
+ {
+  "id": "p3",
+  "txt": "Parte três. O lago.",
+  "gap": 0.9
+ },
+ {
+  "id": "l1",
+  "txt": "Meu primeiro reflexo era só o céu de cabeça pra baixo."
+ },
+ {
+  "id": "l2",
+  "txt": "Parecia um espelho, não água."
+ },
+ {
+  "id": "l3",
+  "txt": "A correção: cortar o reflexo em faixas finas, e empurrar cada uma um pouquinho pro lado."
+ },
+ {
+  "id": "l4",
+  "txt": "Depois, escurecer tudo vinte por cento. A água sempre devolve menos luz."
+ },
+ {
+  "id": "l5",
+  "txt": "Os vaga-lumes são o toque final. Cada um segue o seu caminho, e acende devagar, como se respirasse."
+ },
+ {
+  "id": "f1",
+  "txt": "Agora, tudo junto. Cinco camadas, uma câmera subindo devagar.",
+  "gap": 0.9
+ },
+ {
+  "id": "f2",
+  "txt": "Vinte segundos. Seiscentos frames. Tudo código.",
+  "tts": "Vinte segundos. Seiscentos frêimes. Tudo código.",
+  "post": 12.0
+ },
+ {
+  "id": "e1",
+  "txt": "O céu inteiro está numa skill grátis do Claude Code. O link está no comentário fixado.",
+  "tts": "O céu inteiro está numa esquíl grátis do Clóde Côude. O link está no comentário fixado."
+ },
+ {
+  "id": "e2",
+  "txt": "Coloca a pasta em ponto claude, barra skills, e descreve a sua noite numa frase.",
+  "tts": "Coloca a pasta em ponto clóde, barra esquíls, e descreve a sua noite numa frase."
+ },
+ {
+  "id": "e3",
+  "txt": "E qual céu eu faço no próximo vídeo? Lua cheia sobre o mar, ou chuva de meteoros na cidade?"
+ },
+ {
+  "id": "e4",
+  "txt": "Me conta nos comentários.",
+  "post": 2.5
+ }
+]
