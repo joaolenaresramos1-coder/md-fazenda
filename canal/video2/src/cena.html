@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cena: pôr do sol no mar</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="mar.js"></script>
+<script>
+const cv = document.getElementById('c');
+window.go = (o) => { const t0 = performance.now(); Mar.draw(cv, o); return performance.now() - t0; };
+const q = new URLSearchParams(location.search);
+if (q.has('t')) go({ t: +q.get('t') });
+</script></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-600-normal.woff2); font-weight: 600; }
+body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;position:relative}
+canvas{position:absolute;inset:0;width:1280px;height:720px}
+.sombra{position:absolute;inset:0;pointer-events:none}
+.t{position:absolute;font:700 112px/0.95 News;color:#f6f0e4;text-shadow:0 6px 30px rgba(10,4,20,.85),0 2px 6px rgba(10,4,20,.6)}
+.t span{color:#ffb347}
+.c{position:absolute;font:500 21px Mono;letter-spacing:.2em;color:#e6dff0;text-shadow:0 2px 10px #000}
+.p{position:absolute;right:52px;bottom:48px;width:190px;height:140px}
+.p .a{position:absolute;left:0;top:0;width:80px;height:26px;background:#d98d22;border-radius:10px 10px 0 0}
+.p .b{position:absolute;top:16px;width:190px;height:124px;background:linear-gradient(#f0ad45,#e39a2e);border-radius:4px 12px 12px 12px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;box-sizing:border-box;font:500 15px Mono;color:#3d2706}
+.p .g{position:absolute;right:-18px;top:-4px;background:#e0604f;color:#fff;font:600 20px Sans;padding:5px 12px;border-radius:5px;transform:rotate(8deg)}
+.chip{position:absolute;font:600 26px Sans;padding:8px 18px;border-radius:999px;background:rgba(14,10,26,.82);color:#f0eadf;border:1px solid rgba(255,255,255,.18)}
+.chip.ambar{background:#e9a23b;color:#1c1407;border-color:transparent}
+.div{position:absolute;top:0;bottom:0;width:6px;background:#f6f0e4;box-shadow:0 0 30px rgba(0,0,0,.6)}
+</style></head><body>
+<canvas id="a" width="1920" height="1080"></canvas>
+<canvas id="b" width="1920" height="1080" style="display:none"></canvas>
+<div id="ui"></div>
+<script src="mar.js"></script>
+<script>
+const v = +(new URLSearchParams(location.search).get('v') || 1);
+const A = document.getElementById('a'), B = document.getElementById('b'), ui = document.getElementById('ui');
+const pasta = '<div class="p"><div class="a"></div><div class="b">farol-no-mar/</div><div class="g">GRÁTIS</div></div>';
+const T = 0.45;
+if (v === 1) {
+  Mar.draw(A, { t: T, zoom: 1.06, zx: 760, zy: 520 });
+  ui.innerHTML = `<div class="sombra" style="background:linear-gradient(90deg,rgba(12,6,24,.72) 0%,rgba(12,6,24,.35) 38%,rgba(12,6,24,0) 55%)"></div>
+  <div class="c" style="left:58px;top:404px">100% CÓDIGO · CLAUDE CODE</div>
+  <div class="t" style="left:52px;top:444px">Pôr do sol<br><span>sem desenhar</span></div>` + pasta;
+} else if (v === 2) {
+  Mar.draw(A, { t: T, zoom: 1.22, zx: 1060, zy: 400 });
+  ui.innerHTML = `<div class="sombra" style="background:linear-gradient(0deg,rgba(12,6,24,.75) 0%,rgba(12,6,24,0) 42%)"></div>
+  <div class="t" style="left:56px;top:520px;font-size:104px">Só <span>código</span>.</div>
+  <div class="c" style="left:62px;top:486px">CLAUDE CODE · NENHUMA IMAGEM</div>` + pasta;
+} else if (v === 3) {
+  Mar.draw(A, { t: T, modo: 'lua', zoom: 1.06, zx: 760, zy: 520 });
+  ui.innerHTML = `<div class="sombra" style="background:radial-gradient(ellipse 60% 55% at 0% 100%,rgba(2,4,14,.8),rgba(2,4,14,0))"></div>
+  <div class="c" style="left:58px;top:404px">100% CÓDIGO · CLAUDE CODE</div>
+  <div class="t" style="left:52px;top:444px">Lua cheia<br><span>sem desenhar</span></div>` + pasta;
+} else {
+  Mar.draw(A, { t: T, zoom: 1.08, zx: 1000, zy: 600 });
+  B.style.display = 'block';
+  Mar.draw(B, { t: T, modo: 'lua', zoom: 1.08, zx: 1000, zy: 600 });
+  B.style.clipPath = 'polygon(62% 0, 100% 0, 100% 100%, 54% 100%)';
+  ui.innerHTML = `<div class="div" style="left:58%;transform:skewX(-6.3deg)"></div>
+  <div class="chip ambar" style="left:44px;top:40px">pôr do sol</div>
+  <div class="chip" style="right:44px;top:40px;background:rgba(200,215,245,.92);color:#0b1020">lua cheia</div>
+  <div class="t" style="left:44px;top:566px;font-size:80px">Mesmo código.<br><span>Outra luz.</span></div>`;
+}
+</script></body></html>
