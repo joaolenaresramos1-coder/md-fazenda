@@ -353,7 +353,7 @@ shot('fim', FIM, (s) => {
     <svg width="74" height="74" viewBox="0 0 74 74"><rect x="2" y="2" width="70" height="70" rx="18" fill="#1d2440" stroke="rgba(255,255,255,.15)"/>
       <text x="13" y="48" font-family="Mono" font-size="30" fill="#f2ede3">{</text><text x="47" y="48" font-family="Mono" font-size="30" fill="#f2ede3">}</text>
       <path d="M37 22 L40 34 L52 37 L40 40 L37 52 L34 40 L22 37 L34 34 Z" fill="#e9a23b"/></svg>
-    <div class="nome">Cena em Código</div><div class="tag2">Animação de cinema, feita com Claude Code</div></div>`, s);
+    <div class="nome">Descodificando</div><div class="tag2">Animação de cinema, feita com Claude Code</div></div>`, s);
   return t => { fade(lg, ap(t, TL.total + .2, .8)); };
 });
 

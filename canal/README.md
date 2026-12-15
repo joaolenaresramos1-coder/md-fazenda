@@ -1,4 +1,4 @@
-# Canal "Cena em Código"
+# Canal "Descodificando"
 
 ## 🎬 Vídeo 1, pronto para publicar: `video1/`
 

@@ -32,7 +32,7 @@ def post_json(url, corpo, cab):
 def voz_gemini(texto, wav):
     modelo = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
     estilo = os.environ.get("GEMINI_ESTILO", "Fale em português do Brasil, num tom calmo, amigável e confiante")
-    corpo = {"contents": [{"parts": [{"text": f"{estilo}: {texto}"}]}],
+    corpo = {"contents": [{"parts": [{"text": f"{estilo}: {texto}" if estilo else texto}]}],   # GEMINI_ESTILO="" manda só o texto (modelos que leem a instrução em voz alta)
              "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
                  "prebuiltVoiceConfig": {"voiceName": os.environ.get("GEMINI_VOZ", "Charon")}}}}}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"

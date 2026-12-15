@@ -74,10 +74,8 @@ rampa(0, 2.0, 0, 1)
 tem_final = all(k in L for k in ("f1", "f2", "e1"))   # silêncio + plano final só se o roteiro tiver f1, f2 e e1
 fim_f1 = L["f1"]["start"] + L["f1"]["dur"] if tem_final else 0
 if tem_final:
-    inicio_final = L["f2"]["start"]
-    j = rampa(fim_f1 - 1.6, fim_f1 - 0.2, 1, 0)                 # silêncio...
-    env[j:int(inicio_final * SR)] = 0
-    j = rampa(inicio_final, inicio_final + 0.08, 0, 5.0)        # ...e entra junto com a imagem
+    fim_f2 = L["f2"]["start"] + L["f2"]["dur"]                  # a música sobe quando a narração para
+    j = rampa(fim_f2 + 0.2, fim_f2 + 2.5, 1, 5.0)               # e a cena passeia sozinha (pôr do sol -> noite)
     env[j:int((L["e1"]["start"] - 1.5) * SR)] = 5.0
     j = rampa(L["e1"]["start"] - 1.5, L["e1"]["start"], 5.0, 1)
 rampa(dur - 3.5, dur, 1, 0)

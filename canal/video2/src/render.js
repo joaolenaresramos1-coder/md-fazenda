@@ -14,6 +14,7 @@ fs.mkdirSync(outDir, { recursive: true });
     p.on('pageerror', e => console.error('ERRO NA PÁGINA:', e.message));
     await p.goto('file://' + path.join(__dirname, 'index.html'));
     await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(() => window.PRONTO || null);
     return p;
   };
   if (soTempos) {                          // modo de checagem: só alguns tempos

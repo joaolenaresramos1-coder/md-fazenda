@@ -1,4 +1,4 @@
-# ceu-noturno: skill grátis do canal Cena em Código
+# ceu-noturno: skill grátis do canal Descodificando
 
 ## 1. Instalar no Claude Code
 

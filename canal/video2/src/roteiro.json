@@ -95,7 +95,7 @@
  },
  {
   "id": "c9",
-  "txt": "Por cima, mais de trinta e sete mil pinceladas. Cada uma pega a cor que já está ali, e espalha um pouquinho."
+  "txt": "Por cima, mais de trinta e sete mil pinceladas, no céu, nas nuvens e no penhasco. Cada uma pega a cor que já está ali, e espalha um pouquinho."
  },
  {
   "id": "p3",
@@ -212,11 +212,11 @@
  },
  {
   "id": "l5",
-  "txt": "Os raios de luz eram uma mancha borrada pra fora do sol, empilhada quarenta vezes. Somado, isso estourava tudo em volta."
+  "txt": "Eram dois brilhos somados. O brilho em volta do sol, forte demais. E os raios de luz, uma mancha borrada pra fora do sol, empilhada quarenta vezes."
  },
  {
   "id": "l6",
-  "txt": "A mancha ficou mais estreita e mais fraca. E vieram dezesseis fachos desenhados, partindo do sol, bem de leve."
+  "txt": "Os dois ficaram mais fracos, e a mancha, mais estreita. Depois vieram dezesseis fachos desenhados, partindo do sol, bem de leve."
  },
  {
   "id": "l7",
@@ -261,10 +261,10 @@
  },
  {
   "id": "f2",
-  "txt": "Em alta definição, cada frame leva cerca de um terço de segundo pra calcular. Em 4K, cerca de um segundo.",
+  "txt": "Em alta definição, cada frame leva menos de um terço de segundo pra calcular. Em 4K, cerca de um segundo.",
   "gap": 1.0,
   "hold": 22.0,
-  "tts": "Em alta definição, cada frame leva cerca de um terço de segundo pra calcular. Em quatro cá, cerca de um segundo."
+  "tts": "Em alta definição, cada frame leva menos de um terço de segundo pra calcular. Em quatro cá, cerca de um segundo."
  },
  {
   "id": "e1",

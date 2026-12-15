@@ -5,7 +5,7 @@ description: Cria vídeos explicativos com cenas de céu noturno estilo anime fe
 
 # Céu noturno de anime → vídeo
 
-Tudo o que foi usado no vídeo "Como fazer um céu noturno de anime com Claude Code" (canal Cena em Código).
+Tudo o que foi usado no vídeo "Como fazer um céu noturno de anime com Claude Code" (canal Descodificando).
 
 ```
 ceu-noturno/

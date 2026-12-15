@@ -1,4 +1,4 @@
-# Canal "Cena em Código": regras para os próximos vídeos
+# Canal "Descodificando": regras para os próximos vídeos
 
 Material do canal: `canal/` (comece por `canal/README.md`, `canal/ANALISE_E_GUIA.md` e `canal/VERIFICACAO.md`).
 

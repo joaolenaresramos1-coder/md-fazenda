@@ -133,7 +133,7 @@ Todas as partes seguem o mesmo ciclo de 4 tempos. É isso que deixa o vídeo vic
 
 ## 9. Nosso canal
 
-- **Nome provisório:** *Cena em Código*. Tagline: *Animação de cinema, feita com Claude Code.*
+- **Nome do canal:** *Descodificando* (o nome provisório era "Cena em Código"). Tagline: *Animação de cinema, feita com Claude Code.*
 - **Por que outro nome e outro logo:** dá para seguir o mesmo formato, estilo e proposta, mas o canal precisa ter identidade própria. Não vamos copiar o nome, o logo nem as cenas deles. Os temas também são diferentes.
 - **Idioma:** português do Brasil. O nicho "Claude Code + animação" em português ainda está praticamente vazio.
 - **Promessa obrigatória:** se o vídeo promete a skill grátis, a skill **tem que existir**. A skill do vídeo-prévia já está em `canal/skills/ceu-noturno/`.

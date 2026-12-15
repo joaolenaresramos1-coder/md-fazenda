@@ -22,7 +22,7 @@ O que funciona: cada pixel da nuvem dá até seis passos na direção do sol, e 
 Muita nuvem no caminho, o pixel fica na sombra, roxo. Pouca nuvem, ele acende em laranja.
 E a borda fina, bem perto do sol, ganha um brilho a mais. É a luz atravessando a nuvem.
 Isso é pesado. Então as nuvens são calculadas uma vez só, em meia resolução, e guardadas.
-Por cima, mais de trinta e sete mil pinceladas. Cada uma pega a cor que já está ali, e espalha um pouquinho.
+Por cima, mais de trinta e sete mil pinceladas, no céu, nas nuvens e no penhasco. Cada uma pega a cor que já está ali, e espalha um pouquinho.
 
 Parte três. O mar.
 O mar é a parte mais cara. A cada frame, são quase novecentos mil pixels de água, calculados um por um.
@@ -53,8 +53,8 @@ Faltava o brilho. O bloom é uma cópia pequena da imagem, só com as partes mai
 Erro real: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.
 A correção foi subir o corte. Só o sol, a água brilhando e as lanternas passam pro bloom.
 Outro erro real, e o mais curioso. O sol sumiu.
-Os raios de luz eram uma mancha borrada pra fora do sol, empilhada quarenta vezes. Somado, isso estourava tudo em volta.
-A mancha ficou mais estreita e mais fraca. E vieram dezesseis fachos desenhados, partindo do sol, bem de leve.
+Eram dois brilhos somados. O brilho em volta do sol, forte demais. E os raios de luz, uma mancha borrada pra fora do sol, empilhada quarenta vezes.
+Os dois ficaram mais fracos, e a mancha, mais estreita. Depois vieram dezesseis fachos desenhados, partindo do sol, bem de leve.
 No fim, um pouco de contraste, uma vinheta, e um grão de filme.
 
 Parte seis. Mesmo código, outra luz.
@@ -67,7 +67,7 @@ E a mesma poeira dourada que flutuava no pôr do sol, no escuro, vira vaga-lume.
 Na hora de usar, muda uma palavra só. Modo sol, ou modo lua.
 
 Agora, tudo junto. Sete camadas, e uma câmera passeando devagar.
-Em alta definição, cada frame leva cerca de um terço de segundo pra calcular. Em 4K, cerca de um segundo.
+Em alta definição, cada frame leva menos de um terço de segundo pra calcular. Em 4K, cerca de um segundo.
 
 Tudo isso está na descrição, de graça.
 O motor da cena com o modo sol e o modo lua, os scripts de render, de voz e de áudio, e a skill do Claude Code.
