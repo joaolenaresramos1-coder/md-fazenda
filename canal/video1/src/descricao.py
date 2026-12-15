@@ -25,7 +25,7 @@ Como usar:
 ⏱️ Capítulos
 """ + "\n".join(f"{mmss(t)} {n}" for t, n in caps) + """
 
-Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: """ + {"gemini": "Google Gemini TTS", "elevenlabs": "ElevenLabs", "piper": "Piper (voz offline)"}.get(tl.get("voz", "piper"), "TTS") + """. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python""" + {"gemini": ". Voz: Google Gemini TTS", "elevenlabs": ". Voz: ElevenLabs", "piper": ". Voz: Piper (voz offline)"}.get(tl.get("voz"), "") + """. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
 
 Qual céu no próximo vídeo: lua cheia sobre o mar ou chuva de meteoros na cidade? Comenta aí 👇
 

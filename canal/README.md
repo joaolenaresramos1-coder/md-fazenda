@@ -4,7 +4,7 @@
 
 | Arquivo | O que é |
 |---|---|
-| `video1/ceu-noturno-anime-claude-code.mp4` | Vídeo completo (~7min30, 1080p). **A voz é de rascunho (offline)**: refaça com a sua chave de API (passo abaixo) |
+| `video1/ceu-noturno-anime-claude-code.mp4` | Vídeo completo (6min47, 1080p) com a narração gravada (`video1/voz/narracao-original.wav`) |
 | `video1/ROTEIRO_NARRACAO.md` | Roteiro de narração, separado por partes, uma fala por linha |
 | `video1/DESCRICAO_YOUTUBE.txt` | Descrição pronta, com capítulos (cole o link da skill no lugar indicado) |
 | `video1/thumbnail.jpg` | Thumbnail |
@@ -26,3 +26,14 @@ python3 descricao.py ../build/voz/timeline.json "LINK_DA_SKILL" > ../DESCRICAO_Y
 ```
 
 Os slides se ajustam sozinhos aos tempos da voz nova.
+
+## Usar uma narração gravada num arquivo só
+
+```bash
+cd canal/video1/src
+python3 words.py ../voz/narracao-original.wav ../build/palavras.json   # transcrição com tempo por palavra (faster-whisper)
+python3 cortar_narracao.py roteiro.json ../voz/narracao-original.wav ../build/palavras.json ../build/voz
+TTS=gravada python3 tts.py roteiro.json ../build/voz
+```
+
+Depois siga os passos de render, áudio e ffmpeg acima.

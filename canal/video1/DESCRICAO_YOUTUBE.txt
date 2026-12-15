@@ -15,17 +15,17 @@ Como usar:
 
 ⏱️ Capítulos
 0:00 Cena pronta: tudo é código
-0:33 Do código ao vídeo
-1:27 O céu e as 3.000 estrelas
-2:16 A aurora (e o erro das listras)
-3:17 O lago e o reflexo
-4:00 Vaga-lumes e profundidade
-4:35 A voz e o som
-5:39 O que ninguém te conta
-6:26 O plano final (20 s)
-6:52 Skill grátis
+0:29 Do código ao vídeo
+1:15 O céu e as 3.000 estrelas
+1:58 A aurora (e o erro das listras)
+2:53 O lago e o reflexo
+3:32 Vaga-lumes e profundidade
+4:06 A voz e o som
+5:02 O que ninguém te conta
+5:44 O plano final (20 s)
+6:10 Skill grátis
 
-Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: Piper (voz offline). Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
 
 Qual céu no próximo vídeo: lua cheia sobre o mar ou chuva de meteoros na cidade? Comenta aí 👇
 

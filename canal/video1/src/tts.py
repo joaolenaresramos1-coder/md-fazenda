@@ -61,6 +61,7 @@ for i, ln in enumerate(lines):
     t = max(t + ln.get("gap", 0), proximo_min)
     wav = f"{out}/{i:02d}_{ln['id']}.wav"
     if not os.path.exists(wav) or os.environ.get("REFAZER"):
+        if MOTOR == "gravada": raise SystemExit(f"falta a gravação {wav} (rode cortar_narracao.py antes)")
         if MOTOR == "gemini": voz_gemini(ln["txt"], wav)
         elif MOTOR == "elevenlabs": voz_elevenlabs(ln["txt"], wav)
         else: voz_piper(ln.get("tts", ln["txt"]), wav)
