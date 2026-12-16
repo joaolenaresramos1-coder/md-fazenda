@@ -5,4 +5,6 @@ Título (escolha um):
 3. Como fazer um pôr do sol de cinema com Claude Code (sem desenhar nada)
 
 Arquivo do vídeo: farol-no-mar-claude-code.mp4
-Imagem da capa: capas/cena_por-do-sol.jpg ou capas/cena_lua-cheia.jpg (sem texto, para você montar a capa)
+Capa pronta (1280×720, estilo das referências): capas/youtube/capa_A_fez-este-mar.jpg, capa_B_mudou-a-luz.jpg ou capa_C_sol-e-lua.jpg.
+Refazer: cd src && node capa_yt.js pasta_saida A,B,C (gera em 2x; reduza para 1280×720).
+Cena sem texto: capas/cena_por-do-sol.jpg e capas/cena_lua-cheia.jpg.

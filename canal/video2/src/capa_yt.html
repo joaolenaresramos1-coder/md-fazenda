@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capa YouTube</title>
+<style>
+@font-face{font-family:IB;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
+@font-face{font-family:IX;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+body{position:relative;background:#f1e8da;
+  background-image:radial-gradient(rgba(80,60,40,.13) 1.3px,transparent 1.6px);background-size:22px 22px;font-family:IB}
+.abs{position:absolute}
+.card{position:absolute;border:6px solid #111;border-radius:26px;box-shadow:9px 9px 0 #111;overflow:hidden;background:#000}
+.card img{position:absolute;display:block}
+.tag{position:absolute;font-family:IB;color:#fff;text-transform:uppercase;line-height:1;white-space:nowrap;
+  border:5px solid #111;border-radius:12px;box-shadow:7px 7px 0 #111;letter-spacing:-.02em}
+.preto{background:#111}.verm{background:#d7261e}
+.rot{font-family:IB;position:absolute;background:#111;color:#fff;font-size:34px;padding:9px 15px 7px;border-radius:9px;letter-spacing:-.01em}
+.icone{position:absolute;width:190px;height:190px;border-radius:40px;background:#e2703f;border:6px solid #111;box-shadow:9px 9px 0 #111}
+.arq{position:absolute;width:150px;height:180px;background:#fff;border:5px solid #111;border-radius:12px;box-shadow:7px 7px 0 #111;
+  clip-path:none}
+.arq .dobra{position:absolute;right:-5px;top:-5px;width:44px;height:44px;background:#f1e8da;border-left:5px solid #111;border-bottom:5px solid #111;border-bottom-left-radius:10px}
+.arq b{position:absolute;left:0;right:0;top:100px;text-align:center;font-family:IX;font-size:30px;color:#222;letter-spacing:-.02em}
+.arq i{position:absolute;left:0;right:0;top:138px;text-align:center;font-family:JM;font-style:normal;font-size:19px;color:#222}
+.sep{position:absolute;top:0;bottom:0;width:7px;background:#111}
+</style></head><body>
+<script>
+const q = new URLSearchParams(location.search), V = q.get('v') || 'A';
+const SOL = '../capas/cena_por-do-sol.jpg', LUA = '../capas/cena_lua-cheia.jpg';
+const B = document.body;
+const add = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; B.appendChild(e); return e; };
+
+// faísca: 12 raios afinando, comprimentos variados (desenho próprio)
+function faisca(cor, tam) {
+  const L = [1, .78, .95, .72, .9, .8, 1, .74, .93, .7, .88, .82];
+  let s = `<svg width="${tam}" height="${tam}" viewBox="-50 -50 100 100">`;
+  L.forEach((l, i) => {
+    const a = i / 12 * Math.PI * 2 + .12, r0 = 2, r1 = 44 * l;
+    const x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0, x1 = Math.cos(a) * r1, y1 = Math.sin(a) * r1;
+    s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${cor}" stroke-width="9" stroke-linecap="round"/>`;
+  });
+  return s + '</svg>';
+}
+function icone(x, y, rot = -4, esc = 1) {
+  add(`<div class="icone" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${esc})"><div class="abs" style="left:22px;top:22px">${faisca('#fff', 134)}</div></div>`);
+}
+function seta(x, y, w = 150, rot = 0) {
+  add(`<svg class="abs" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg);overflow:visible" width="${w}" height="110" viewBox="0 0 ${w} 110">
+   <path d="M6 36 H${w - 62} V8 L${w - 6} 55 L${w - 62} 102 V74 H6 Z" fill="#f5ab1b" stroke="#111" stroke-width="8" stroke-linejoin="round"/></svg>`);
+}
+function arquivo(x, y, rot = -6) {
+  add(`<div class="abs" style="left:${x}px;top:${y}px;width:160px;height:190px;transform:rotate(${rot}deg)">
+   <svg class="abs" style="left:0;top:0;overflow:visible" width="160" height="190">
+    <path d="M14 6 H112 L154 48 V176 Q154 184 146 184 H14 Q6 184 6 176 V14 Q6 6 14 6 Z" transform="translate(7 7)" fill="#111"/>
+    <path d="M14 6 H112 L154 48 V176 Q154 184 146 184 H14 Q6 184 6 176 V14 Q6 6 14 6 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M112 6 V40 Q112 48 120 48 H154 Z" fill="#e6ded2" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+   <div class="abs" style="left:36px;top:18px">${faisca('#e2703f', 78)}</div>
+   <div class="abs" style="left:0;right:0;top:104px;text-align:center;font-family:IX;font-size:31px;color:#1a1a1a;letter-spacing:-.02em">Claude</div>
+   <div class="abs" style="left:0;right:0;top:144px;text-align:center;font-family:JM;font-size:19px;color:#1a1a1a">SKILL.md</div></div>`);
+}
+function tag(txt, x, y, cls, fs, rot = 0, pad = '14px 22px 10px') {
+  return add(`<div class="tag ${cls}" style="left:${x}px;top:${y}px;font-size:${fs}px;padding:${pad};transform:rotate(${rot}deg)">${txt}</div>`);
+}
+function cartao(x, y, w, h, rot, img, ox = 0, oy = 0, iw = null) {
+  iw = iw || w + 20; const ih = iw * 9 / 16;
+  return add(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)">
+   <img src="${img}" style="width:${iw}px;height:${ih}px;left:${ox}px;top:${oy}px"></div>`);
+}
+
+if (V === 'A') {            // como as capas "FEZ ESTE CÉU": um cartão grande, só o pôr do sol
+  cartao(300, 24, 930, 636, 1.2, SOL, -150, -14, 1160);
+  icone(28, 170, -5); seta(232, 225, 120);
+  tag('Claude', 22, 448, 'preto', 96, -2);
+  tag('fez este mar', 52, 566, 'verm', 92, -1.5, '12px 22px 10px');
+  arquivo(868, 462, -7); tag('grátis', 1010, 556, 'verm', 58, -6, '10px 16px 8px');
+}
+if (V === 'B') {            // como "MUDOU O CLIMA": duas cenas, mesmo código
+  cartao(668, 26, 586, 318, -0.8, SOL, -8, -6, 600);
+  cartao(668, 374, 586, 318, 0.8, LUA, -8, -6, 600);
+  add(`<div class="rot" style="left:694px;top:50px;font-size:30px">PÔR DO SOL</div>`);
+  add(`<div class="rot" style="left:694px;top:400px;font-size:30px">LUA CHEIA</div>`);
+  icone(26, 40, -5, .92); arquivo(262, 34, 6); seta(486, 60, 140);
+  tag('grátis', 420, 178, 'verm', 54, -5, '10px 16px 8px');
+  tag('Claude', 22, 290, 'preto', 104, -2);
+  tag('mudou', 30, 410, 'verm', 104, -1.5, '12px 22px 10px');
+  tag('a luz', 30, 534, 'verm', 104, -1, '12px 22px 10px');
+}
+if (V === 'C') {            // um cartão cortado na diagonal: metade sol, metade lua
+  const c = cartao(300, 24, 930, 636, 1.2, SOL, -150, -14, 1160);
+  c.insertAdjacentHTML('beforeend', `<img src="${LUA}" style="width:1160px;height:652.5px;left:-150px;top:-14px;clip-path:polygon(64% 0,100% 0,100% 100%,44% 100%)">
+   <svg class="abs" style="left:0;top:0" width="930" height="640"><line x1="${0.64*1160-150}" y1="-10" x2="${0.44*1160-150}" y2="660" stroke="#111" stroke-width="8"/></svg>`);
+  add(`<div class="rot" style="left:340px;top:52px;transform:rotate(1.2deg)">SOL</div>`);
+  add(`<div class="rot" style="left:1120px;top:70px;transform:rotate(1.2deg)">LUA</div>`);
+  icone(28, 170, -5); seta(232, 225, 120);
+  tag('Claude', 22, 448, 'preto', 96, -2);
+  tag('fez este mar', 52, 566, 'verm', 92, -1.5, '12px 22px 10px');
+  arquivo(868, 462, -7); tag('grátis', 1010, 556, 'verm', 58, -6, '10px 16px 8px');
+}
+</script></body></html>
