@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>versão antiga</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>document.write('<script src="../../historico/' + (location.hash.slice(1) || 'cidade_v00.js') + '"><\/script>');</script>
+<script>const cv = document.getElementById('c'); window.go = (o) => { const t0 = performance.now(); Cidade.draw(cv, o); return performance.now() - t0; };</script>
+</body></html>

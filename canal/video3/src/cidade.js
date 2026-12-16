@@ -987,9 +987,10 @@ const Cidade = (() => {
     if (X.textura) { c.globalAlpha = 0.05; c.globalCompositeOperation = 'overlay'; c.fillStyle = c.createPattern(graos[Math.floor(t * 24) % 4], 'repeat'); c.fillRect(0, 0, W, H); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   }
   // ---------- barcos e roda-gigante (a cada frame) ----------
+  let BALSA = null;
   function balsa(c, t) {
     const u = ((t / 90 + 0.3) % 1 + 1) % 1, bx = mix(1440, 260, u), by = 792 + Math.sin(t * 0.9) * 0.5, k = 0.92;
-    const P = (x, y) => [bx + x * k, by + y * k];
+    let ox = bx, oy = by; const P = (x, y) => [ox + x * k, oy + y * k];
     // esteira: espuma em V atrás da popa (o barco vai para a esquerda) e onda na proa
     c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
     for (let i = 0; i < 34; i++) { const d = i * 7 + ((t * 18) % 7), a = 0.5 * (1 - d / 240);
@@ -1000,13 +1001,13 @@ const Cidade = (() => {
     c.restore();
     const corpo = (c) => {
       // casco: proa alta à esquerda
-      const g = c.createLinearGradient(0, by - 18 * k, 0, by + 3); g.addColorStop(0, '#2c2a62'); g.addColorStop(1, '#141234'); c.fillStyle = g;
+      const g = c.createLinearGradient(0, oy - 18 * k, 0, oy + 3); g.addColorStop(0, '#2c2a62'); g.addColorStop(1, '#141234'); c.fillStyle = g;
       c.beginPath(); c.moveTo(...P(98, -17)); c.lineTo(...P(92, 2)); c.lineTo(...P(-78, 2)); c.quadraticCurveTo(...P(-98, 0), ...P(-108, -22)); c.lineTo(...P(98, -17)); c.fill();
       c.fillStyle = '#e8e4f4'; c.beginPath(); c.moveTo(...P(-106, -19)); c.lineTo(...P(97, -14.5)); c.lineTo(...P(96, -12)); c.lineTo(...P(-102, -16)); c.fill();   // faixa branca
       c.fillStyle = '#c23c3c'; c.fillRect(...P(-80, -1.5), 172 * k, 3);                                                            // faixa vermelha na linha d'água
       // convés principal e de cima (brancos, iluminados pela lua de um lado)
       for (const [x0, x1, y0, y1] of [[-74, 82, -36, -17], [-58, 58, -52, -36]]) {
-        const gg = c.createLinearGradient(bx + x0 * k, 0, bx + x1 * k, 0); gg.addColorStop(0, '#6a6c9e'); gg.addColorStop(1, '#a4a8d4'); c.fillStyle = gg;
+        const gg = c.createLinearGradient(ox + x0 * k, 0, ox + x1 * k, 0); gg.addColorStop(0, '#6a6c9e'); gg.addColorStop(1, '#a4a8d4'); c.fillStyle = gg;
         c.fillRect(...P(x0, y0), (x1 - x0) * k, (y1 - y0) * k); c.fillStyle = 'rgba(235,240,255,.8)'; c.fillRect(...P(x0 - 2, y0 - 1.5), (x1 - x0 + 4) * k, 1.6); }
       // casa do leme e chaminé
       c.fillStyle = '#9a9ccc'; c.beginPath(); c.moveTo(...P(-70, -52)); c.lineTo(...P(-64, -64)); c.lineTo(...P(-34, -64)); c.lineTo(...P(-34, -52)); c.fill();
@@ -1025,12 +1026,19 @@ const Cidade = (() => {
         c.fillStyle = lit ? (r() < 0.75 ? '#ffd496' : '#fff0d0') : '#3a3a6a'; c.fillRect(...P(x, -32), 5 * k, 6 * k); }
       for (let i = 0; i < 12; i++) { const x = -52 + i * 9, lit = r() < 0.7; if (on !== lit) continue; c.fillStyle = lit ? '#ffe2b0' : '#3a3a6a'; c.fillRect(...P(x, -48), 5 * k, 5 * k); }
     };
-    // reflexo (espelhado, mais escuro, tremendo em faixas)
-    c.save(); c.globalAlpha = 0.16; c.filter = 'blur(1.6px)'; c.translate(0, 2 * (by + 2)); c.scale(1, -1); corpo(c); janelas(c, true); janelas(c, false); c.filter = 'none'; c.restore();
+    // o barco não muda de forma: é desenhado uma vez numa imagem guardada (e o reflexo desfocado, uma vez só)
+    if (!BALSA || BALSA.q !== Q) {
+      const q = Q, w = 260, h = 130, x0 = 140, y0 = 110, spr = offscreen(w * q, h * q), k2 = spr.getContext('2d');
+      k2.setTransform(q, 0, 0, q, 0, 0); ox = x0; oy = y0; corpo(k2); janelas(k2, true); janelas(k2, false);
+      const ref = offscreen(w * q, h * q), k3 = ref.getContext('2d'); k3.filter = `blur(${1.6 * q}px)`; k3.translate(0, h * q); k3.scale(1, -1); k3.drawImage(spr, 0, 0); k3.filter = 'none';
+      BALSA = { q, spr, ref, w, h, x0, y0 }; ox = bx; oy = by;
+    }
+    // reflexo: a imagem espelhada na linha d'água (by + 2) e as luzes das janelas esticadas na água
+    c.save(); c.globalAlpha = 0.16; c.drawImage(BALSA.ref, bx - BALSA.x0, 2 * (by + 2) - (by - BALSA.y0) - BALSA.h, BALSA.w, BALSA.h); c.restore();
     c.save(); c.globalCompositeOperation = 'lighter'; const r = rng(Math.floor(t * 8));
     for (let i = 0; i < 18; i++) { const x = bx + (-70 + i * 8.6 + 2.5) * k + (r() - 0.5) * 2; c.fillStyle = `rgba(255,200,130,${0.16 + r() * 0.12})`; c.fillRect(x - 1.5, by + 6 + r() * 4, 3, 10 + r() * 16); }
     c.restore();
-    corpo(c); janelas(c, true); janelas(c, false);
+    c.drawImage(BALSA.spr, bx - BALSA.x0, by - BALSA.y0, BALSA.w, BALSA.h);
     // boias salva-vidas
     for (const x of [-66, 74]) { c.strokeStyle = '#ff7a3a'; c.lineWidth = 1.8; c.beginPath(); c.arc(...P(x, -26), 2.8, 0, TAU); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 0.8; c.beginPath(); c.arc(...P(x, -26), 2.8, -0.4, 0.4); c.stroke(); }
     // luzes: varal do mastro até a popa, topo do mastro, bordos, farol de proa
@@ -1058,7 +1066,7 @@ const Cidade = (() => {
       c.fillStyle = '#2a2858'; c.fillRect(-10, -12, 10, 6);
     };
     c.save(); c.translate(x, y); c.rotate(rot);
-    c.save(); c.scale(1, -1); c.translate(0, -6); c.globalAlpha = 0.16; c.filter = 'blur(1.2px)'; forma(c); c.filter = 'none'; c.restore();
+    c.save(); c.scale(1, -1); c.translate(0, -6); c.globalAlpha = 0.13; forma(c); c.restore();
     forma(c);
     c.globalCompositeOperation = 'lighter'; const k = 0.85 + 0.15 * Math.sin(t * 7) * Math.sin(t * 2.3);
     const g = c.createRadialGradient(-5, -14, 0, -5, -14, 26); g.addColorStop(0, `rgba(255,220,150,${0.95 * k})`); g.addColorStop(0.2, `rgba(255,160,80,${0.5 * k})`); g.addColorStop(1, 'rgba(255,140,60,0)');
