@@ -4,7 +4,7 @@ Material do canal: `canal/` (comece por `canal/README.md`, `canal/ANALISE_E_GUIA
 
 ## 1. Honestidade (obrigatório)
 - Tudo o que a narração afirma precisa ser verdade e conferível no código ou no que aconteceu na produção.
-- "Erro real" só para erros que realmente aconteceram. Comparações criadas de propósito são "o jeito óbvio".
+- "Erro" só para erros que realmente aconteceram. Na narração e nos slides diga só "erro", não "erro real" (pedido do dono do canal). Comparações criadas de propósito são "o jeito óbvio".
 - Números ditos na narração (frames, segundos, porcentagens) precisam bater com o vídeo final.
 - A skill grátis prometida precisa existir, estar completa e ter sido testada numa pasta limpa.
 

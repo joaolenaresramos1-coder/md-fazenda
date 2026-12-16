@@ -4,479 +4,479 @@
    "id": "h1",
    "txt": "Esse pôr do sol é código. Cada nuvem, cada onda, cada folha de capim.",
    "start": 1.2,
-   "dur": 4.84,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/00_h1.wav"
+   "dur": 4.55,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/00_h1.wav"
   },
   {
    "id": "h2",
    "txt": "Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens.",
-   "start": 6.32,
-   "dur": 4.84,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/01_h2.wav"
+   "start": 6.03,
+   "dur": 4.31,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/01_h2.wav"
   },
   {
    "id": "h3",
    "txt": "São sete camadas. Um mar que reflete o céu de verdade, um farol, um veleiro, e mais de mil e oitocentas folhas de capim no vento.",
-   "start": 11.44,
-   "dur": 8.58,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/02_h3.wav"
+   "start": 10.62,
+   "dur": 8.23,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/02_h3.wav"
   },
   {
    "id": "h4",
-   "txt": "Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros reais do caminho.",
-   "start": 20.3,
-   "dur": 5.1,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/03_h4.wav"
+   "txt": "Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros do caminho.",
+   "start": 19.13,
+   "dur": 4.37,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/03_h4.wav"
   },
   {
    "id": "h5",
    "txt": "E no final, com o mesmo código, esse pôr do sol vira uma noite de lua cheia.",
-   "start": 25.68,
-   "dur": 5.08,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/04_h5.wav"
+   "start": 23.78,
+   "dur": 4.02,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/04_h5.wav"
   },
   {
    "id": "h6",
    "txt": "No último vídeo eu perguntei: lua cheia sobre o mar, ou chuva de meteoros na cidade? Esse aqui responde a primeira.",
-   "start": 31.04,
-   "dur": 6.75,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/05_h6.wav"
+   "start": 28.08,
+   "dur": 7.29,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/05_h6.wav"
   },
   {
    "id": "h7",
    "txt": "E tudo vai de graça na descrição. O motor da cena, os scripts, e a skill do Claude Code.",
-   "start": 38.07,
-   "dur": 5.7,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/06_h7.wav"
+   "start": 35.65,
+   "dur": 5.02,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/06_h7.wav"
   },
   {
    "id": "p1",
    "txt": "Parte um. A regra da capa.",
-   "start": 44.95,
-   "dur": 2.34,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/07_p1.wav"
+   "start": 41.85,
+   "dur": 3.16,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/07_p1.wav"
   },
   {
    "id": "a1",
    "txt": "Dessa vez, eu dei uma regra antes de começar.",
-   "start": 47.57,
-   "dur": 2.52,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/08_a1.wav"
+   "start": 45.29,
+   "dur": 2.29,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/08_a1.wav"
   },
   {
    "id": "a2",
    "txt": "A cena precisa ser bonita o bastante pra virar a capa do vídeo. E precisa funcionar pequena, do tamanho de uma miniatura.",
-   "start": 50.37,
-   "dur": 7.89,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/09_a2.wav"
+   "start": 47.86,
+   "dur": 6.05,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/09_a2.wav"
   },
   {
    "id": "a3",
    "txt": "Isso virou uma lista. Primeiro plano com detalhe, de cinco a sete camadas de profundidade, uma luz principal clara, e textura pintada.",
-   "start": 58.54,
-   "dur": 9.07,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/10_a3.wav"
+   "start": 54.19,
+   "dur": 8.26,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/10_a3.wav"
   },
   {
    "id": "a4",
    "txt": "O jeito de virar vídeo é o mesmo do último. Uma página que desenha qualquer segundo, um navegador sem tela tirando um print de cada frame, e o ffmpeg juntando tudo.",
-   "start": 67.89,
-   "dur": 10.81,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/11_a4.wav"
+   "start": 62.73,
+   "dur": 9.03,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/11_a4.wav"
   },
   {
    "id": "a6",
    "txt": "A diferença é o quanto cada frame calcula. Aqui, boa parte da imagem é calculada pixel por pixel.",
-   "start": 78.98,
-   "dur": 7.48,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/12_a6.wav"
+   "start": 72.04,
+   "dur": 5.61,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/12_a6.wav"
   },
   {
    "id": "p2",
    "txt": "Parte dois. Céu e nuvens.",
-   "start": 87.64,
-   "dur": 2.07,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/13_p2.wav"
+   "start": 78.83,
+   "dur": 2.99,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/13_p2.wav"
   },
   {
    "id": "c1",
    "txt": "O céu é um degradê de sete cores. Do índigo lá em cima, passando pelo roxo e pelo rosa, até o laranja no horizonte.",
-   "start": 89.99,
-   "dur": 7.74,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/14_c1.wav"
+   "start": 82.1,
+   "dur": 7.23,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/14_c1.wav"
   },
   {
    "id": "c2",
    "txt": "Em volta do sol, três brilhos somados, cada um de um tamanho. E no meio, o disco.",
-   "start": 98.01,
-   "dur": 5.73,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/15_c2.wav"
+   "start": 89.61,
+   "dur": 5.23,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/15_c2.wav"
   },
   {
    "id": "c3",
    "txt": "As nuvens começam como formas simples. Algumas elipses, misturadas com ruído, pra borda ficar fofa.",
-   "start": 104.02,
-   "dur": 6.42,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/16_c3.wav"
+   "start": 95.12,
+   "dur": 5.61,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/16_c3.wav"
   },
   {
    "id": "c4",
    "txt": "Agora, a luz. O jeito óbvio é pintar a nuvem de uma cor só. Fica com cara de recorte de papel.",
-   "start": 110.72,
-   "dur": 6.42,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/17_c4.wav"
+   "start": 101.01,
+   "dur": 6.11,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/17_c4.wav"
   },
   {
    "id": "c5",
    "txt": "O que funciona: cada pixel da nuvem dá até seis passos na direção do sol, e soma quanta nuvem encontra no caminho.",
-   "start": 117.42,
-   "dur": 7.41,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/18_c5.wav"
+   "start": 107.4,
+   "dur": 6.81,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/18_c5.wav"
   },
   {
    "id": "c6",
    "txt": "Muita nuvem no caminho, o pixel fica na sombra, roxo. Pouca nuvem, ele acende em laranja.",
-   "start": 125.11,
-   "dur": 5.82,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/19_c6.wav"
+   "start": 114.49,
+   "dur": 5.79,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/19_c6.wav"
   },
   {
    "id": "c7",
    "txt": "E a borda fina, bem perto do sol, ganha um brilho a mais. É a luz atravessando a nuvem.",
-   "start": 131.21,
-   "dur": 6.31,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/20_c7.wav"
+   "start": 120.56,
+   "dur": 4.7,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/20_c7.wav"
   },
   {
    "id": "c8",
    "txt": "Isso é pesado. Então as nuvens são calculadas uma vez só, em meia resolução, e guardadas.",
-   "start": 137.8,
-   "dur": 5.78,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/21_c8.wav"
+   "start": 125.54,
+   "dur": 5.02,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/21_c8.wav"
   },
   {
    "id": "c9",
    "txt": "Por cima, mais de trinta e sete mil pinceladas, no céu, nas nuvens e no penhasco. Cada uma pega a cor que já está ali, e espalha um pouquinho.",
-   "start": 143.86,
-   "dur": 9.4,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/22_c9.wav"
+   "start": 130.84,
+   "dur": 8.71,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/22_c9.wav"
   },
   {
    "id": "p3",
    "txt": "Parte três. O mar.",
-   "start": 154.44,
-   "dur": 1.41,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/23_p3.wav"
+   "start": 140.73,
+   "dur": 2.14,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/23_p3.wav"
   },
   {
    "id": "m1",
    "txt": "O mar é a parte mais cara. A cada frame, são quase novecentos mil pixels de água, calculados um por um.",
-   "start": 156.13,
-   "dur": 8.71,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/24_m1.wav"
+   "start": 143.15,
+   "dur": 5.9,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/24_m1.wav"
   },
   {
    "id": "m3",
    "txt": "Em cada pixel, três camadas de ondas, andando em direções e velocidades diferentes.",
-   "start": 165.12,
-   "dur": 5.56,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/25_m3.wav"
+   "start": 149.33,
+   "dur": 4.67,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/25_m3.wav"
   },
   {
    "id": "m4",
    "txt": "Das ondas sai a inclinação da água. E a inclinação diz pra onde o reflexo olha no céu.",
-   "start": 170.96,
-   "dur": 5.81,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/26_m4.wav"
+   "start": 154.28,
+   "dur": 4.68,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/26_m4.wav"
   },
   {
    "id": "m5",
    "txt": "O reflexo é o próprio céu, de cabeça pra baixo, entortado pelas ondas. Por isso o sol e as nuvens aparecem na água sozinhos.",
-   "start": 177.05,
-   "dur": 8.33,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/27_m5.wav"
+   "start": 159.24,
+   "dur": 6.57,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/27_m5.wav"
   },
   {
    "id": "m6",
    "txt": "Perto do horizonte, a água reflete quase tudo. Aqui na frente, só uns trinta por cento. O resto é a cor do fundo do mar.",
-   "start": 185.66,
-   "dur": 8.16,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/28_m6.wav"
+   "start": 166.09,
+   "dur": 6.3,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/28_m6.wav"
   },
   {
    "id": "m7",
    "txt": "Em cima, traços de onda e brilhos em cruz, piscando no caminho do sol.",
-   "start": 194.1,
-   "dur": 4.54,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/29_m7.wav"
+   "start": 172.67,
+   "dur": 3.71,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/29_m7.wav"
   },
   {
    "id": "m8",
-   "txt": "Agora, um erro real. A primeira versão do mar saiu assim. Cheia de manchas, com contorno duro.",
-   "start": 198.92,
-   "dur": 6.59,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/30_m8.wav"
+   "txt": "Agora, um erro. A primeira versão do mar saiu assim. Cheia de manchas, com contorno duro.",
+   "start": 176.66,
+   "dur": 6.332,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/30_m8.wav"
   },
   {
    "id": "m9",
    "txt": "As ondas eram grandes demais, o reflexo olhava longe demais no céu, e um corte seco no brilho desenhava contornos.",
-   "start": 205.79,
-   "dur": 7.56,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/31_m9.wav"
+   "start": 183.272,
+   "dur": 5.77,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/31_m9.wav"
   },
   {
    "id": "m10",
    "txt": "A correção levou algumas rodadas. Ondas menores, um reflexo mais contido, um brilho que sobe suave, e o mar em resolução cheia.",
-   "start": 213.63,
-   "dur": 8.6,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/32_m10.wav"
+   "start": 189.322,
+   "dur": 7.74,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/32_m10.wav"
   },
   {
    "id": "m11",
-   "txt": "Outro erro real. O reflexo do veleiro saiu espelhado na linha errada. O barco virou uma ampulheta.",
-   "start": 222.51,
-   "dur": 6.46,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/33_m11.wav"
+   "txt": "Outro erro. O reflexo do veleiro saiu espelhado na linha errada. O barco virou uma ampulheta.",
+   "start": 197.342,
+   "dur": 5.99,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/33_m11.wav"
   },
   {
    "id": "p4",
    "txt": "Parte quatro. Penhasco, farol e primeiro plano.",
-   "start": 230.15,
-   "dur": 3.36,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/34_p4.wav"
+   "start": 204.512,
+   "dur": 3.63,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/34_p4.wav"
   },
   {
    "id": "q1",
    "txt": "O penhasco também é calculado pixel por pixel, mas uma vez só.",
-   "start": 233.79,
-   "dur": 3.81,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/35_q1.wav"
+   "start": 208.422,
+   "dur": 3.97,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/35_q1.wav"
   },
   {
    "id": "q2",
    "txt": "O ruído vira um relevo. E o relevo decide pra onde cada pedacinho da pedra está virado, e quanta luz ele recebe.",
-   "start": 237.88,
-   "dur": 6.58,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/36_q2.wav"
+   "start": 212.672,
+   "dur": 6.88,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/36_q2.wav"
   },
   {
    "id": "q3",
    "txt": "A luz do sol vem de trás e acende a borda. A luz do céu vem de cima. E um pouco de luz do mar vem de baixo.",
-   "start": 244.74,
-   "dur": 6.16,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/37_q3.wav"
+   "start": 219.832,
+   "dur": 6.38,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/37_q3.wav"
   },
   {
    "id": "q4",
-   "txt": "Aqui o erro real apareceu duas vezes. Com o relevo forte demais, a parede ficou cheia de escorridos laranja.",
-   "start": 251.18,
-   "dur": 7.19,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/38_q4.wav"
+   "txt": "Aqui o erro apareceu duas vezes. Com o relevo forte demais, a parede ficou cheia de escorridos laranja.",
+   "start": 226.492,
+   "dur": 6.42,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/38_q4.wav"
   },
   {
    "id": "q5",
    "txt": "A solução foi aceitar a luz. Com o sol atrás, a parede da frente fica na sombra. Ela ficou escura e limpa, e a luz ficou só nas bordas.",
-   "start": 258.65,
-   "dur": 8.67,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/39_q5.wav"
+   "start": 233.192,
+   "dur": 8.37,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/39_q5.wav"
   },
   {
    "id": "q6",
    "txt": "Os tufos de capim também deram errado. Espalhados por igual, pareciam papel de parede. Agrupados em nove saliências, viraram vegetação.",
-   "start": 267.6,
-   "dur": 7.51,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/40_q6.wav"
+   "start": 241.842,
+   "dur": 7.91,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/40_q6.wav"
   },
   {
    "id": "q7",
    "txt": "O farol é desenho vetorial. Um degradê faz a torre parecer redonda. Sombra de um lado, luz quente do outro.",
-   "start": 275.39,
-   "dur": 7.41,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/41_q7.wav"
+   "start": 250.032,
+   "dur": 6.7,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/41_q7.wav"
   },
   {
    "id": "q8",
    "txt": "Lá em cima, dois fachos de luz giram. Quando um deles aponta pra câmera, a lanterna dá um clarão.",
-   "start": 283.08,
-   "dur": 5.24,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/42_q8.wav"
+   "start": 257.012,
+   "dur": 5.83,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/42_q8.wav"
   },
   {
    "id": "q9",
    "txt": "No primeiro plano, mil trezentas e sessenta e nove folhas de capim, e sessenta e oito flores.",
-   "start": 288.6,
-   "dur": 4.89,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/43_q9.wav"
+   "start": 263.122,
+   "dur": 4.87,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/43_q9.wav"
   },
   {
    "id": "q10",
    "txt": "O vento é a soma de duas ondas lentas e um ruído. Ele passa pelo campo como uma rajada.",
-   "start": 293.77,
-   "dur": 4.88,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/44_q10.wav"
+   "start": 268.272,
+   "dur": 4.97,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/44_q10.wav"
   },
   {
    "id": "p5",
    "txt": "Parte cinco. Luz e acabamento.",
-   "start": 299.83,
-   "dur": 2.45,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/45_p5.wav"
+   "start": 274.422,
+   "dur": 3.09,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/45_p5.wav"
   },
   {
    "id": "l1",
    "txt": "Faltava o brilho. O bloom é uma cópia pequena da imagem, só com as partes mais claras, borrada e somada por cima.",
-   "start": 302.56,
-   "dur": 6.53,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/46_l1.wav"
+   "start": 277.792,
+   "dur": 6.92,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/46_l1.wav"
   },
   {
    "id": "l2",
-   "txt": "Erro real: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.",
-   "start": 309.37,
-   "dur": 6.93,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/47_l2.wav"
+   "txt": "Erro: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.",
+   "start": 284.992,
+   "dur": 6.204,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/47_l2.wav"
   },
   {
    "id": "l3",
    "txt": "A correção foi subir o corte. Só o sol, a água brilhando e as lanternas passam pro bloom.",
-   "start": 316.58,
-   "dur": 5.03,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/48_l3.wav"
+   "start": 291.476,
+   "dur": 5.32,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/48_l3.wav"
   },
   {
    "id": "l4",
-   "txt": "Outro erro real, e o mais curioso. O sol sumiu.",
-   "start": 321.89,
-   "dur": 2.81,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/49_l4.wav"
+   "txt": "Outro erro, e o mais curioso. O sol sumiu.",
+   "start": 297.076,
+   "dur": 2.88,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/49_l4.wav"
   },
   {
    "id": "l5",
    "txt": "Eram dois brilhos somados. O brilho em volta do sol, forte demais. E os raios de luz, uma mancha borrada pra fora do sol, empilhada quarenta vezes.",
-   "start": 324.98,
-   "dur": 9.01,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/50_l5.wav"
+   "start": 300.236,
+   "dur": 9.09,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/50_l5.wav"
   },
   {
    "id": "l6",
    "txt": "Os dois ficaram mais fracos, e a mancha, mais estreita. Depois vieram dezesseis fachos desenhados, partindo do sol, bem de leve.",
-   "start": 334.27,
-   "dur": 7.28,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/51_l6.wav"
+   "start": 309.606,
+   "dur": 7.26,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/51_l6.wav"
   },
   {
    "id": "l7",
    "txt": "No fim, um pouco de contraste, uma vinheta, e um grão de filme.",
-   "start": 341.83,
-   "dur": 3.6,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/52_l7.wav"
+   "start": 317.146,
+   "dur": 3.53,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/52_l7.wav"
   },
   {
    "id": "p6",
    "txt": "Parte seis. Mesmo código, outra luz.",
-   "start": 346.61,
-   "dur": 3.43,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/53_p6.wav"
+   "start": 321.856,
+   "dur": 3.92,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/53_p6.wav"
   },
   {
    "id": "n1",
    "txt": "Agora, a parte que responde o último vídeo.",
-   "start": 350.32,
-   "dur": 2.86,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/54_n1.wav"
+   "start": 326.056,
+   "dur": 2.14,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/54_n1.wav"
   },
   {
    "id": "n2",
    "txt": "Todas as cores da cena saem de um lugar só. Uma paleta, com as cores do céu, das nuvens, das pedras e das bordas.",
-   "start": 353.46,
-   "dur": 8.87,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/55_n2.wav"
+   "start": 328.476,
+   "dur": 6.53,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/55_n2.wav"
   },
   {
    "id": "n4",
    "txt": "Pra virar noite, o código troca a paleta, sobe um pouco a lua, e acende duas mil e seiscentas estrelas.",
-   "start": 362.61,
-   "dur": 7.02,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/56_n4.wav"
+   "start": 335.286,
+   "dur": 5.72,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/56_n4.wav"
   },
   {
    "id": "n5",
    "txt": "O resto é igual. A mesma conta das nuvens, agora iluminadas pela lua. O mesmo mar, agora refletindo um céu azul.",
-   "start": 369.91,
-   "dur": 8.13,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/57_n5.wav"
+   "start": 341.286,
+   "dur": 6.8,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/57_n5.wav"
   },
   {
    "id": "n6",
    "txt": "O farol e as janelas continuam quentes. No meio de tudo azul, são eles que puxam o olho.",
-   "start": 378.32,
-   "dur": 5.86,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/58_n6.wav"
+   "start": 348.366,
+   "dur": 4.64,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/58_n6.wav"
   },
   {
    "id": "n7",
    "txt": "E a mesma poeira dourada que flutuava no pôr do sol, no escuro, vira vaga-lume.",
-   "start": 384.46,
-   "dur": 5.31,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/59_n7.wav"
+   "start": 353.286,
+   "dur": 4.04,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/59_n7.wav"
   },
   {
    "id": "n8",
    "txt": "Na hora de usar, muda uma palavra só. Modo sol, ou modo lua.",
-   "start": 390.05,
-   "dur": 4.92,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/60_n8.wav"
+   "start": 357.606,
+   "dur": 4.32,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/60_n8.wav"
   },
   {
    "id": "f1",
    "txt": "Agora, tudo junto. Sete camadas, e uma câmera passeando devagar.",
-   "start": 395.25,
-   "dur": 4.31,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/61_f1.wav"
+   "start": 362.206,
+   "dur": 5.61,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/61_f1.wav"
   },
   {
    "id": "f2",
    "txt": "Em alta definição, cada frame leva menos de um terço de segundo pra calcular. Em 4K, cerca de um segundo.",
-   "start": 400.84,
-   "dur": 7.13,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/62_f2.wav"
+   "start": 369.096,
+   "dur": 7.02,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/62_f2.wav"
   },
   {
    "id": "e1",
    "txt": "Tudo isso está na descrição, de graça.",
-   "start": 422.84,
-   "dur": 2.11,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/63_e1.wav"
+   "start": 391.096,
+   "dur": 2.07,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/63_e1.wav"
   },
   {
    "id": "e2",
    "txt": "O motor da cena com o modo sol e o modo lua, os scripts de render, de voz e de áudio, e a skill do Claude Code.",
-   "start": 425.23,
-   "dur": 6.9,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/64_e2.wav"
+   "start": 393.446,
+   "dur": 7.52,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/64_e2.wav"
   },
   {
    "id": "e3",
    "txt": "Você coloca a pasta em ponto claude, barra skills, no seu projeto, e pede o seu mar numa frase.",
-   "start": 432.41,
-   "dur": 5.3,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/65_e3.wav"
+   "start": 401.246,
+   "dur": 5.64,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/65_e3.wav"
   },
   {
    "id": "e4",
    "txt": "Vai precisar de Node, Playwright, Python e ffmpeg instalados. Está tudo explicado no arquivo.",
-   "start": 437.99,
-   "dur": 5.78,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/66_e4.wav"
+   "start": 407.166,
+   "dur": 5.84,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/66_e4.wav"
   },
   {
    "id": "e5",
    "txt": "E a chuva de meteoros na cidade? Fica pro próximo, se vocês quiserem. Me conta nos comentários.",
-   "start": 444.05,
-   "dur": 4.97,
-   "wav": "/tmp/claude-0/s/020297883739/scratchpad/voz_charon/67_e5.wav"
+   "start": 413.286,
+   "dur": 5.42,
+   "wav": "/home/user/md-fazenda/canal/video2/voz/rami/67_e5.wav"
   }
  ],
- "total": 449.8,
+ "total": 419.49,
  "voz": "gemini"
 }

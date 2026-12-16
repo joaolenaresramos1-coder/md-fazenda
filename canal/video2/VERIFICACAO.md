@@ -47,4 +47,6 @@ As imagens de erro do vídeo (`src/erros/`) foram renderizadas pelas próprias v
 
 - h6: o vídeo 1 terminava perguntando "lua cheia sobre o mar, ou chuva de meteoros na cidade?" (`../video1/NARRACAO.txt`).
 - h7 / e1–e4: a skill está em `../skills/farol-no-mar/` e no zip `../farol-no-mar.zip`, testada numa pasta limpa.
-- Voz: Google Gemini TTS, voz Charon (modelo gemini-2.5-flash-preview-tts), gerada em 8 blocos e cortada por fala (`src/gemini_lote.py`, `src/cortar_narracao.py`). Arquivo: `voz/narracao_gemini_charon.wav`.
+- Voz: Google Gemini TTS, voz Rami (modelo gemini-3.8-flash-tts), gerada em 8 pedidos, um por parte (`src/gemini_lote.py`), e cortada por fala aqui (`src/words.py` + `src/cortar_narracao.py`). Falas finais em `voz/rami/`.
+- A narração diz só "erro" (não "erro real"). A fala m8 foi gerada de novo, sozinha, com o texto novo (na primeira, "mar" saiu embolado). Em h4, m11, q4, l2 e l4 a palavra "real"/"reais" foi cortada do áudio; cada corte foi conferido transcrevendo o resultado (faster-whisper large-v3).
+- Diferença conhecida: em h5 a voz disse "virou" no lugar de "vira" ("esse pôr do sol virou uma noite de lua cheia"); continua verdadeiro.

@@ -15,14 +15,14 @@ Como usar:
 
 ⏱️ Capítulos
 0:00 Cena pronta: tudo é código
-0:44 A regra da capa
-1:27 Céu e nuvens iluminadas
-2:34 O mar que reflete o céu (e o erro das manchas)
-3:50 Penhasco, farol e primeiro plano
-4:59 Luz e acabamento (e o sol que sumiu)
-5:46 Mesmo código, outra luz: lua cheia
-6:35 Tudo junto: do pôr do sol à noite
-7:02 Skill grátis
+0:41 A regra da capa
+1:18 Céu e nuvens iluminadas
+2:20 O mar que reflete o céu (e o erro das manchas)
+3:24 Penhasco, farol e primeiro plano
+4:34 Luz e acabamento (e o sol que sumiu)
+5:21 Mesmo código, outra luz: lua cheia
+6:02 Tudo junto: do pôr do sol à noite
+6:31 Skill grátis
 
 Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: Google Gemini TTS. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
 

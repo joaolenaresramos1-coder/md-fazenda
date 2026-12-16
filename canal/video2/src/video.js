@@ -101,10 +101,10 @@ shot(0, 'h4', (s) => {
 });
 
 shot('h4', 'h5', (s) => {
-  const cab = cabecalho(s, 'Feito com Claude Code', 'E os erros <span class="hl">de verdade</span>');
+  const cab = cabecalho(s, 'Feito com Claude Code', 'E os erros <span class="hl">do caminho</span>');
   const A = foto(s, 64, 170, 560, 'erros/v0.jpg', [0, 0, 1920], 'a 1ª versão, exatamente como saiu');
   const B = cena(s, 656, 170, 560, 'a versão final');
-  const st = carimbo(s, 400, 160, 'Erro real');
+  const st = carimbo(s, 400, 160, 'Erro');
   return t => {
     cab(t, L('h4') - .2); mostra(A, ap(t, L('h4') + .3)); mostra(B, ap(t, L('h4') + .8));
     Mar.draw(B.cv, { t });
@@ -424,9 +424,9 @@ shot('m7', 'm8', (s) => {
 
 const MARV0 = [600, 600, 850];
 shot('m8', 'm10', (s) => {
-  const cab = cabecalho(s, 'Parte 3 · O mar', 'Erro real: <span class="hl">o mar manchado</span>');
+  const cab = cabecalho(s, 'Parte 3 · O mar', 'Erro: <span class="hl">o mar manchado</span>');
   const A = foto(s, 64, 156, 640, 'erros/v0.jpg', MARV0, '1ª versão do mar, renderizada pelo código antigo');
-  const st = carimbo(s, 470, 150, 'Erro real');
+  const st = carimbo(s, 470, 150, 'Erro');
   const { j, pre } = janela(s, 740, 156, 476, 250, 'mar.js · 1ª versão');
   const code = `<span class="k">// ondas grandes</span>
 KX = <span class="n">26</span> * fade
@@ -452,9 +452,9 @@ shot('m10', 'm11', (s) => {
 });
 
 shot('m11', 'p4', (s) => {
-  const cab = cabecalho(s, 'Parte 3 · O mar', 'Outro erro real: <span class="hl">a ampulheta</span>');
+  const cab = cabecalho(s, 'Parte 3 · O mar', 'Outro erro: <span class="hl">a ampulheta</span>');
   const A = foto(s, 64, 170, 560, 'erros/v0.jpg', BARCOC, 'reflexo espelhado na linha errada'), B = cena(s, 656, 170, 560, 'corrigido');
-  const st = carimbo(s, 420, 160, 'Erro real');
+  const st = carimbo(s, 420, 160, 'Erro');
   return t => {
     cab(t, L('m11') - .2); mostra(A, ap(t, L('m11') + .2)); st(t, L('m11') + D('m11') * .55); mostra(B, ap(t, L('m11') + D('m11') * .75));
     Mar.draw(B.cv, { t, ...Z(...BARCOC) });
@@ -496,9 +496,9 @@ shot('q3', 'q4', (s) => {
 });
 
 shot('q4', 'q5', (s) => {
-  const cab = cabecalho(s, 'Parte 4 · Penhasco', 'Erro real, <span class="hl">duas vezes</span>');
+  const cab = cabecalho(s, 'Parte 4 · Penhasco', 'Erro, <span class="hl">duas vezes</span>');
   const A = foto(s, 64, 170, 560, 'erros/v0.jpg', PEN, '1ª vez: versão 0'), B = foto(s, 656, 170, 560, 'erros/v5.jpg', PEN, '2ª vez: versão 5');
-  const s1 = carimbo(s, 410, 160, 'Erro real'), s2 = carimbo(s, 1000, 160, 'Erro real', 6);
+  const s1 = carimbo(s, 410, 160, 'Erro'), s2 = carimbo(s, 1000, 160, 'Erro', 6);
   const r = el(`<div style="position:absolute;left:64px;top:520px;font:600 26px News">Relevo forte demais: <span style="color:#ffb36b">escorridos laranja</span></div>`, s);
   return t => {
     cab(t, L('q4') - .2); mostra(A, ap(t, L('q4'))); mostra(B, ap(t, L('q4') + D('q4') * .3));
@@ -521,7 +521,7 @@ shot('q6', 'q7', (s) => {
   const cab = cabecalho(s, 'Parte 4 · Penhasco', 'Os tufos de capim');
   const CR = [60, 420, 640];
   const A = foto(s, 64, 170, 560, 'erros/v8.jpg', CR, 'espalhados por igual: papel de parede'), B = foto(s, 656, 170, 560, 'erros/v9.jpg', CR, 'agrupados em 9 saliências');
-  const st = carimbo(s, 420, 160, 'Erro real');
+  const st = carimbo(s, 420, 160, 'Erro');
   return t => {
     cab(t, L('q6') - .2); mostra(A, ap(t, L('q6'))); st(t, L('q6') + D('q6') * .4); mostra(B, ap(t, L('q6') + D('q6') * .62));
   };
@@ -577,9 +577,9 @@ shot('l1', 'l2', (s) => {
 });
 
 shot('l2', 'l3', (s) => {
-  const cab = cabecalho(s, 'Parte 5 · Luz', 'Erro real: <span class="hl">imagem leitosa</span>');
+  const cab = cabecalho(s, 'Parte 5 · Luz', 'Erro: <span class="hl">imagem leitosa</span>');
   const A = foto(s, 64, 156, 780, 'erros/v0.jpg', [0, 0, 1920], '1ª versão: o corte do bloom era baixo demais');
-  const st = carimbo(s, 640, 150, 'Erro real');
+  const st = carimbo(s, 640, 150, 'Erro');
   return t => { cab(t, L('l2') - .2); mostra(A, ap(t, L('l2'))); st(t, L('l2') + D('l2') * .4); };
 });
 
@@ -598,9 +598,9 @@ brightness(<span class="n">0.72</span>) contrast(<span class="n">4.2</span>)`;
 });
 
 shot('l4', 'l6', (s) => {
-  const cab = cabecalho(s, 'Parte 5 · Luz', 'Erro real: <span class="hl">o sol sumiu</span>');
+  const cab = cabecalho(s, 'Parte 5 · Luz', 'Erro: <span class="hl">o sol sumiu</span>');
   const A = foto(s, 64, 156, 640, 'erros/v0.jpg', PERTO_SOL, '1ª versão: onde está o sol?');
-  const st = carimbo(s, 480, 150, 'Erro real');
+  const st = carimbo(s, 480, 150, 'Erro');
   const { j, pre } = janela(s, 740, 156, 476, 270, 'mar.js · 1ª versão');
   const code = `<span class="k">// brilho em volta do sol</span>
 g3 = <span class="n">0.8</span> * exp(-d / 46)

@@ -1,7 +1,7 @@
 Esse pôr do sol é código. Cada nuvem, cada onda, cada folha de capim.
 Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens.
 São sete camadas. Um mar que reflete o céu de verdade, um farol, um veleiro, e mais de mil e oitocentas folhas de capim no vento.
-Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros reais do caminho.
+Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros do caminho.
 E no final, com o mesmo código, esse pôr do sol vira uma noite de lua cheia.
 No último vídeo eu perguntei: lua cheia sobre o mar, ou chuva de meteoros na cidade? Esse aqui responde a primeira.
 E tudo vai de graça na descrição. O motor da cena, os scripts, e a skill do Claude Code.
@@ -31,16 +31,16 @@ Das ondas sai a inclinação da água. E a inclinação diz pra onde o reflexo o
 O reflexo é o próprio céu, de cabeça pra baixo, entortado pelas ondas. Por isso o sol e as nuvens aparecem na água sozinhos.
 Perto do horizonte, a água reflete quase tudo. Aqui na frente, só uns trinta por cento. O resto é a cor do fundo do mar.
 Em cima, traços de onda e brilhos em cruz, piscando no caminho do sol.
-Agora, um erro real. A primeira versão do mar saiu assim. Cheia de manchas, com contorno duro.
+Agora, um erro. A primeira versão do mar saiu assim. Cheia de manchas, com contorno duro.
 As ondas eram grandes demais, o reflexo olhava longe demais no céu, e um corte seco no brilho desenhava contornos.
 A correção levou algumas rodadas. Ondas menores, um reflexo mais contido, um brilho que sobe suave, e o mar em resolução cheia.
-Outro erro real. O reflexo do veleiro saiu espelhado na linha errada. O barco virou uma ampulheta.
+Outro erro. O reflexo do veleiro saiu espelhado na linha errada. O barco virou uma ampulheta.
 
 Parte quatro. Penhasco, farol e primeiro plano.
 O penhasco também é calculado pixel por pixel, mas uma vez só.
 O ruído vira um relevo. E o relevo decide pra onde cada pedacinho da pedra está virado, e quanta luz ele recebe.
 A luz do sol vem de trás e acende a borda. A luz do céu vem de cima. E um pouco de luz do mar vem de baixo.
-Aqui o erro real apareceu duas vezes. Com o relevo forte demais, a parede ficou cheia de escorridos laranja.
+Aqui o erro apareceu duas vezes. Com o relevo forte demais, a parede ficou cheia de escorridos laranja.
 A solução foi aceitar a luz. Com o sol atrás, a parede da frente fica na sombra. Ela ficou escura e limpa, e a luz ficou só nas bordas.
 Os tufos de capim também deram errado. Espalhados por igual, pareciam papel de parede. Agrupados em nove saliências, viraram vegetação.
 O farol é desenho vetorial. Um degradê faz a torre parecer redonda. Sombra de um lado, luz quente do outro.
@@ -50,9 +50,9 @@ O vento é a soma de duas ondas lentas e um ruído. Ele passa pelo campo como um
 
 Parte cinco. Luz e acabamento.
 Faltava o brilho. O bloom é uma cópia pequena da imagem, só com as partes mais claras, borrada e somada por cima.
-Erro real: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.
+Erro: na primeira versão, o corte era baixo demais. A imagem inteira ficou leitosa, como se tivesse névoa na lente.
 A correção foi subir o corte. Só o sol, a água brilhando e as lanternas passam pro bloom.
-Outro erro real, e o mais curioso. O sol sumiu.
+Outro erro, e o mais curioso. O sol sumiu.
 Eram dois brilhos somados. O brilho em volta do sol, forte demais. E os raios de luz, uma mancha borrada pra fora do sol, empilhada quarenta vezes.
 Os dois ficaram mais fracos, e a mancha, mais estreita. Depois vieram dezesseis fachos desenhados, partindo do sol, bem de leve.
 No fim, um pouco de contraste, uma vinheta, e um grão de filme.

@@ -5,7 +5,7 @@ Estado: **pronto para publicar.**
 ## Entregáveis
 | Arquivo | O que é |
 |---|---|
-| `farol-no-mar-claude-code.mp4` | Vídeo completo (7min34, 1080p), voz Charon (Google Gemini TTS) |
+| `farol-no-mar-claude-code.mp4` | Vídeo completo (7min03, 1080p), voz Rami (Google Gemini TTS) |
 | `NARRACAO.txt` | Texto puro da narração |
 | `TITULO.txt` | Opções de título |
 | `DESCRICAO_YOUTUBE.txt` | Descrição com capítulos (cole o link da skill no lugar indicado) |
@@ -13,7 +13,7 @@ Estado: **pronto para publicar.**
 | `../farol-no-mar.zip` | **A skill grátis** (testada numa pasta limpa: cena, quadros de checagem, loop e áudio) |
 | `capas/cena_por-do-sol.jpg`, `capas/cena_lua-cheia.jpg` | A cena limpa, para montar a capa |
 | `loops/loop_*_20s.mp4` | Loops de 20 s sem texto (1080p; as versões 4K ficam fora do git) |
-| `voz/` | Narração Charon e `timeline.json` usado no render |
+| `voz/` | Falas da narração Rami (`rami/`) e `timeline.json` usado no render |
 | `historico/` | Versões antigas do motor (v0 a v9), de onde saem os erros reais mostrados |
 
 ## Refazer
@@ -21,7 +21,7 @@ Estado: **pronto para publicar.**
 cd canal/video2/src
 node render.js ../voz/timeline.json /tmp/frames 30 4
 python3 audio.py ../voz/timeline.json /tmp/trilha.wav
-ffmpeg -framerate 30 -i /tmp/frames/f_%05d.jpg -i /tmp/trilha.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest ../farol-no-mar-claude-code.mp4
+ffmpeg -framerate 30 -i /tmp/frames/f_%05d.jpg -i /tmp/trilha.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1 -c:a aac -b:a 192k -shortest ../farol-no-mar-claude-code.mp4
 ```
 
 ## A cena

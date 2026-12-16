@@ -96,4 +96,4 @@ O loop emenda porque os últimos 2 s são misturados nos 2 primeiros (crossfade)
 
 ## Honestidade
 
-Só conte como "erro real" o que realmente aconteceu. Visões criadas de propósito para comparar (`luz: false`, `textura: false`, `nuvens`, `halo`, `borda`, `marVer`, `penVer`) são "o jeito óbvio" ou "visão didática", nunca "a minha primeira versão".
+Só chame de "erro" o que realmente aconteceu (na narração, diga só "erro"). Visões criadas de propósito para comparar (`luz: false`, `textura: false`, `nuvens`, `halo`, `borda`, `marVer`, `penVer`) são "o jeito óbvio" ou "visão didática", nunca "a minha primeira versão".
