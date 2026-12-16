@@ -85,6 +85,7 @@ K4=1 node loop.js loop_frames_4k 22 '{"modo":"sol"}'    # 4K (3840x2160): cerca 
 O loop emenda porque os últimos 2 s são misturados nos 2 primeiros (crossfade).
 
 ## Armadilhas reais (aconteceram neste projeto)
+- O áudio do Gemini TTS chegou com uma rajada de chiado no volume máximo no fim de cada pedido (~0,15 s). Depois do corte por fala, ela aparece no fim de uma fala e no começo da seguinte. `gemini_lote.py` já troca essa rajada por silêncio; confira com uma varredura antes do render (janelas de 10 ms com volume alto e muitos cruzamentos de zero).
 
 - **Mar manchado:** ondas grandes demais, reflexo olhando longe demais e um corte seco no brilho (`r > 250 ? 1.35 : 1`) desenham contornos. Use ondas menores, um brilho que sobe suave (`smooth`) e resolução cheia.
 - **Veleiro ampulheta:** o reflexo precisa ser espelhado na linha d'água do próprio objeto.
