@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Vídeo 2: pôr do sol no mar com Claude Code</title>
+<title>Vídeo 3: chuva de meteoros na cidade com Claude Code</title>
 <style>
 @font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-normal.woff2); font-weight: 500; }
 @font-face { font-family: 'News'; src: url(fonts/newsreader-latin-600-normal.woff2); font-weight: 600; }
@@ -70,7 +70,7 @@ html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--b
 #progresso span.ok { color: #c9cdd6; }
 #selo { position: absolute; right: 34px; bottom: 26px; width: 74px; height: 56px; opacity: 0; }
 #selo .aba { position: absolute; left: 0; top: 0; width: 30px; height: 12px; background: #d98d22; border-radius: 5px 5px 0 0; }
-#selo .corpo { position: absolute; top: 7px; width: 74px; height: 49px; background: linear-gradient(#f0ad45, #e39a2e); border-radius: 2px 6px 6px 6px; font: 500 7.5px 'Mono', monospace; color: #3d2706; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+#selo .corpo { position: absolute; top: 7px; width: 74px; height: 49px; background: linear-gradient(#f0ad45, #e39a2e); border-radius: 2px 6px 6px 6px; font: 500 6.2px 'Mono', monospace; color: #3d2706; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
 #selo .tag { position: absolute; right: -10px; top: -6px; background: var(--vermelho); color: #fff; font: 700 8px 'Sans', sans-serif; padding: 2px 5px; border-radius: 3px; transform: rotate(8deg); }
 .contador { position: absolute; font: 500 64px/1 'News', serif; color: var(--creme); }
 .contador small { font: 400 13px 'Mono', monospace; color: var(--muted); letter-spacing: .12em; margin-left: 10px; text-transform: uppercase; }
@@ -86,6 +86,8 @@ html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--b
 .cor { position: absolute; width: 58px; height: 58px; border-radius: 12px; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
 svg.sobre { position: absolute; inset: 0; width: 1280px; height: 720px; overflow: visible; }
 .trilha { position: absolute; height: 34px; border-radius: 8px; }
+.img { position: absolute; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.03); background-size: cover; background-position: center; background-color: #000; }
+.barra2 { position: absolute; height: 46px; border-radius: 10px; display: flex; align-items: center; padding: 0 16px; font: 600 20px 'Sans', sans-serif; color: #1c1407; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -93,10 +95,10 @@ svg.sobre { position: absolute; inset: 0; width: 1280px; height: 720px; overflow
   <canvas id="fundo" width="1920" height="1080"></canvas>
   <div id="shots"></div>
   <div id="progresso"></div>
-  <div id="selo"><div class="aba"></div><div class="corpo">farol-no-mar/</div><div class="tag">GRÁTIS</div></div>
+  <div id="selo"><div class="aba"></div><div class="corpo">chuva-de-meteoros/</div><div class="tag">GRÁTIS</div></div>
 </div>
 <script src="timeline.js"></script>
-<script src="mar.js"></script>
+<script src="cidade.js"></script>
 <script src="video.js"></script>
 </body>
 </html>

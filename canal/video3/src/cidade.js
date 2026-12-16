@@ -805,10 +805,11 @@ const Cidade = (() => {
   function brilhoBola(t) { const s = ((t % BOLA.P) + BOLA.P) % BOLA.P; return s < BOLA.dur ? Math.pow(Math.sin(Math.PI * s / BOLA.dur), 0.5) : 0; }
 
   // ---------- cache das camadas estáticas ----------
-  let CACHE = null, CHAVE = '';
+  const CACHES = new Map();          // uma cópia das camadas fixas por combinação de opções (os slides alternam entre elas)
   function estatico() {
     const chave = JSON.stringify([Q, X.via, X.textura, X.luz]);
-    if (CACHE && CHAVE === chave) return CACHE;
+    if (CACHES.has(chave)) { const S = CACHES.get(chave); Object.assign(INFO, S.info); PISCA.length = TROCA.length = TV.length = NEON.length = 0;
+      PISCA.push(...S.listas[0]); TROCA.push(...S.listas[1]); TV.push(...S.listas[2]); NEON.push(...S.listas[3]); return S; }
     for (const k in INFO) INFO[k] = 0; PISCA.length = 0; TROCA.length = 0; TV.length = 0; NEON.length = 0;
     const S = {};
     // céu
@@ -853,11 +854,13 @@ const Cidade = (() => {
     if (X.textura) pinceladas(S.frente, 12000, 7, { len: [4, 12], wid: [1.5, 3], alpha: 0.28, jit: 12, amin: 240, ang: () => 0, angJit: 0.25, area: [-M, PAR, 1560, H] });
     // galho
     S.galho = camada(-M - 20, -80, 1140, 580); desenhaGalho(S.galho);
-    CACHE = S; CHAVE = chave; return S;
+    S.info = { ...INFO }; S.listas = [[...PISCA], [...TROCA], [...TV], [...NEON]];
+    if (CACHES.size >= 3) CACHES.delete(CACHES.keys().next().value);
+    CACHES.set(chave, S); return S;
   }
 
   // ---------- pós: bloom, cor, vinheta, grão ----------
-  let bl1 = null, bl2 = null, bl3 = null, graos = null, grade = null;
+  let bl1 = null, bl2 = null, bl3 = null, graos = null, grade = null; const GRADES = new Map();
   function bloom(c, canvas, forca) {
     if (!bl1) { bl1 = offscreen(480, 270); bl2 = offscreen(240, 135); bl3 = offscreen(480, 270); }
     const b1 = bl1.getContext('2d'), b2 = bl2.getContext('2d'), b3 = bl3.getContext('2d');
@@ -979,7 +982,7 @@ const Cidade = (() => {
     // pós
     c.setTransform(1, 0, 0, 1, 0, 0);
     if (o.bloom !== false && luz) bloom(c, canvas, o.bloomForca ?? 1);
-    if (luz) { if (!grade || grade.width !== canvas.width) grade = offscreen(canvas.width, canvas.height); const gc = grade.getContext('2d'); gc.drawImage(canvas, 0, 0);
+    if (luz) { grade = GRADES.get(canvas.width) || GRADES.set(canvas.width, offscreen(canvas.width, canvas.height)).get(canvas.width); const gc = grade.getContext('2d'); gc.clearRect(0, 0, grade.width, grade.height); gc.drawImage(canvas, 0, 0);
       c.filter = 'contrast(1.08) saturate(1.15)'; c.drawImage(grade, 0, 0); c.filter = 'none'; }
     c.setTransform(esc, 0, 0, esc, 0, 0);
     const v = c.createRadialGradient(W * 0.55, H * 0.45, H * 0.35, W / 2, H / 2, H * 1.05);
@@ -1146,5 +1149,8 @@ const Cidade = (() => {
 
   const quantos = (t) => METEOROS.filter(m => (((t + m.ph) % m.P + m.P) % m.P) < m.dur * 0.85 && (((t + m.ph) % m.P + m.P) % m.P) > m.dur * 0.15).length;
   const info = () => ({ ...INFO, estrelas: ESTRELAS.length, meteoros: METEOROS.length + 1, lampadas: LAMP.length, petalas: PETALAS.length, carros: CARROS.length, piscas: PISCA.length });
-  return { draw, info, quantos, W, H, M, AGUA, MOON, BOLA, HEROI, GATO };
+  // para os slides: onde estão as cabeças dos meteoros visíveis no instante t
+  const cabecas = (t) => METEOROS.filter(m => { const s = ((t + m.ph) % m.P + m.P) % m.P; return s > m.dur * 0.15 && s < m.dur * 0.85; })
+    .map(m => { const s = ((t + m.ph) % m.P + m.P) % m.P, u = s / m.dur; return [m.x + m.dx * m.viagem * u, m.y + m.dy * m.viagem * u]; });
+  return { draw, info, quantos, cabecas, risco, prof, W, H, M, AGUA, MOON, BOLA, HEROI, GATO, RAD, PAR, VARAL, deck, caboY, PONTE };
 })();
