@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cena: a viagem de Cabral, 1500</title>
+<style>
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="terra.js"></script>
+<script src="mapa.js"></script>
+<script>
+const cv = document.getElementById('c');
+const q0 = new URLSearchParams(location.search);
+if (q0.get('k') === '4') { cv.width = 3840; cv.height = 2160; }
+const fontes = Promise.all(['500 20px News', '600 20px News', 'italic 500 20px News'].map(f => document.fonts.load(f)));
+window.go = async (o) => { await fontes; const t0 = performance.now(); Mapa.draw(cv, o); return performance.now() - t0; };
+</script></body></html>
