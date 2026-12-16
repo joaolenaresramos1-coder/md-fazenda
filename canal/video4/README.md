@@ -1,22 +1,14 @@
-# Vídeo 4 (teste): mapa animado, "A viagem de Cabral, 1500"
+# Vídeo 4 : mapa animado, "A viagem de Cabral, 1500"
 
-Estado: tema e estilo **aprovados**. Cena enriquecida (astrolábio náutico, ampulheta, compasso, folhas velhas por baixo, corda fora de foco, frota de três naus, chegada ao largo de Porto Seguro). Opções de capa em `capas/` (cena_c1..c4.jpg e miniaturas_320x180.png), esperando a escolha.
-Não é vídeo de loop: a viagem vai seguir o ritmo da narração (opção `prog`). O clipe de 30 s em `teste/` foi só o teste do formato.
+Estado: cena aprovada (capa da mesa inteira). Roteiro (`src/roteiro.json`, `NARRACAO.txt`), slides (`src/video.js`) e skill (`../skills/mapa-animado`, `../mapa-animado.zip`, testada em pasta limpa) prontos. Falta a narração Rami: a cota diária do Gemini (10 pedidos) acabou no vídeo 3; volta por volta das 08:00 UTC.
 
-Motor: `src/mapa.js`. Contorno da terra: `src/terra.js`, gerado do Natural Earth 1:10m (domínio público) pelo pacote world-atlas (ISC).
-- Mapa no estilo portulano (Mercator, do Caribe ao Mediterrâneo) sobre pergaminho com borda tostada, manchas e dobras.
-- Mar com aguada, linhas d'água em volta da costa e linhas de rumo saindo de rosas dos ventos (preto, verde e vermelho).
-- Terra em aguada ocre, costa a nanquim, montes à pena, nomes, Linha Equinocial e Trópico de Câncer, baleia de enfeite, cartela com o título.
-- A rota em tinta vermelha e a nau com a cruz da Ordem de Cristo nas velas; datas que aparecem quando a nau chega.
-- Mesa de madeira, tinteiro e pena, compasso de latão e uma vela que tremula (luz principal), poeira e fumaça.
-
-Datas (carta de Pero Vaz de Caminha): saída de Lisboa em 9 de março de 1500, Canárias em 14 de março, Cabo Verde (São Nicolau) em 22 de março, terra avistada em 22 de abril. No mar aberto o caminho exato não é conhecido: a rota entre Cabo Verde e o Brasil é aproximada.
-
-Teste: `teste/cena_c1..c4.jpg` (opções de quadro), `teste/miniaturas_320x180.png`, `teste/viagem_30s.mp4` (a viagem inteira em 30 s).
-Velocidade: cerca de 4 s para montar as camadas fixas na primeira vez, depois cerca de 0,08 s por frame.
+- Motor: `src/mapa.js` (lê a viagem de `window.VIAGEM`; sem ele, usa a de Cabral). Contorno: `src/terra.js` (Natural Earth 1:10m, domínio público, via world-atlas, ISC).
+- Capas: `capas/cena_capa.jpg` (a cena escolhida), `capas/youtube/` (A: "Claude fez este mapa", B: "Cabral em código 1500").
+- Erros reais: `src/erros/` (v1.jpg, v2.jpg, frota_embolada.jpg, chegada_na_terra.jpg: renders salvos no histórico da sessão; teste_c1.jpg: o teste aprovado).
+- Datas: carta de Pero Vaz de Caminha (saída 9/3, Canárias 14/3, Cabo Verde 22/3, terra à vista 22/4 = Monte Pascoal; Porto Seguro achado em 24/4). A rota em mar aberto é aproximada; a data da cartela entre dois lugares é proporcional.
 
 ```bash
 cd canal/video4/src
-node still.js /tmp/saida 'a={"t":16}' 'b={"t":19,"zoom":2.2,"zx":1060,"zy":560}'
-node clipe.js /tmp/frames 30 '{}'
+node still.js /tmp/saida 'a={"prog":0.6}' 'b={"prog":1,"zoom":2,"zx":560,"zy":900,"q":2}'
+GEMINI_VOZ=Rami GEMINI_TTS_MODEL=gemini-3.8-flash-tts python3 gemini_lote.py roteiro.json ../voz/lote
 ```
