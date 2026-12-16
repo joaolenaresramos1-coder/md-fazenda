@@ -1,7 +1,6 @@
 # Vídeo 3: chuva de meteoros na cidade (cena primeiro)
 
-Estado: cena aprovada (capa 4). Roteiro, slides, skill, capas do YouTube e verificação prontos.
-Falta: os 2 últimos blocos da narração (cota diária do Gemini), depois corte por fala, render 1080p e descrição com capítulos.
+Estado: **pronto**. `chuva-de-meteoros-claude-code.mp4` (7min28, 1920×1080, 30 fps, áudio -14 LUFS, pico -1,7 dBTP), `DESCRICAO_YOUTUBE.txt` (título no topo e capítulos), `TITULO.txt`, capas em `capas/youtube/`, skill em `../chuva-de-meteoros.zip`, `VERIFICACAO.md`.
 
 ## A cena
 Motor: `src/cidade.js` (um arquivo, só código, nenhuma imagem externa). Mesma ideia do vídeo 2: camadas fixas em cache e o resto a cada frame.
