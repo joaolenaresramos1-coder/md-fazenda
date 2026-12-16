@@ -1,4 +1,7 @@
-Título (escolha um):
+Título escolhido (vai no topo de DESCRICAO_YOUTUBE.txt):
+Claude fez este mar: pôr do sol e lua cheia só com código (skill grátis)
+
+Outras opções:
 
 1. Fiz um pôr do sol no mar só com código (Claude Code) + skill grátis
 2. Pôr do sol e lua cheia no mar, 100% código, com Claude Code (skill grátis)

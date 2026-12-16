@@ -8,7 +8,12 @@ caps = [(0, "Cena pronta: tudo é código"), (L["p1"], "A regra da capa"), (L["p
         (L["p3"], "O mar que reflete o céu (e o erro das manchas)"), (L["p4"], "Penhasco, farol e primeiro plano"),
         (L["p5"], "Luz e acabamento (e o sol que sumiu)"), (L["p6"], "Mesmo código, outra luz: lua cheia"),
         (L["f1"], "Tudo junto: do pôr do sol à noite"), (L["e1"], "Skill grátis")]
-print(f"""Como fazer um pôr do sol no mar só com código, usando o Claude Code: céu, nuvens iluminadas, mar que reflete o céu, farol, veleiro e capim no vento. E no final, com o mesmo código, a cena vira uma noite de lua cheia. Sem desenho, sem vídeo de IA, sem banco de imagens. Mostro o método inteiro, inclusive os erros reais do caminho.
+TITULO = "Claude fez este mar: pôr do sol e lua cheia só com código (skill grátis)"
+print(f"""TÍTULO:
+{TITULO}
+
+DESCRIÇÃO:
+Como fazer um pôr do sol no mar só com código, usando o Claude Code: céu, nuvens iluminadas, mar que reflete o céu, farol, veleiro e capim no vento. E no final, com o mesmo código, a cena vira uma noite de lua cheia. Sem desenho, sem vídeo de IA, sem banco de imagens. Mostro o método inteiro, inclusive os erros do caminho.
 
 🎁 SKILL GRÁTIS (tudo o que foi usado neste vídeo):
 {link}
