@@ -523,18 +523,19 @@ shot('f1', 'f4', (s) => {
   SKILL.md        <span class="k">← regras pro Claude</span>
   mapa.js         <span class="k">← motor do mapa</span>
   terra.js        <span class="k">← contorno da terra</span>
-  viagem.json     <span class="k">← sua viagem</span>
+  viagem.js       <span class="k">← sua viagem</span>
   projeto/
     video.js      <span class="k">← slides</span>
     tts.py        <span class="k">← voz</span>
     render.js     <span class="k">← frames</span>
     audio.py      <span class="k">← trilha</span>`;
-  const B = janela(s, 830, 156, 386, 250, 'viagem.json');
-  const vj = `{ <span class="s">"lugares"</span>: [
-  { <span class="s">"nome"</span>: <span class="n">"Lisboa"</span>,
-    <span class="s">"data"</span>: <span class="n">"9 de março"</span> },
-  ... ],
-  <span class="s">"rota"</span>: [ [-9.1, 38.7], ... ] }`;
+  const B = janela(s, 830, 156, 386, 250, 'viagem.js');
+  const vj = `VIAGEM = {
+  inicio: [<span class="n">1500, 3, 9</span>],
+  lugares: [
+    { nome: <span class="s">'Lisboa'</span>, dia: <span class="n">0</span> },
+    ... ],
+  rota: [ [<span class="n">-9.1, 38.7</span>], ... ] }`;
   const req = ['Node', 'Playwright', 'Python', 'ffmpeg'].map((n, i) => chip(s, 830 + [0, 70, 180, 263][i], 440, n));
   return t => {
     cab(t, L('f1') - .2);

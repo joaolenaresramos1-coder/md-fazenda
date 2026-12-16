@@ -1,0 +1,248 @@
+[
+ {
+  "id": "h1",
+  "txt": "Esse mapa é código. O papel queimado, as rosas dos ventos, a vela, e a frota de Cabral cruzando o Atlântico."
+ },
+ {
+  "id": "h2",
+  "txt": "Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens."
+ },
+ {
+  "id": "h3",
+  "txt": "Só o contorno dos continentes vem de um mapa público, em números. Todo o resto, quem escreveu foi o Claude Code."
+ },
+ {
+  "id": "h4",
+  "txt": "Eu vou te mostrar como foi feito, os erros do caminho, e no fim tem a skill de graça, pra você fazer o seu mapa."
+ },
+ {
+  "id": "h5",
+  "txt": "Esse vídeo deu trabalho. Se você curtir, deixa o like e se inscreve. Isso ajuda o canal a continuar."
+ },
+ {
+  "id": "p1",
+  "txt": "Parte um. Por que um mapa.",
+  "gap": 0.9
+ },
+ {
+  "id": "b1",
+  "txt": "Eu pedi pro Claude pesquisar o que outros canais fazem com ele. Mapa animado apareceu bastante."
+ },
+ {
+  "id": "b2",
+  "txt": "Então eu pedi um teste. Ele escolheu a viagem de Pedro Álvares Cabral, em mil e quinhentos, de Lisboa até o Brasil."
+ },
+ {
+  "id": "b3",
+  "txt": "O contorno da terra vem do Natural Earth, um mapa do mundo em domínio público. O Claude recortou só o Atlântico."
+ },
+ {
+  "id": "b4",
+  "txt": "Sobraram quatrocentos e noventa e oito contornos, entre continentes e ilhas. São sessenta e seis mil pontos."
+ },
+ {
+  "id": "b5",
+  "txt": "Pra levar esses pontos pro papel, precisa de uma projeção. Ele usou a de Mercator."
+ },
+ {
+  "id": "b6",
+  "txt": "A longitude vira uma distância reta. A latitude vai sendo esticada, cada vez mais, longe do Equador."
+ },
+ {
+  "id": "b7",
+  "txt": "Aqui tem uma licença. A projeção de Mercator é de mil quinhentos e sessenta e nove. Sessenta e nove anos depois dessa viagem."
+ },
+ {
+  "id": "b8",
+  "txt": "Os mapas da época não usavam essa conta. Mas com ela o litoral fica do jeito que a gente está acostumado a ver."
+ },
+ {
+  "id": "p2",
+  "txt": "Parte dois. O papel e o mar.",
+  "gap": 0.9
+ },
+ {
+  "id": "c1",
+  "txt": "O papel é calculado pixel por pixel. Um ruído dá a cor de pergaminho, e a borda escurece, como se tivesse queimado."
+ },
+ {
+  "id": "c2",
+  "txt": "Tem nove manchas em anel, como marca de copo, e as duas dobras do meio, onde o papel foi dobrado."
+ },
+ {
+  "id": "c3",
+  "txt": "Por cima, mais de vinte e duas mil pinceladas, na mesa e no papel. Assim nenhuma área grande fica com a cor chapada."
+ },
+ {
+  "id": "c4",
+  "txt": "No mar, o que chama atenção são essas linhas. Elas se chamam linhas de rumo, e as cartas de navegar daquela época eram cheias delas."
+ },
+ {
+  "id": "c5",
+  "txt": "Saem trinta e duas direções de cada rosa dos ventos. As principais em preto, as do meio em verde, e as menores em vermelho."
+ },
+ {
+  "id": "c6",
+  "txt": "São quatro rosas. Dá cento e vinte e oito linhas."
+ },
+ {
+  "id": "c7",
+  "txt": "Em volta da costa, tem esses anéis na água. O código faz isso de um jeito simples."
+ },
+ {
+  "id": "c8",
+  "txt": "Desenha a costa com um traço bem grosso, apaga o miolo, e repete, cada vez mais fino. Nove vezes."
+ },
+ {
+  "id": "c9",
+  "txt": "A terra é uma aguada cor de ocre, com uma sombra por dentro da costa. Depois vêm os montes, a Linha Equinocial, que é o Equador, o Trópico de Câncer, e uma baleia, de enfeite."
+ },
+ {
+  "id": "p3",
+  "txt": "Parte três. Os erros da primeira versão.",
+  "gap": 0.9
+ },
+ {
+  "id": "d1",
+  "txt": "O primeiro erro nem desenhou nada. A página abriu vazia."
+ },
+ {
+  "id": "d2",
+  "txt": "Era um sinal de menos na frente de uma potência, e o JavaScript não aceita isso sem parênteses. Com os parênteses em três contas, o mapa apareceu."
+ },
+ {
+  "id": "d3",
+  "txt": "E aí vieram os erros que dava pra ver. Lisboa ficou colada na borda de cima."
+ },
+ {
+  "id": "d4",
+  "txt": "O compasso caiu em cima do Mediterrâneo. Tinha montanha demais, e elas cobriam o nome de Porto Seguro."
+ },
+ {
+  "id": "d5",
+  "txt": "A nau era pequena demais, e a data da viagem ficou fora da cartela, solta no mar."
+ },
+ {
+  "id": "d6",
+  "txt": "O conserto: o mapa passou a ir do Caribe ao Mediterrâneo, numa folha mais estreita. E o compasso foi pra mesa."
+ },
+ {
+  "id": "d7",
+  "txt": "Cada monte agora fica longe dos lugares da viagem, e cada serra tem um limite. Sobraram quarenta e três montes."
+ },
+ {
+  "id": "d8",
+  "txt": "Na segunda versão, os nomes ainda batiam na terra. Lisboa em cima da Espanha, Canárias e Cabo Verde em cima da costa da África."
+ },
+ {
+  "id": "d9",
+  "txt": "Então cada nome ganhou a sua própria posição, do lado do mar."
+ },
+ {
+  "id": "p4",
+  "txt": "Parte quatro. A viagem.",
+  "gap": 0.9
+ },
+ {
+  "id": "v1",
+  "txt": "As datas vêm da carta de Pero Vaz de Caminha, o escrivão da frota."
+ },
+ {
+  "id": "v2",
+  "txt": "Saída de Lisboa, nove de março. Canárias, catorze de março. Cabo Verde, vinte e dois de março."
+ },
+ {
+  "id": "v3",
+  "txt": "E em vinte e dois de abril, terra à vista. Um monte, que eles chamaram de Monte Pascoal."
+ },
+ {
+  "id": "v4",
+  "txt": "Dois dias depois, acharam um porto abrigado, e deram o nome de Porto Seguro."
+ },
+ {
+  "id": "v5",
+  "txt": "Eles acharam que era uma ilha. Por isso o mapa escreve Ilha de Vera Cruz, como na carta."
+ },
+ {
+  "id": "v6",
+  "txt": "Uma coisa a carta não diz: o caminho exato no meio do oceano. Então essa parte da rota é aproximada."
+ },
+ {
+  "id": "v7",
+  "txt": "O Claude marcou onze pontos e passou uma curva suave por eles. Depois mediu a curva inteira, pra nau andar sempre na mesma velocidade."
+ },
+ {
+  "id": "v8",
+  "txt": "Atrás da nau, a rota vai sendo pintada de vermelho, com o tracejado andando e uma esteira branca na água."
+ },
+ {
+  "id": "v9",
+  "txt": "Quando a nau chega num lugar, um círculo pulsa e a data aparece."
+ },
+ {
+  "id": "v10",
+  "txt": "A data no título anda junto. Mas entre dois lugares, ela é só uma conta proporcional. Não é diário de bordo."
+ },
+ {
+  "id": "v11",
+  "txt": "A frota de Cabral tinha treze navios. No mapa são três, pra não virar uma mancha."
+ },
+ {
+  "id": "p5",
+  "txt": "Parte cinco. A mesa.",
+  "gap": 0.9
+ },
+ {
+  "id": "m1",
+  "txt": "Eu aprovei o tema. Mas a regra do canal pede uma cena rica, porque é ela que vai na capa."
+ },
+ {
+  "id": "m2",
+  "txt": "A pena, o tinteiro e o compasso já estavam lá. Então o Claude voltou e encheu a mesa: uma ampulheta, e um astrolábio náutico."
+ },
+ {
+  "id": "m3",
+  "txt": "Na frota de Cabral ia um astrônomo, o Mestre João. No Brasil, ele mediu a altura do sol com um astrolábio, e escreveu ao rei contando."
+ },
+ {
+  "id": "m4",
+  "txt": "Embaixo do mapa, duas folhas velhas. No canto, uma corda fora de foco, como se estivesse mais perto da câmera. Cada coisa dessas é uma camada a mais de profundidade."
+ },
+ {
+  "id": "m5",
+  "txt": "A única luz é a vela. Ela escurece o que está longe e esquenta o que está perto. E tremula, cada quadro um pouco diferente."
+ },
+ {
+  "id": "m6",
+  "txt": "No ar, poeira brilhando perto da chama, e um fio de fumaça subindo."
+ },
+ {
+  "id": "m7",
+  "txt": "Essa rodada também teve erro. As três naus saíram emboladas, e a linha vermelha atravessava as velas."
+ },
+ {
+  "id": "m8",
+  "txt": "O Claude afastou as naus, e a linha passou a parar logo atrás da nau da frente."
+ },
+ {
+  "id": "m9",
+  "txt": "E na chegada, a frota parou em cima da terra. O último ponto da rota foi pro mar, em frente à costa."
+ },
+ {
+  "id": "f1",
+  "txt": "Tudo isso está na descrição, de graça. O motor do mapa, os scripts de render, de voz e de áudio, e a skill do Claude Code.",
+  "gap": 0.9
+ },
+ {
+  "id": "f2",
+  "txt": "Você troca os lugares, as datas e a rota, e faz o mapa de outra viagem."
+ },
+ {
+  "id": "f3",
+  "txt": "Vai precisar de Node, Playwright, Python e ffmpeg instalados. Está tudo explicado no arquivo."
+ },
+ {
+  "id": "f4",
+  "txt": "Se inscreve pra ver a próxima cena. E me conta nos comentários: qual cena você quer ver feita só com código?"
+ }
+]

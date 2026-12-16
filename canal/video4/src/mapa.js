@@ -18,7 +18,32 @@ function rng(seed) {
   };
 }
 
+// A viagem padrão: Cabral, 1500 (datas da carta de Pero Vaz de Caminha). Para outra viagem, carregue antes um
+// viagem.js com window.VIAGEM = { ...mesmos campos... } (veja o viagem.js da skill).
+const CABRAL_1500 = {
+  titulo: 'A viagem de Cabral', subtitulo: 'ANNO · M · D',
+  inicio: [1500, 3, 9],                                   // dia 0 da viagem (ano, mês, dia)
+  caixa: [-73, 32, 46, -24],                              // longitude oeste, longitude leste, latitude do topo, latitude da base
+  lugares: [
+    { nome: 'Lisboa', lon: -9.14, lat: 38.71, dia: 0, dx: -16, dy: 0 },
+    { nome: 'Canárias', lon: -16.4, lat: 28.1, dia: 5, dx: -18, dy: 0 },
+    { nome: 'Cabo Verde', lon: -24.3, lat: 16.6, dia: 13, dx: -20, dy: -8 },
+    { nome: 'Monte Pascoal', lon: -39.42, lat: -16.89, dia: 44, dx: 22, dy: 36 },   // terra avistada; o porto (Porto Seguro) foi achado no dia 24
+  ],
+  // pontos da rota (lon, lat). No mar aberto o caminho exato não é conhecido: rota aproximada.
+  // O último ponto fica no mar, em frente à costa.
+  rota: [[-9.14, 38.71], [-10.3, 36.4], [-13.4, 31.2], [-16.4, 28.1], [-19.4, 23.2], [-24.3, 16.6], [-27.2, 8.5], [-29.6, 0.5], [-32.6, -7.5], [-35.2, -13.4], [-36.3, -16.5]],
+  // nomes escritos no mapa: [texto, lon, lat, tamanho, ângulo, espaçamento, 'mar' ou 'terra']
+  nomes: [['MAR OCEANO', -38, 34, 34, -0.05, 14, 'mar'], ['ILHA DE VERA CRUZ', -52, -7, 26, -0.12, 7, 'terra'],   // assim a carta de Caminha chama a terra
+    ['ÁFRICA', 14, 14, 34, 0, 18, 'terra'], ['ESPANHA', -3.5, 39.5, 17, 0, 5, 'terra'], ['PORTUGAL', -7.9, 40.9, 12, -1.45, 2, 'terra']],
+  rosas: [{ lon: -52, lat: 22, r: 104, flor: true }, { lon: -6, lat: 2.5, r: 58 }, { lon: -22, lat: -16, r: 0 }, { lon: -45, lat: 41, r: 0 }],
+  baleia: [-14, -12],
+  // serras (posição aproximada): Atlas, Pirineus, Sistema Central, Planalto brasileiro, Guiana, Camarões, Guiné. [lon, lat, raio lon, raio lat, quantos]
+  serras: [[-5, 31.8, 6, 1.6, 26], [0.5, 42.7, 3.5, 0.6, 8], [-4.5, 40.3, 2.5, 0.6, 6], [-49, -10, 4, 4, 16], [-61, 5, 3, 1.5, 8], [11, 5.5, 2, 2, 7], [-12, 10.5, 2, 1.2, 6]],
+  rotuloLinhas: { 0: -52, 23.44: -30 },                   // longitude onde escrever "Linha Equinocial" e os trópicos
+};
 const Mapa = (() => {
+  const V = (typeof window !== 'undefined' && window.VIAGEM) || CABRAL_1500;
   const W = 1920, H = 1080, TAU = Math.PI * 2;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -77,9 +102,10 @@ const Mapa = (() => {
 
   // ---------- a folha e a projeção ----------
   // a folha é desenhada no seu próprio sistema (0..FW, 0..FH) e colocada girada sobre a mesa
-  const LON0 = -73, LON1 = 32, LAT_TOPO = 46, LAT_BASE = -24;      // Mercator: do Caribe ao Mediterrâneo
+  const [LON0, LON1, LAT_TOPO, LAT_BASE] = V.caixa;               // Mercator (no Cabral: do Caribe ao Mediterrâneo)
   const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
-  const BORDA = 46, FW = 1290, KP = (FW - 2 * BORDA) / ((LON1 - LON0) * Math.PI / 180);   // pixels por radiano
+  const BORDA = 46, RAZAO = (merc(LAT_TOPO) - merc(LAT_BASE)) / ((LON1 - LON0) * Math.PI / 180);
+  const FW = Math.round(Math.min(1290, 875 / RAZAO + 2 * BORDA)), KP = (FW - 2 * BORDA) / ((LON1 - LON0) * Math.PI / 180);   // pixels por radiano
   const FH = Math.round((merc(LAT_TOPO) - merc(LAT_BASE)) * KP) + 2 * BORDA;
   const FOLHA = { x: (1920 - FW) / 2 - 10, y: (1080 - FH) / 2, w: FW, h: FH, rot: -0.016 };
   const MAPA = { x0: BORDA, y0: BORDA, x1: FW - BORDA, y1: FH - BORDA };
@@ -102,15 +128,12 @@ const Mapa = (() => {
     }
   }
 
-  // ---------- a viagem (lugares com data: carta de Pero Vaz de Caminha) ----------
-  const LUGARES = [
-    { nome: 'Lisboa', lon: -9.14, lat: 38.71, dia: 0, data: '9 de março', dx: -16, dy: 0 },
-    { nome: 'Canárias', lon: -16.4, lat: 28.1, dia: 5, data: '14 de março', dx: -18, dy: 0 },
-    { nome: 'Cabo Verde', lon: -24.3, lat: 16.6, dia: 13, data: '22 de março', dx: -20, dy: -8 },
-    { nome: 'Monte Pascoal', lon: -39.42, lat: -16.89, dia: 44, data: '22 de abril', dx: 22, dy: 36 },   // terra avistada; o porto (Porto Seguro) foi achado no dia 24
-  ];
-  // pontos da rota (lon, lat). No mar aberto o caminho exato não é conhecido: rota aproximada
-  const ROTA_LL = [[-9.14, 38.71], [-10.3, 36.4], [-13.4, 31.2], [-16.4, 28.1], [-19.4, 23.2], [-24.3, 16.6], [-27.2, 8.5], [-29.6, 0.5], [-32.6, -7.5], [-35.2, -13.4], [-36.3, -16.5]];   // o último ponto fica no mar, em frente à costa: a frota ancorou ao largo
+  // ---------- a viagem ----------
+  const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const dataDoDia = (d) => { const x = new Date(Date.UTC(V.inicio[0], V.inicio[1] - 1, V.inicio[2] + Math.floor(d)));
+    return { dm: `${x.getUTCDate()} de ${MES[x.getUTCMonth()]}`, ano: x.getUTCFullYear() }; };
+  const LUGARES = V.lugares.map(l => ({ dx: -16, dy: 0, ...l, data: l.data || dataDoDia(l.dia).dm }));
+  const ROTA_LL = V.rota;
   const ROTA = (() => {   // Catmull-Rom nos pontos projetados, depois amostrada por comprimento
     const P = ROTA_LL.map(([lo, la]) => proj(lo, la)), pts = [];
     for (let i = 0; i < P.length - 1; i++) {
@@ -125,13 +148,12 @@ const Mapa = (() => {
   // fração da rota em cada lugar (para casar dia e posição)
   const fracLugar = LUGARES.map(l => { const [x, y] = proj(l.lon, l.lat); let best = 0, bd = 1e9;
     ROTA.pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } }); return ROTA.ac[best] / ROTA.L; });
-  const diaDeFrac = (f) => { for (let i = 1; i < LUGARES.length; i++) if (f <= fracLugar[i]) return mix(LUGARES[i - 1].dia, LUGARES[i].dia, (f - fracLugar[i - 1]) / (fracLugar[i] - fracLugar[i - 1])); return 44; };
+  const diaDeFrac = (f) => { for (let i = 1; i < LUGARES.length; i++) if (f <= fracLugar[i]) return mix(LUGARES[i - 1].dia, LUGARES[i].dia, (f - fracLugar[i - 1]) / Math.max(1e-6, fracLugar[i] - fracLugar[i - 1])); return LUGARES[LUGARES.length - 1].dia; };
   function pontoRota(f) {
     const s = clamp(f, 0, 1) * ROTA.L; let i = 1; while (i < ROTA.ac.length - 1 && ROTA.ac[i] < s) i++;
     const a = ROTA.pts[i - 1], b = ROTA.pts[i], u = (s - ROTA.ac[i - 1]) / Math.max(1e-6, ROTA.ac[i] - ROTA.ac[i - 1]);
     return { x: mix(a[0], b[0], u), y: mix(a[1], b[1], u), ang: Math.atan2(b[1] - a[1], b[0] - a[0]), i };
   }
-  const MESES = (d) => { const n = Math.floor(d); return n <= 22 ? `${9 + n} de março` : `${n - 22} de abril`; };
 
   // ---------- 1. mesa ----------
   function desenhaMesa(L) {
@@ -233,39 +255,37 @@ const Mapa = (() => {
     montanhas(c);
     // Equador e trópico de Câncer, tracejados
     c.setLineDash([10, 7]); c.lineWidth = 1.4;
-    for (const [lat, nome] of [[0, 'Linha Equinocial'], [23.44, 'Trópico de Câncer']]) {
+    for (const [lat, nome] of [[0, 'Linha Equinocial'], [23.44, 'Trópico de Câncer'], [-23.44, 'Trópico de Capricórnio']]) {
+      if (lat > LAT_TOPO - 2 || lat < LAT_BASE + 2) continue;
+      const rl = (V.rotuloLinhas || {})[lat] ?? LON0 + (LON1 - LON0) * 0.2;
       const y = proj(0, lat)[1]; c.strokeStyle = 'rgba(150,40,26,.55)'; c.beginPath(); c.moveTo(MAPA.x0, y); c.lineTo(MAPA.x1, y); c.stroke();
-      texto(c, nome, proj(lat ? -30 : -52, lat)[0], y - 8, 15, 'rgba(120,34,22,.85)', 0, 3);
+      texto(c, nome, proj(rl, lat)[0], y - 8, 15, 'rgba(120,34,22,.85)', 0, 3);
     }
     c.setLineDash([]);
     nomes(c);
-    baleia(c, ...proj(-14, -12), 1);
+    if (V.baleia) baleia(c, ...proj(V.baleia[0], V.baleia[1]), 1);
     for (const R of ROSAS) rosa(c, ...proj(R.lon, R.lat), R.r, R.flor);
     cartela(c);
     c.restore();
     moldura(c);
   }
-  const ROSAS = [{ lon: -52, lat: 22, r: 104, flor: true }, { lon: -6, lat: 2.5, r: 58 }, { lon: -22, lat: -16, r: 0 }, { lon: -45, lat: 41, r: 0 }];
+  const ROSAS = V.rosas || [{ lon: LON0 + (LON1 - LON0) * 0.2, lat: (LAT_TOPO + LAT_BASE) / 2, r: 104, flor: true }];
 
   function texto(c, s, x, y, tam, col, ang = 0, esp = 2, peso = 'italic 500', alinha = 'center') {
     c.save(); c.translate(x, y); c.rotate(ang); c.font = `${peso} ${tam}px News, serif`; c.textAlign = alinha; c.textBaseline = 'middle';
     c.letterSpacing = `${esp}px`; c.fillStyle = col; c.fillText(s, 0, 0); c.restore();
   }
   function nomes(c) {
-    texto(c, 'MAR OCEANO', ...proj(-38, 34), 34, 'rgba(40,62,64,.75)', -0.05, 14);
-    texto(c, 'ILHA DE VERA CRUZ', ...proj(-52, -7), 26, 'rgba(88,46,20,.8)', -0.12, 7);
-    texto(c, 'ÁFRICA', ...proj(14, 14), 34, 'rgba(88,46,20,.7)', 0, 18);
-    texto(c, 'ESPANHA', ...proj(-3.5, 39.5), 17, 'rgba(88,46,20,.75)', 0, 5);
-    texto(c, 'PORTUGAL', ...proj(-7.9, 40.9), 12, 'rgba(88,46,20,.75)', -1.45, 2);
+    for (const [txt, lo, la, tam, ang, esp, tipo] of V.nomes || [])
+      texto(c, txt, ...proj(lo, la), tam, tipo === 'mar' ? 'rgba(40,62,64,.75)' : 'rgba(88,46,20,.78)', ang || 0, esp ?? 6);
   }
   function montanhas(c) {   // pequenos montes desenhados à pena, só bem dentro da terra
     const M = offscreen(FW / 4, FH / 4), m = M.getContext('2d');
     m.setTransform(0.25, 0, 0, 0.25, 0, 0); caminhoTerra(m); m.fillStyle = '#fff'; m.fill('evenodd');
     const B = offscreen(FW / 4, FH / 4), b = B.getContext('2d'); b.filter = 'blur(7px)'; b.drawImage(M, 0, 0); b.filter = 'none';
     const d = b.getImageData(0, 0, B.width, B.height).data, r = rng(61);
-    // serras conhecidas: Atlas, Serra do Mar/Espinhaço, Pirineus (posição aproximada)
-    // serras (posição aproximada): Atlas, Pirineus, Sistema Central, Planalto brasileiro, Guiana, Camarões, Etiópia
-    const serras = [[-5, 31.8, 6, 1.6, 26], [0.5, 42.7, 3.5, 0.6, 8], [-4.5, 40.3, 2.5, 0.6, 6], [-49, -10, 4, 4, 16], [-61, 5, 3, 1.5, 8], [11, 5.5, 2, 2, 7], [-12, 10.5, 2, 1.2, 6]];
+    // serras da viagem (posição aproximada); sem a lista, os montes são sorteados pela terra toda
+    const serras = V.serras || [[(LON0 + LON1) / 2, (LAT_TOPO + LAT_BASE) / 2, (LON1 - LON0) / 2, (LAT_TOPO - LAT_BASE) / 2, 60]];
     const longe = LUGARES.map(l => proj(l.lon, l.lat)), feitos = [];
     let n = 0;
     for (const [lo, la, slo, sla, qt] of serras) for (let i = 0; i < qt * 4 && feitos.length < 400; i++) {
@@ -329,8 +349,9 @@ const Mapa = (() => {
     for (const s of [0, 1]) { const ex = s ? x + w : x; c.fillStyle = '#d8c290'; c.beginPath(); c.ellipse(ex, y + h / 2, 14, h / 2 + 8, 0, 0, TAU); c.fill();
       c.strokeStyle = 'rgba(80,46,20,.8)'; c.lineWidth = 1.3; c.stroke(); c.beginPath(); c.ellipse(ex, y + h / 2, 6, h / 2, 0, 0, TAU); c.stroke(); }
     c.strokeStyle = 'rgba(80,46,20,.8)'; c.lineWidth = 1.2; c.strokeRect(x + 12, y + 10, w - 24, h - 20); c.strokeRect(x + 16, y + 14, w - 32, h - 28);
-    texto(c, 'A viagem de Cabral', x + w / 2, y + 46, 30, '#5a2412', 0, 0.5, 'italic 500');
-    texto(c, 'ANNO · M · D', x + w / 2, y + 82, 15, '#7a4a22', 0, 6, '600');
+    const cabe = (txt, tam, peso, esp) => { c.save(); c.font = `${peso} ${tam}px News, serif`; c.letterSpacing = `${esp}px`; const m = c.measureText(txt).width; c.restore(); return Math.min(tam, tam * (w - 64) / Math.max(1, m)); };   // títulos longos encolhem para caber
+    texto(c, V.titulo || '', x + w / 2, y + 46, cabe(V.titulo || '', 30, 'italic 500', 0.5), '#5a2412', 0, 0.5, 'italic 500');
+    texto(c, V.subtitulo || '', x + w / 2, y + 82, cabe(V.subtitulo || '', 15, '600', 6), '#7a4a22', 0, 6, '600');
     c.restore();
   }
   function moldura(c) {
@@ -338,7 +359,7 @@ const Mapa = (() => {
     c.strokeStyle = 'rgba(50,28,14,.9)'; c.lineWidth = 2.2; c.strokeRect(x0, y0, x1 - x0, y1 - y0);
     c.lineWidth = 1; c.strokeRect(x0 - 14, y0 - 14, x1 - x0 + 28, y1 - y0 + 28);
     // escala alternada (preto e claro) a cada 5 graus de latitude e de longitude
-    for (let lat = -20; lat <= 40; lat += 5) { const y = proj(0, lat)[1], y2 = proj(0, lat + 5)[1];
+    for (let lat = Math.ceil(LAT_BASE / 5) * 5 - 5; lat <= LAT_TOPO; lat += 5) { const y = proj(0, lat)[1], y2 = proj(0, lat + 5)[1];
       for (const xa of [x0 - 14, x1]) { c.fillStyle = (lat / 5) % 2 ? 'rgba(50,28,14,.85)' : 'rgba(240,226,190,.6)'; c.fillRect(xa, Math.max(y0, y2), 14, Math.min(y1, y) - Math.max(y0, y2)); }
       if (y > y0 + 10 && y < y1 - 10) texto(c, `${Math.abs(lat)}`, x0 - 30, y, 12, 'rgba(60,34,18,.85)', 0, 0, '500'); }
     for (let lon = LON0; lon < LON1; lon += 5) { const x = proj(lon, 0)[0], x2 = proj(lon + 5, 0)[0];
@@ -412,7 +433,7 @@ const Mapa = (() => {
     const r = rng(77);
     c.strokeStyle = 'rgba(30,70,74,.55)'; c.lineWidth = 1.1;
     for (let i = 0; i < 90; i++) {
-      const lo = -60 + r() * 50, la = -18 + r() * 52, ph = r() * TAU, sp = 0.6 + r() * 0.8;
+      const lo = LON0 + r() * (LON1 - LON0), la = LAT_BASE + r() * (LAT_TOPO - LAT_BASE), ph = r() * TAU, sp = 0.6 + r() * 0.8;
       const [x, y] = proj(lo, la), a = Math.max(0, Math.sin(t * sp + ph)); if (a < 0.05 || !SEA(x, y)) continue;
       c.globalAlpha = a; c.beginPath(); c.moveTo(x - 9, y); c.quadraticCurveTo(x - 4.5, y - 4, x, y); c.quadraticCurveTo(x + 4.5, y - 4, x + 9, y); c.stroke();
     }
@@ -592,8 +613,8 @@ const Mapa = (() => {
       for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
       x.putImageData(im, 0, 0); return g; });
   }
-  // a viagem em loop de 30 s: 2 s parado em Lisboa, 24 s navegando, 4 s em Porto Seguro
-  const progDe = (t) => { const s = ((t % 30) + 30) % 30; return smooth(0, 1, (s - 2) / 24) * 0.15 + clamp((s - 2) / 24, 0, 1) * 0.85; };
+  // sem o.prog, a viagem anda sozinha: 1 s parada no começo, depois o.duracao segundos navegando (padrão 30), e para no fim
+  const progDe = (t, dur) => { const u = clamp((t - 1) / dur, 0, 1); return smooth(0, 1, u) * 0.15 + u * 0.85; };
 
   function draw(canvas, o) {
     const t = o.t || 0;
@@ -604,7 +625,7 @@ const Mapa = (() => {
     const zx = o.zx ?? W / 2, zy = o.zy ?? H / 2;
     const base = () => c.setTransform(esc * z, 0, 0, esc * z, zx * esc * (1 - z), zy * esc * (1 - z));
     const naFolha = () => { base(); c.translate(CX, CY); c.rotate(FOLHA.rot); c.translate(-FW / 2, -FH / 2); };
-    const f = o.prog ?? progDe(t);
+    const f = o.prog ?? progDe(t, o.duracao ?? 30);
     c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#1a0e06'; c.fillRect(0, 0, canvas.width, canvas.height);
     base(); c.drawImage(S.mesa.cv, S.mesa.x0, S.mesa.y0, S.mesa.w, S.mesa.h);
     // sombra da folha na mesa
@@ -620,7 +641,7 @@ const Mapa = (() => {
     const p = pontoRota(f); nau(c, p.x, p.y - 4, p.ang, t, kn);
     c.restore();
     // data da viagem, embaixo da cartela
-    { const d = diaDeFrac(f), s = f <= 0 ? '9 de março de 1500' : `${MESES(d)} de 1500`;
+    { const dd = dataDoDia(f <= 0 ? 0 : diaDeFrac(f)), s = `${dd.dm} de ${dd.ano}`;
       texto(c, s, 74 + 150, 62 + 116, 19, 'rgba(130,30,18,.95)', 0, 0.5, 'italic 500'); }
     // objetos e vela
     base(); c.drawImage(S.obj.cv, 0, 0, W, H);
