@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cena: chuva de meteoros na cidade</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../cidade.js"></script>
+<script>
+const cv = document.getElementById('c');
+const q0 = new URLSearchParams(location.search);
+if (q0.get('k') === '4') { cv.width = 3840; cv.height = 2160; }
+window.go = (o) => { const t0 = performance.now(); Cidade.draw(cv, o); return performance.now() - t0; };
+if (q0.has('t')) go({ t: +q0.get('t') });
+</script></body></html>
