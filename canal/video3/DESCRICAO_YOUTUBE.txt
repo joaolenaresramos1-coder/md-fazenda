@@ -1,0 +1,35 @@
+TÍTULO:
+Claude fez esta cidade: chuva de meteoros só com código (skill grátis)
+
+DESCRIÇÃO:
+Uma cidade à noite, com chuva de meteoros, feita só com código pelo Claude Code: mais de 6.500 estrelas, 111 meteoros, mais de 3.600 janelas acesas e mais de 120 mil florzinhas no ipê. Baía com reflexo, ponte, balsa, roda-gigante e uma personagem olhando o céu. Sem desenho, sem vídeo de IA, sem banco de imagens. Mostro como foi feito, inclusive os erros do caminho.
+
+🎁 SKILL GRÁTIS (tudo o que foi usado neste vídeo):
+[COLE AQUI O LINK DA SKILL]
+
+O que vem na pasta:
+• SKILL.md: as regras e o passo a passo para o Claude Code
+• cidade.js: o motor da cena
+• projeto/: os slides deste vídeo, o roteiro, e os scripts de voz (tts.py, gemini_lote.py), render (render.js), trilha (audio.py) e loop (loop.js + fazloop.py)
+
+Como usar:
+1. Coloque a pasta em .claude/skills/ dentro do seu projeto
+2. Abra o Claude Code e peça a sua cena numa frase (ex.: "uma cidade com neve caindo")
+3. Precisa de Node, Playwright, Python e ffmpeg (instruções no LEIA-ME.md)
+
+⏱️ Capítulos
+0:00 Uma cidade inteira feita de código
+0:38 A cena primeiro (e três rodadas de pedido)
+1:12 Céu, Via Láctea e meteoros (e o erro do zero)
+2:36 A cidade em camadas
+3:16 Baía, ponte e balsa (e o reflexo que virou outro barco)
+4:29 A personagem: de costas pra perfil
+5:32 O ipê
+6:20 A luz e o desfoque caro demais
+6:58 Skill grátis
+
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: Google Gemini TTS. Fontes: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
+
+No vídeo do farol, a chuva de meteoros na cidade ficou pro próximo: é este. E agora, qual cena você quer ver feita só com código? Comenta aí 👇
+
+#claudecode #animação #chuvademeteoros #programação #ia

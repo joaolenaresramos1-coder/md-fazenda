@@ -582,7 +582,7 @@ shot('g7', 'g8', (s) => {
 
 shot('g8', 'f1', (s) => {
   const cv = tela(s);
-  const k = el(`<div class="contador" style="left:820px;top:600px">0<small>florzinhas</small></div>`, s);
+  const k = el(`<div class="contador" style="left:720px;top:40px">0<small>florzinhas</small></div>`, s);
   return t => {
     const u = clamp((t - L('g8')) / (D('g8') + .5));
     desenha(cv, { t, zoom: 1.35 - 0.3 * inOut(u), zx: 200, zy: 80 });
@@ -613,13 +613,16 @@ shot('f2', 'e1', (s) => {
   const l3 = el(`<div style="position:absolute;left:64px;top:350px;font:500 18px Sans;color:#c9cdd6">imagem guardada</div>`, s);
   const b3 = el(`<div class="barra2" style="left:300px;top:340px;background:var(--ambar);width:0px">0,2 s</div>`, s);
   const J = janela(s, 64, 440, 760, 150, 'cidade.js · balsa()');
+  const R = cena(s, 880, 400, 336, 'o reflexo desfocado da balsa'), G = cena(s, 300, 170, 680, 'o reflexo desfocado da balsa');
   const antes = `c.filter = <span class="n">'blur(1.6px)'</span>;  <span class="k">// desfoca cada traço, um por um</span>
 corpo(c); janelas(c);              <span class="k">// dezenas de traços</span>`;
   const depois = `<span class="k">// uma vez só: a balsa e o reflexo desfocado viram imagens</span>
 c.drawImage(BALSA.ref, ...); c.drawImage(BALSA.spr, ...);`;
   const st = carimbo(s, 1000, 250, 'Erro');
   return t => {
-    cab(t, L('f2') - .2);
+    cab(t, L('f2') - .2); const aG = ap(t, L('f2') + .3) * (1 - ap(t, L('f3') - .3, .3)), aR = ap(t, L('f4') + .3);
+    mostra(G, aG); mostra(R, aR); const ob = { t: tBalsa + (t - L('f2')) * .3, ...Z(...BALSAc) };
+    if (aG > 0) desenha(G.cv, ob); if (aR > 0) desenha(R.cv, ob);
     fade(l1, ap(t, L('f3'))); barra(b1, ap(t, L('f3') + .2, .6), 84);
     fade(l2, ap(t, L('f3') + D('f3') * .45)); barra(b2, ap(t, L('f3') + D('f3') * .5, 1), 840); st(t, L('f3') + D('f3') * .8);
     fade(J.j, ap(t, L('f4'))); J.pre.innerHTML = t < L('f5') + D('f5') * .2 ? antes : depois;

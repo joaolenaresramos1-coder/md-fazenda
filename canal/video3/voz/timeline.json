@@ -1,0 +1,489 @@
+{
+ "lines": [
+  {
+   "id": "h1",
+   "txt": "Essa cidade é código. Cada estrela, cada janela acesa, cada flor do ipê.",
+   "start": 1.2,
+   "dur": 5.28,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/00_h1.wav"
+  },
+  {
+   "id": "h2",
+   "txt": "Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens.",
+   "start": 6.76,
+   "dur": 4.31,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/01_h2.wav"
+  },
+  {
+   "id": "h3",
+   "txt": "São mais de seis mil e quinhentas estrelas, cento e onze meteoros, mais de três mil e seiscentas janelas acesas, e mais de cento e vinte mil florzinhas no ipê.",
+   "start": 11.35,
+   "dur": 9.78,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/02_h3.wav"
+  },
+  {
+   "id": "h4",
+   "txt": "Quem escreveu o código foi o Claude Code. Eu vou te mostrar como, e os erros do caminho.",
+   "start": 21.41,
+   "dur": 4.64,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/03_h4.wav"
+  },
+  {
+   "id": "h5",
+   "txt": "No fim do vídeo do farol, a chuva de meteoros na cidade ficou pro próximo. É esse aqui.",
+   "start": 26.33,
+   "dur": 5.95,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/04_h5.wav"
+  },
+  {
+   "id": "h6",
+   "txt": "E tudo vai de graça na descrição. O motor da cena, os scripts, e a skill do Claude Code.",
+   "start": 32.56,
+   "dur": 5.11,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/05_h6.wav"
+  },
+  {
+   "id": "p1",
+   "txt": "Parte um. A cena primeiro.",
+   "start": 38.85,
+   "dur": 1.93,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/06_p1.wav"
+  },
+  {
+   "id": "a1",
+   "txt": "A regra do canal: antes do roteiro, vem a cena. Porque é ela que vai pra capa.",
+   "start": 41.06,
+   "dur": 4.73,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/07_a1.wav"
+  },
+  {
+   "id": "a2",
+   "txt": "A primeira versão já tinha quase tudo. Céu, meteoros, cidade, baía, ponte, terraço e um galho de ipê.",
+   "start": 46.07,
+   "dur": 6.98,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/08_a2.wav"
+  },
+  {
+   "id": "a3",
+   "txt": "Eu olhei e reprovei. Primeiro, estava simples demais. Depois, a pessoa no parapeito, de costas, não parecia gente.",
+   "start": 53.33,
+   "dur": 7.04,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/09_a3.wav"
+  },
+  {
+   "id": "a4",
+   "txt": "E pedi mais. Um ipê mais cheio, uma ponte melhor, um barco de verdade, e mais detalhe em tudo.",
+   "start": 60.65,
+   "dur": 6.43,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/10_a4.wav"
+  },
+  {
+   "id": "a5",
+   "txt": "Foram três rodadas de pedido até eu aprovar. E cada pedido virou código.",
+   "start": 67.36,
+   "dur": 4.19,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/11_a5.wav"
+  },
+  {
+   "id": "p2",
+   "txt": "Parte dois. O céu e os meteoros.",
+   "start": 72.73,
+   "dur": 2.25,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/12_p2.wav"
+  },
+  {
+   "id": "c1",
+   "txt": "O céu é calculado pixel por pixel, uma vez só. Um degradê do azul quase preto até o rosa da cidade, no horizonte.",
+   "start": 75.26,
+   "dur": 7.36,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/13_c1.wav"
+  },
+  {
+   "id": "c2",
+   "txt": "Por cima, a Via Láctea, numa faixa em diagonal, com manchas escuras de poeira.",
+   "start": 82.9,
+   "dur": 4.62,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/14_c2.wav"
+  },
+  {
+   "id": "c3",
+   "txt": "As estrelas são sorteadas, com mais chance dentro da Via Láctea. Sobram seis mil quinhentas e cinquenta. Algumas das maiores cintilam, cada uma no seu ritmo.",
+   "start": 87.8,
+   "dur": 9.35,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/15_c3.wav"
+  },
+  {
+   "id": "c5",
+   "txt": "Agora, os meteoros. Numa chuva de verdade, todos parecem sair do mesmo ponto do céu. Esse ponto se chama radiante.",
+   "start": 97.43,
+   "dur": 7.33,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/16_c5.wav"
+  },
+  {
+   "id": "c6",
+   "txt": "Aqui é igual. O radiante fica fora da tela, no alto, à direita, e cada meteoro anda pra longe dele.",
+   "start": 105.04,
+   "dur": 6.19,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/17_c6.wav"
+  },
+  {
+   "id": "c7",
+   "txt": "Cada risco tem três partes. Um brilho largo e fraco, uma linha fina com a cabeça branca, e uma bola de luz na ponta.",
+   "start": 111.51,
+   "dur": 7.49,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/18_c7.wav"
+  },
+  {
+   "id": "c8",
+   "txt": "São cento e dez meteoros, cada um com seu tempo, sua cor e seu tamanho. Em média, quase sete no céu ao mesmo tempo.",
+   "start": 119.28,
+   "dur": 6.83,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/19_c8.wav"
+  },
+  {
+   "id": "c9",
+   "txt": "E a cada dezoito segundos passa uma bola de fogo. Ela solta fragmentos, deixa a cena um pouco verde, e larga um rastro que fica se retorcendo devagar.",
+   "start": 126.39,
+   "dur": 9.11,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/20_c9.wav"
+  },
+  {
+   "id": "c10",
+   "txt": "As nuvens são iluminadas pela lua. Cada pixel dá cinco passos na direção da lua, e soma quanta nuvem encontra no caminho.",
+   "start": 135.78,
+   "dur": 6.9,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/21_c10.wav"
+  },
+  {
+   "id": "c11",
+   "txt": "Aqui veio o primeiro erro. Um número começava em zero, quando devia começar em menos um.",
+   "start": 142.96,
+   "dur": 4.85,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/22_c11.wav"
+  },
+  {
+   "id": "c12",
+   "txt": "E a nuvem vazou. Virou manchas espalhadas pelo céu. E as nuvens pequenas lá no alto pegaram o rosa da cidade e ficaram chapadas.",
+   "start": 148.09,
+   "dur": 7.72,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/23_c12.wav"
+  },
+  {
+   "id": "p3",
+   "txt": "Parte três. A cidade.",
+   "start": 156.99,
+   "dur": 1.82,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/24_p3.wav"
+  },
+  {
+   "id": "d1",
+   "txt": "A cidade de longe são três fileiras de prédios, com névoa rosada entre elas. Quanto mais longe, mais apagada.",
+   "start": 159.09,
+   "dur": 7.92,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/25_d1.wav"
+  },
+  {
+   "id": "d2",
+   "txt": "Cada prédio sorteia a largura, a altura e as janelas acesas. Os mais altos ficam no centro.",
+   "start": 167.29,
+   "dur": 5.56,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/26_d2.wav"
+  },
+  {
+   "id": "d3",
+   "txt": "De vez em quando, uma janela acende ou apaga. E no alto, luzes vermelhas piscam. No meio, uma torre de TV.",
+   "start": 173.13,
+   "dur": 7.62,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/27_d3.wav"
+  },
+  {
+   "id": "d5",
+   "txt": "Os prédios da frente têm cortina, planta na janela, televisão piscando azul, e roupa no varal da sacada.",
+   "start": 181.03,
+   "dur": 5.81,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/28_d5.wav"
+  },
+  {
+   "id": "d6",
+   "txt": "E dois letreiros de neon, que falham de vez em quando.",
+   "start": 187.12,
+   "dur": 2.72,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/29_d6.wav"
+  },
+  {
+   "id": "d7",
+   "txt": "Na primeira versão, o letreiro do café ficou pra fora da tela. Só sobrou o C e o A.",
+   "start": 190.12,
+   "dur": 5.12,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/30_d7.wav"
+  },
+  {
+   "id": "p4",
+   "txt": "Parte quatro. A baía.",
+   "start": 196.42,
+   "dur": 1.53,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/31_p4.wav"
+  },
+  {
+   "id": "m1",
+   "txt": "O reflexo na água não é desenhado à parte. É a própria cidade, virada de cabeça pra baixo.",
+   "start": 198.23,
+   "dur": 4.89,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/32_m1.wav"
+  },
+  {
+   "id": "m2",
+   "txt": "Ela é borrada pra baixo e cortada em mais de cem faixas finas. A cada frame, cada faixa anda um pouquinho pro lado.",
+   "start": 203.4,
+   "dur": 7.22,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/33_m2.wav"
+  },
+  {
+   "id": "m3",
+   "txt": "Na primeira versão, esse movimento seguia uma onda certinha, e o reflexo virou um zigue-zague. Com um movimento irregular, virou água.",
+   "start": 210.9,
+   "dur": 7.63,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/34_m3.wav"
+  },
+  {
+   "id": "m4",
+   "txt": "A ponte fica em diagonal. Cada ponto dela mistura posição e tamanho. Quanto mais longe, menor.",
+   "start": 218.81,
+   "dur": 6.08,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/35_m4.wav"
+  },
+  {
+   "id": "m5",
+   "txt": "Quando eu pedi uma ponte melhor, ela ganhou pilares na água, torres iluminadas de baixo, uma viga treliçada, postes de luz e dois cabos.",
+   "start": 225.17,
+   "dur": 8.56,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/36_m5.wav"
+  },
+  {
+   "id": "m6",
+   "txt": "E veio um erro. As luzes do cabo eram brancas, iguais às lâmpadas do varal do terraço, e as duas se misturavam. A ponte passou a ter luz ciano.",
+   "start": 234.01,
+   "dur": 8.95,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/37_m6.wav"
+  },
+  {
+   "id": "m7",
+   "txt": "O barco virou uma balsa. Casco com faixa vermelha, dois andares de janelas, casa do leme, chaminé, mastro, boias, e um farol na proa.",
+   "start": 243.24,
+   "dur": 9.2,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/38_m7.wav"
+  },
+  {
+   "id": "m8",
+   "txt": "Mais um erro. O reflexo da balsa saiu nítido demais. Parecia um segundo barco, de cabeça pra baixo.",
+   "start": 252.72,
+   "dur": 6.14,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/39_m8.wav"
+  },
+  {
+   "id": "m9",
+   "txt": "Desfocar o reflexo resolveu. Mas criou outro problema, que eu só vi depois.",
+   "start": 259.14,
+   "dur": 4.28,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/40_m9.wav"
+  },
+  {
+   "id": "m10",
+   "txt": "Na orla, uma roda-gigante gira. E um veleiro com lampião balança perto do terraço.",
+   "start": 263.7,
+   "dur": 4.95,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/41_m10.wav"
+  },
+  {
+   "id": "p5",
+   "txt": "Parte cinco. A personagem.",
+   "start": 269.83,
+   "dur": 1.81,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/42_p5.wav"
+  },
+  {
+   "id": "q1",
+   "txt": "Essa parte deu mais trabalho. Primeiro erro: os braços saíram pretos.",
+   "start": 271.92,
+   "dur": 4.48,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/43_q1.wav"
+  },
+  {
+   "id": "q2",
+   "txt": "O contorno de luz é um truque. Desenha a forma na cor da luz. Por cima, a mesma forma, deslocada uns três pixels, na cor escura. Sobra uma borda fina, iluminada.",
+   "start": 276.68,
+   "dur": 10.24,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/44_q2.wav"
+  },
+  {
+   "id": "q3",
+   "txt": "Só que a função trocava a cor do preenchimento, e não a cor da linha. E os braços eram linhas.",
+   "start": 287.2,
+   "dur": 5.01,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/45_q3.wav"
+  },
+  {
+   "id": "q4",
+   "txt": "Corrigido isso, veio o erro maior. De costas, a pessoa virou uma mancha com uma bola em cima.",
+   "start": 292.49,
+   "dur": 5.22,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/46_q4.wav"
+  },
+  {
+   "id": "q5",
+   "txt": "A solução foi virar ela de perfil. De lado, um rosto se reconhece pelo contorno. Testa, nariz, boca e queixo.",
+   "start": 297.99,
+   "dur": 7.09,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/47_q5.wav"
+  },
+  {
+   "id": "q6",
+   "txt": "Braços e pernas são tubos que afinam, passando por pontos. Ombro, cotovelo, pulso.",
+   "start": 305.36,
+   "dur": 5.02,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/48_q6.wav"
+  },
+  {
+   "id": "q7",
+   "txt": "E cada parte do corpo recebe duas luzes. A borda fria da lua, e o calor da lanterna.",
+   "start": 310.66,
+   "dur": 4.95,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/49_q7.wav"
+  },
+  {
+   "id": "q8",
+   "txt": "Na primeira versão de perfil, o dedo ficou enorme, e uma mão apoiada na perna não ficou natural. Eu pedi, e o Claude Code corrigiu.",
+   "start": 315.89,
+   "dur": 8.26,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/50_q8.wav"
+  },
+  {
+   "id": "q9",
+   "txt": "No fim, os detalhes. Brinco, cílios, rabo de cavalo, tênis de sola branca. E do lado, um gato balançando o rabo.",
+   "start": 324.43,
+   "dur": 7.03,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/51_q9.wav"
+  },
+  {
+   "id": "p6",
+   "txt": "Parte seis. O ipê.",
+   "start": 332.64,
+   "dur": 1.69,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/52_p6.wav"
+  },
+  {
+   "id": "g1",
+   "txt": "O ipê começou com galhos finos e bolinhas cor-de-rosa separadas. Ficou ralo.",
+   "start": 334.61,
+   "dur": 4.68,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/53_g1.wav"
+  },
+  {
+   "id": "g2",
+   "txt": "Agora, cada galho se divide em dois ou três, e cada um desses se divide de novo. Até quatro vezes.",
+   "start": 339.57,
+   "dur": 5.74,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/54_g2.wav"
+  },
+  {
+   "id": "g3",
+   "txt": "Ao longo de cada ramo nascem cachos. São trezentos e vinte e um.",
+   "start": 345.59,
+   "dur": 3.35,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/55_g3.wav"
+  },
+  {
+   "id": "g4",
+   "txt": "Cada cacho tem uma sombra escura por dentro e flores por cima. As do lado da lua ficam quase brancas. E os cachos do fundo, mais escuros, dão profundidade.",
+   "start": 349.22,
+   "dur": 9.22,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/56_g4.wav"
+  },
+  {
+   "id": "g5",
+   "txt": "Na borda, a flor ganha o formato do ipê. Uma trombeta, com cinco pétalas e a garganta amarela.",
+   "start": 358.72,
+   "dur": 6.04,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/57_g5.wav"
+  },
+  {
+   "id": "g7",
+   "txt": "Erro: na primeira tentativa, a copa inteira embolou no canto da tela, com uns gravetos pelados pendurados.",
+   "start": 365.04,
+   "dur": 6.08,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/58_g7.wav"
+  },
+  {
+   "id": "g8",
+   "txt": "Abrir os galhos pra direita resolveu. Agora são mais de cento e vinte mil florzinhas, e pétalas caindo o tempo todo.",
+   "start": 371.4,
+   "dur": 7.5,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/59_g8.wav"
+  },
+  {
+   "id": "f1",
+   "txt": "Por cima de tudo, a luz. Um brilho nas partes claras, um ajuste de cor, uma vinheta e um grão de filme.",
+   "start": 380.08,
+   "dur": 7.37,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/60_f1.wav"
+  },
+  {
+   "id": "f2",
+   "txt": "E aí, o último erro. Lembra do desfoque no reflexo da balsa?",
+   "start": 387.73,
+   "dur": 5.24,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/61_f2.wav"
+  },
+  {
+   "id": "f3",
+   "txt": "Ele deixou cada frame quase dez vezes mais lento. De dois décimos de segundo, pra dois segundos inteiros.",
+   "start": 393.25,
+   "dur": 6.58,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/62_f3.wav"
+  },
+  {
+   "id": "f4",
+   "txt": "O motivo: com o filtro ligado, o navegador desfoca cada traço, um por um. E a balsa tem dezenas de traços.",
+   "start": 400.11,
+   "dur": 7.13,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/63_f4.wav"
+  },
+  {
+   "id": "f5",
+   "txt": "A solução: desenhar a balsa uma vez só, numa imagem guardada, já com o reflexo desfocado. A cada frame, é só colar. Voltou pra dois décimos de segundo.",
+   "start": 407.52,
+   "dur": 9.52,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/64_f5.wav"
+  },
+  {
+   "id": "e1",
+   "txt": "Tudo isso está na descrição, de graça. O motor da cidade, os scripts de render, de voz e de áudio, e a skill do Claude Code.",
+   "start": 418.22,
+   "dur": 7.74,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/65_e1.wav"
+  },
+  {
+   "id": "e2",
+   "txt": "Você coloca a pasta em ponto claude, barra skills, no seu projeto, e pede a sua cena numa frase.",
+   "start": 426.24,
+   "dur": 5.04,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/66_e2.wav"
+  },
+  {
+   "id": "e3",
+   "txt": "Vai precisar de Node, Playwright, Python e ffmpeg instalados. Está tudo explicado no arquivo.",
+   "start": 431.56,
+   "dur": 5.95,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/67_e3.wav"
+  },
+  {
+   "id": "e4",
+   "txt": "E o próximo vídeo? Me conta nos comentários qual cena você quer ver feita só com código.",
+   "start": 437.79,
+   "dur": 5.22,
+   "wav": "/home/user/md-fazenda/canal/video3/voz/68_e4.wav"
+  }
+ ],
+ "total": 443.79,
+ "voz": "gravada"
+}

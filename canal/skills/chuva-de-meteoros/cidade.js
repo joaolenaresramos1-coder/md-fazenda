@@ -313,7 +313,7 @@ const Cidade = (() => {
       const cone = c.createLinearGradient(0, d.y - h, 0, d.y - 3 * d.s); cone.addColorStop(0, 'rgba(255,190,110,.35)'); cone.addColorStop(1, 'rgba(255,190,110,.05)');
       c.fillStyle = cone; c.beginPath(); c.moveTo(d.x + 3 * d.s, d.y - h); c.lineTo(d.x + 9 * d.s, d.y - 3 * d.s); c.lineTo(d.x - 3 * d.s, d.y - 3 * d.s); c.fill(); }
     for (let u = 0.02; u <= 1; u += 0.016) { const d = deck(u); glow(d.x, d.y + 16 * d.s, 0.8 + 0.9 * d.s, [150, 220, 255], 0.6); }
-    // cabo da frente (mais grosso) com luzes brancas
+    // cabo da frente (mais grosso) com luzes ciano (brancas se misturavam com o varal)
     c.strokeStyle = cc; c.lineWidth = 2.6; c.beginPath();
     for (let u = 0; u <= 1.0001; u += 0.004) { const x = deck(u).x, y = caboY(u); u === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
     c.strokeStyle = 'rgba(190,200,255,.45)'; c.lineWidth = 0.8; c.beginPath();

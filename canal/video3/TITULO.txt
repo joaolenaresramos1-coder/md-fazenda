@@ -1,0 +1,13 @@
+Título escolhido (vai no topo de DESCRICAO_YOUTUBE.txt):
+Claude fez esta cidade: chuva de meteoros só com código (skill grátis)
+
+Outras opções:
+
+1. Fiz uma chuva de meteoros numa cidade só com código (Claude Code) + skill grátis
+2. Chuva de meteoros na cidade, 100% código, com Claude Code (skill grátis)
+3. Claude Code fez esta cidade à noite sem desenhar nada (e errou 10 vezes no caminho)
+
+Arquivo do vídeo: chuva-de-meteoros-claude-code.mp4
+Capa pronta (1280×720, estilo das referências): capas/youtube/capa_A_fez-esta-cidade.jpg, capa_B_fez-chover-meteoros.jpg ou capa_C_primeira-versao-e-final.jpg.
+Refazer: cd src && node capa_yt.js pasta_saida A,B,C (gera em 2x; reduza para 1280×720).
+Cena sem texto: capas/cena_chuva.jpg, capas/cena_bola-de-fogo.jpg e capas/cena_capa4.jpg.
