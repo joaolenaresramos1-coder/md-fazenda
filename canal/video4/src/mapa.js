@@ -107,7 +107,7 @@ const Mapa = (() => {
     { nome: 'Lisboa', lon: -9.14, lat: 38.71, dia: 0, data: '9 de março', dx: -16, dy: 0 },
     { nome: 'Canárias', lon: -16.4, lat: 28.1, dia: 5, data: '14 de março', dx: -18, dy: 0 },
     { nome: 'Cabo Verde', lon: -24.3, lat: 16.6, dia: 13, data: '22 de março', dx: -20, dy: -8 },
-    { nome: 'Porto Seguro', lon: -39.05, lat: -16.45, dia: 44, data: '22 de abril', dx: 20, dy: 34 },
+    { nome: 'Monte Pascoal', lon: -39.42, lat: -16.89, dia: 44, data: '22 de abril', dx: 22, dy: 36 },   // terra avistada; o porto (Porto Seguro) foi achado no dia 24
   ];
   // pontos da rota (lon, lat). No mar aberto o caminho exato não é conhecido: rota aproximada
   const ROTA_LL = [[-9.14, 38.71], [-10.3, 36.4], [-13.4, 31.2], [-16.4, 28.1], [-19.4, 23.2], [-24.3, 16.6], [-27.2, 8.5], [-29.6, 0.5], [-32.6, -7.5], [-35.2, -13.4], [-36.3, -16.5]];   // o último ponto fica no mar, em frente à costa: a frota ancorou ao largo
@@ -253,7 +253,7 @@ const Mapa = (() => {
   }
   function nomes(c) {
     texto(c, 'MAR OCEANO', ...proj(-38, 34), 34, 'rgba(40,62,64,.75)', -0.05, 14);
-    texto(c, 'TERRA DE VERA CRUZ', ...proj(-52, -7), 26, 'rgba(88,46,20,.8)', -0.12, 7);
+    texto(c, 'ILHA DE VERA CRUZ', ...proj(-52, -7), 26, 'rgba(88,46,20,.8)', -0.12, 7);
     texto(c, 'ÁFRICA', ...proj(14, 14), 34, 'rgba(88,46,20,.7)', 0, 18);
     texto(c, 'ESPANHA', ...proj(-3.5, 39.5), 17, 'rgba(88,46,20,.75)', 0, 5);
     texto(c, 'PORTUGAL', ...proj(-7.9, 40.9), 12, 'rgba(88,46,20,.75)', -1.45, 2);
