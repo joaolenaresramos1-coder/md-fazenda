@@ -19,6 +19,10 @@ Farol no mar: pôr do sol e lua cheia com o mesmo código. Vídeo `video2/farol-
 `video2/NARRACAO.txt`, `video2/TITULO.txt`, `video2/DESCRICAO_YOUTUBE.txt`, `video2/VERIFICACAO.md`,
 skill grátis `farol-no-mar.zip`, loops sem texto em `video2/loops/`. Detalhes em `video2/README.md`.
 
+## 🌠 Vídeo 3, em andamento: `video3/`
+
+Chuva de meteoros na cidade. Cena pronta para aprovação (`video3/capas/`). Detalhes em `video3/README.md`.
+
 ## Refazer o vídeo 1 com a voz boa (Gemini ou ElevenLabs)
 
 ```bash
