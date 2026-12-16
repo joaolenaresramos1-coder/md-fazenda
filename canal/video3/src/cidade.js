@@ -250,7 +250,7 @@ const Cidade = (() => {
   const PONTE = { u1: 0.3, u2: 0.74 };
   const deck = (u) => ({ x: mix(-160, 1015, u), y: mix(800, AGUA + 9, u), s: mix(1, 0.42, u) });
   const nivelAgua = (x) => { const a = deck(0), b = deck(1), u = (x - a.x) / (b.x - a.x); return mix(a.y, b.y, u) + 16 * mix(1, 0.42, u); };
-  function topoTorre(u) { const d = deck(u); return { x: d.x, y: d.y - 175 * d.s }; }
+  function topoTorre(u) { const d = deck(u); return { x: d.x, y: d.y - 245 * d.s }; }
   function caboY(u) {
     const { u1, u2 } = PONTE, d = deck(u), t1 = topoTorre(u1), t2 = topoTorre(u2);
     if (u < u1) { const v = u / u1; return mix(deck(0).y - 6, t1.y, v * v); }
@@ -259,27 +259,67 @@ const Cidade = (() => {
     return lin + (baixo - (mix(t1.y, t2.y, 0.5) + 0) ) * 4 * v * (1 - v) * 0.92;
   }
   function desenhaPonte(L) {
-    const c = L.c, cc = '#1d1a46', luzes = [];
-    // torres
-    for (const u of [PONTE.u1, PONTE.u2]) {
-      const d = deck(u), t = topoTorre(u), w = 7 * d.s + 2;
-      for (const sx of [-1, 1]) { c.fillStyle = cc; c.fillRect(d.x + sx * 9 * d.s - w / 2, t.y, w, nivelAgua(d.x) - t.y); }
-      for (const f of [0.08, 0.45, 0.82]) { c.fillRect(d.x - 9 * d.s, mix(t.y, d.y, f), 18 * d.s, 3 * d.s + 1); }
-      c.fillStyle = 'rgba(255,190,120,.35)'; c.fillRect(d.x - 9 * d.s - w / 2, t.y, 1.5, d.y - t.y);
-      PISCA.push({ x: d.x, y: t.y - 2, p: 2.1, ph: u * 3, s: 2.4, f: 0.45 });
+    // ponte pênsil: pilares na água, torres-pórtico iluminadas de baixo, viga treliçada, postes, dois cabos com luzes
+    const c = L.c, cc = '#1d1a46', escuro = '#141236', luzes = [];
+    const glow = (x, y, s, col, a = 0.8) => luzes.push([x, y, s, col, a]);
+    const { u1, u2 } = PONTE;
+    // cabo de trás (mais fino e apagado), deslocado para cima pela perspectiva
+    c.strokeStyle = 'rgba(36,32,84,.9)'; c.lineWidth = 1.4; c.beginPath();
+    for (let u = 0; u <= 1.0001; u += 0.004) { const d = deck(u), x = d.x + 5 * d.s, y = caboY(u) - 5 * d.s; u === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
+    // pendurais (bem mais densos), dos dois cabos
+    for (let u = 0.012; u < 1; u += 0.0065) { const d = deck(u);
+      c.strokeStyle = 'rgba(40,36,92,.55)'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(d.x + 5 * d.s, caboY(u) - 5 * d.s); c.lineTo(d.x + 5 * d.s, d.y - 2 * d.s); c.stroke();
+      c.strokeStyle = 'rgba(46,42,104,.9)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(d.x, caboY(u)); c.lineTo(d.x, d.y); c.stroke(); }
+    // torres-pórtico
+    for (const u of [u1, u2]) {
+      const d = deck(u), t = topoTorre(u), s = d.s, base = nivelAgua(d.x), hw = 11 * s;
+      // pilar de concreto na água
+      { const g = c.createLinearGradient(0, d.y, 0, base + 4); g.addColorStop(0, '#2a2552'); g.addColorStop(1, '#3a2c5a'); c.fillStyle = g;
+        c.beginPath(); c.moveTo(d.x - 18 * s, d.y + 10 * s); c.lineTo(d.x + 18 * s, d.y + 10 * s); c.lineTo(d.x + 22 * s, base + 4); c.lineTo(d.x - 22 * s, base + 4); c.fill();
+        c.fillStyle = 'rgba(255,170,100,.35)'; c.fillRect(d.x - 22 * s, base - 1, 44 * s, 4); }
+      // duas pernas afuniladas
+      for (const sx of [-1, 1]) {
+        const xb = d.x + sx * hw, wb = 7 * s + 2, wt = 4.5 * s + 1.5;
+        const g = c.createLinearGradient(0, t.y, 0, d.y + 8 * s); g.addColorStop(0, cc); g.addColorStop(0.7, '#2a2358'); g.addColorStop(1, '#5a3a5e');
+        c.fillStyle = g; c.beginPath(); c.moveTo(xb - wt / 2 - sx * 1.5 * s, t.y); c.lineTo(xb + wt / 2 - sx * 1.5 * s, t.y); c.lineTo(xb + wb / 2, d.y + 10 * s); c.lineTo(xb - wb / 2, d.y + 10 * s); c.fill();
+        c.fillStyle = 'rgba(190,200,255,.4)'; c.fillRect(xb + wb / 2 - 1.2, t.y + 4, 1.2, d.y - t.y);                   // borda da lua
+        const up = c.createLinearGradient(0, d.y + 8 * s, 0, t.y + (d.y - t.y) * 0.25); up.addColorStop(0, 'rgba(255,180,110,.55)'); up.addColorStop(1, 'rgba(255,180,110,0)');
+        c.fillStyle = up; c.fillRect(xb - wb / 2, t.y, wb * 0.55, d.y - t.y + 10 * s);                                  // luz quente de baixo para cima
+        glow(xb, d.y + 8 * s, 4 * s + 1, [255, 190, 120], 0.7);
+      }
+      // vigas do pórtico e o arco do topo
+      c.fillStyle = cc;
+      for (const f of [0.34, 0.66]) { const y = mix(t.y, d.y, f); c.fillRect(d.x - hw, y, 2 * hw, 3 * s + 1.2); c.fillStyle = 'rgba(190,200,255,.3)'; c.fillRect(d.x - hw, y, 2 * hw, 0.8); c.fillStyle = cc; }
+      c.beginPath(); c.moveTo(d.x - hw - 3 * s, t.y + 2); c.lineTo(d.x + hw + 3 * s, t.y + 2); c.lineTo(d.x + hw, t.y + 14 * s); c.quadraticCurveTo(d.x, t.y + 6 * s, d.x - hw, t.y + 14 * s); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(190,200,255,.45)'; c.fillRect(d.x - hw - 3 * s, t.y + 1, 2 * hw + 6 * s, 1);
+      for (const sx of [-1, 1]) PISCA.push({ x: d.x + sx * hw, y: t.y - 2, p: 2.1, ph: u * 3, s: 2.2, f: 0.45 });
     }
-    // cabo principal e pendurais
-    c.strokeStyle = cc; c.lineWidth = 2; c.beginPath();
+    // viga do tabuleiro (treliça) e o asfalto
+    const N = 220, top = [], bot = [];
+    for (let i = 0; i <= N; i++) { const d = deck(i / N); top.push([d.x, d.y - 3 * d.s]); bot.push([d.x, d.y + 17 * d.s]); }
+    { const g = c.createLinearGradient(0, 700, 0, 820); g.addColorStop(0, '#221d4c'); g.addColorStop(1, '#181538'); c.fillStyle = g;
+      c.beginPath(); top.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.fill(); }
+    c.strokeStyle = 'rgba(70,64,140,.7)'; c.lineWidth = 0.7; c.beginPath();
+    for (let i = 0; i < N; i += 2) { const a = deck(i / N), b = deck((i + 2) / N); c.moveTo(a.x, a.y + 1 * a.s); c.lineTo(b.x, b.y + 15 * b.s); c.lineTo(b.x, b.y + 1 * b.s); } c.stroke();
+    c.fillStyle = 'rgba(200,210,255,.35)'; c.beginPath(); top.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) c.lineTo(top[i][0], top[i][1] + 1); c.fill();
+    // guarda-corpo
+    c.strokeStyle = 'rgba(80,74,150,.8)'; c.lineWidth = 0.6; c.beginPath();
+    top.forEach((p, i) => { const s = deck(i / N).s; i ? c.lineTo(p[0], p[1] - 4 * s) : c.moveTo(p[0], p[1] - 4 * s); }); c.stroke();
+    for (let i = 0; i <= N; i += 2) { const p = top[i], s = deck(i / N).s; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] - 4 * s); c.stroke(); }
+    // postes de luz (sódio) sobre o tabuleiro e luzes frias por baixo da viga
+    for (let u = 0.01; u <= 1; u += 0.028) { const d = deck(u), h = 14 * d.s;
+      c.strokeStyle = '#18153a'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(d.x, d.y - 3 * d.s); c.lineTo(d.x, d.y - h); c.lineTo(d.x + 3 * d.s, d.y - h); c.stroke();
+      glow(d.x + 3 * d.s, d.y - h, 1.3 + 2 * d.s, [255, 186, 104], 0.95);
+      const cone = c.createLinearGradient(0, d.y - h, 0, d.y - 3 * d.s); cone.addColorStop(0, 'rgba(255,190,110,.35)'); cone.addColorStop(1, 'rgba(255,190,110,.05)');
+      c.fillStyle = cone; c.beginPath(); c.moveTo(d.x + 3 * d.s, d.y - h); c.lineTo(d.x + 9 * d.s, d.y - 3 * d.s); c.lineTo(d.x - 3 * d.s, d.y - 3 * d.s); c.fill(); }
+    for (let u = 0.02; u <= 1; u += 0.016) { const d = deck(u); glow(d.x, d.y + 16 * d.s, 0.8 + 0.9 * d.s, [150, 220, 255], 0.6); }
+    // cabo da frente (mais grosso) com luzes brancas
+    c.strokeStyle = cc; c.lineWidth = 2.6; c.beginPath();
     for (let u = 0; u <= 1.0001; u += 0.004) { const x = deck(u).x, y = caboY(u); u === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
-    c.lineWidth = 0.8; c.strokeStyle = 'rgba(40,36,90,.9)';
-    for (let u = 0.02; u < 1; u += 0.011) { const d = deck(u); c.beginPath(); c.moveTo(d.x, caboY(u)); c.lineTo(d.x, d.y); c.stroke(); }
-    // tabuleiro
-    c.fillStyle = cc; c.beginPath();
-    c.moveTo(deck(0).x, deck(0).y - 2); c.lineTo(deck(1).x, deck(1).y - 1); c.lineTo(deck(1).x, deck(1).y + 4); c.lineTo(deck(0).x, deck(0).y + 12); c.fill();
-    // luzes do tabuleiro (sódio) e do cabo (brancas)
-    for (let u = 0; u <= 1; u += 0.013) { const d = deck(u); luzes.push([d.x, d.y - 3 * d.s, 1.2 + 1.8 * d.s, [255, 190, 110]]); }
-    for (let u = 0.01; u <= 0.99; u += 0.018) luzes.push([deck(u).x, caboY(u), 1 + 1.1 * deck(u).s, [230, 240, 255]]);
-    for (const [x, y, s, col] of luzes) { const g = c.createRadialGradient(x, y, 0, x, y, s * 3.2); g.addColorStop(0, cor([255, 250, 235], 0.95)); g.addColorStop(0.3, cor(col, 0.8)); g.addColorStop(1, cor(col, 0));
+    c.strokeStyle = 'rgba(190,200,255,.45)'; c.lineWidth = 0.8; c.beginPath();
+    for (let u = 0; u <= 1.0001; u += 0.004) { const x = deck(u).x + 0.6, y = caboY(u) - 1; u === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
+    for (let u = 0.01; u <= 0.99; u += 0.014) glow(deck(u).x, caboY(u), 1 + 1.1 * deck(u).s, [120, 230, 255], 0.85);
+    for (const [x, y, s, col, a] of luzes) { const g = c.createRadialGradient(x, y, 0, x, y, s * 3.2); g.addColorStop(0, cor([255, 250, 235], 0.95 * a)); g.addColorStop(0.3, cor(col, 0.8 * a)); g.addColorStop(1, cor(col, 0));
       c.fillStyle = g; c.fillRect(x - s * 3.2, y - s * 3.2, s * 6.4, s * 6.4); }
   }
   const CARROS = (() => { const r = rng(55), a = []; for (let i = 0; i < 22; i++) a.push({ off: r(), v: 0.018 + r() * 0.02, ida: r() < 0.5 }); return a; })();
@@ -319,7 +359,8 @@ const Cidade = (() => {
       }
       c.fillStyle = 'rgba(10,8,26,.35)'; for (let fy = B.top + 22 + B.andar - 8; fy < H; fy += B.andar) c.fillRect(B.x0, fy, w, 3);
       // telhado
-      if (B.tipo === 'caixa') caixaDagua(c, B.x0 + 58, B.top - 8);
+      if (B.tipo === 'caixa') { caixaDagua(c, B.x0 + 58, B.top - 8); parabolica(c, B.x0 + 150, B.top - 8, 1); }
+      if (B.tipo === 'neon') { parabolica(c, B.x0 + 40, B.top - 8, 0.9); c.fillStyle = '#2a2558'; c.fillRect(B.x0 + 70, B.top - 24, 30, 16); c.fillStyle = 'rgba(190,200,255,.4)'; c.fillRect(B.x0 + 70, B.top - 24, 30, 1.2); }
       if (B.tipo === 'antena') { c.strokeStyle = '#2a2558'; c.lineWidth = 2; const ax = B.x0 + 140;
         c.beginPath(); c.moveTo(ax - 8, B.top - 8); c.lineTo(ax, B.top - 120); c.lineTo(ax + 8, B.top - 8); c.stroke();
         c.lineWidth = 0.8; for (let y = B.top - 16; y > B.top - 112; y -= 10) { const f = (B.top - 8 - y) / 112 * 8; c.beginPath(); c.moveTo(ax - 8 + f, y); c.lineTo(ax + 8 - f, y - 10); c.stroke(); }
@@ -365,6 +406,14 @@ const Cidade = (() => {
   }
   function vasoSacada(c, x, y, r) { c.fillStyle = '#6a3a3a'; c.fillRect(x - 5, y - 8, 10, 8); c.fillStyle = '#1d3a34';
     for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(x + (r() - 0.5) * 10, y - 12 - r() * 8, 4, 2, r() * 3, 0, TAU); c.fill(); } }
+  function parabolica(c, x, base, e) {
+    c.save(); c.translate(x, base); c.scale(e, e);
+    c.strokeStyle = '#231f4c'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -16); c.stroke();
+    c.fillStyle = '#4a4482'; c.beginPath(); c.ellipse(-2, -24, 8, 14, -0.5, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(200,210,255,.55)'; c.beginPath(); c.ellipse(-1, -25, 5.5, 11, -0.5, -1.2, 1.2); c.fill();
+    c.strokeStyle = '#8f92c8'; c.lineWidth = 1; c.beginPath(); c.moveTo(-2, -24); c.lineTo(10, -30); c.stroke();
+    c.restore();
+  }
   function caixaDagua(c, x, base) {
     c.strokeStyle = '#231f4c'; c.lineWidth = 3; for (const dx of [6, 30, 54]) { c.beginPath(); c.moveTo(x + dx, base); c.lineTo(x + dx, base - 26); c.stroke(); }
     c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + 6, base - 4); c.lineTo(x + 54, base - 22); c.moveTo(x + 6, base - 22); c.lineTo(x + 54, base - 4); c.stroke();
@@ -381,12 +430,30 @@ const Cidade = (() => {
   const LAMP = (() => { const r = rng(91), a = []; for (let u = 0.035; u < 0.99; u += 0.0385) a.push({ u, f: 0.8 + r() * 2, ph: r() * TAU, k: 0.85 + r() * 0.3, amb: r() < 0.25 }); return a; })();
   const HEROI = { x: 560 };
   const LANTERNA = { x: 410, y: 1002 };
-  function silhueta(c, forma, base, borda, dx, dy, ctxW, ctxH, x0, y0) {
+  function silhueta(c, forma, base, borda, dx, dy, ctxW, ctxH, x0, y0, quente) {
     // desenha a forma na cor da borda e, por cima, a mesma forma deslocada na cor da base: sobra a borda iluminada
     const L = camada(x0, y0, ctxW, ctxH), k = L.c;
     k.fillStyle = k.strokeStyle = cor(borda); forma(k); k.globalCompositeOperation = 'source-atop';
     k.save(); k.translate(dx, dy); k.fillStyle = k.strokeStyle = cor(base); forma(k); k.restore();
+    if (quente) {   // luz quente da lanterna/lâmpadas vindo de um lado
+      const g = k.createRadialGradient(quente.x, quente.y, 0, quente.x, quente.y, quente.r);
+      g.addColorStop(0, cor(quente.col, quente.a)); g.addColorStop(1, cor(quente.col, 0)); k.fillStyle = g; k.fillRect(x0, y0, ctxW, ctxH);
+    }
     c.drawImage(L.cv, x0, y0, ctxW, ctxH);
+  }
+  // tubo afunilado por uma curva suave (Catmull-Rom): braços, pernas, rabo de cavalo
+  function tubo(k, pts, ws, n = 28) {
+    const P = [], Wd = [], m = pts.length - 1;
+    for (let i = 0; i <= n; i++) { const s = i / n * m, j = Math.min(m - 1, Math.floor(s)), u = s - j;
+      const p0 = pts[Math.max(0, j - 1)], p1 = pts[j], p2 = pts[j + 1], p3 = pts[Math.min(m, j + 2)];
+      const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
+      P.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]); Wd.push(mix(ws[j], ws[j + 1], u)); }
+    const Lf = [], Rt = [];
+    for (let i = 0; i <= n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = Wd[i] / 2;
+      Lf.push([P[i][0] - dy / l * w, P[i][1] + dx / l * w]); Rt.push([P[i][0] + dy / l * w, P[i][1] - dx / l * w]); }
+    k.beginPath(); Lf.forEach((p, i) => i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])); for (let i = n; i >= 0; i--) k.lineTo(Rt[i][0], Rt[i][1]); k.closePath(); k.fill();
+    k.beginPath(); k.arc(P[0][0], P[0][1], Wd[0] / 2, 0, TAU); k.fill(); k.beginPath(); k.arc(P[n][0], P[n][1], Wd[n] / 2, 0, TAU); k.fill();
+    return P;
   }
   function desenhaFrente(L) {
     const c = L.c, r = rng(101);
@@ -427,6 +494,11 @@ const Cidade = (() => {
     mesinha(c, 905, 1000);
     // telescópio
     telescopio(c);
+    // pétalas do ipê caídas: no topo do parapeito e espalhadas pelo chão (mais perto da árvore, mais pétalas)
+    for (let i = 0; i < 230; i++) { const noPar = i < 70, x = noPar ? -M + Math.pow(r(), 1.6) * 1300 : -M + Math.pow(r(), 1.4) * 1500, y = noPar ? PAR + 1 + r() * 8 : PISO + 6 + r() * (H - PISO - 6);
+      const velha = r() < 0.3, s = (noPar ? 2.2 : 2.6 + (y - PISO) * 0.025) * (0.7 + r() * 0.6);
+      c.fillStyle = velha ? 'rgba(150,70,110,.8)' : (r() < 0.5 ? 'rgba(240,120,186,.9)' : 'rgba(255,170,215,.9)');
+      c.beginPath(); c.ellipse(x, y, s, s * (noPar ? 0.4 : 0.55), r() * 3, 0, TAU); c.fill(); }
     // pessoa e gato
     pessoa(c); gatoCorpo(c);
   }
@@ -471,42 +543,100 @@ const Cidade = (() => {
     c.restore(); c.lineCap = 'butt';
   }
   function pessoa(c) {
-    const x = HEROI.x, y = PAR, E = 1.55;
-    const esc = (k, f) => { k.save(); k.translate(x, y); k.scale(E, E); k.translate(-x, -y); f(k); k.restore(); };
-    const corpo = (k) => esc(k, (k) => {
-      k.lineCap = 'round'; k.lineJoin = 'round';
-      k.beginPath();                                          // moletom, sentado no parapeito, de costas
-      k.moveTo(x - 50, y + 2); k.bezierCurveTo(x - 56, y - 34, x - 50, y - 70, x - 38, y - 90);
-      k.bezierCurveTo(x - 20, y - 104, x + 22, y - 104, x + 38, y - 90);
-      k.bezierCurveTo(x + 50, y - 70, x + 52, y - 34, x + 48, y + 2); k.closePath(); k.fill();
-      k.beginPath(); k.moveTo(x - 26, y - 96); k.bezierCurveTo(x - 30, y - 120, x + 26, y - 122, x + 28, y - 96);
-      k.bezierCurveTo(x + 14, y - 84, x - 12, y - 84, x - 26, y - 96); k.fill();     // capuz caído nas costas
-      k.lineWidth = 21; k.beginPath(); k.moveTo(x + 30, y - 86); k.quadraticCurveTo(x + 58, y - 118, x + 82, y - 158); k.stroke();   // braço que aponta
-      k.lineWidth = 17; k.beginPath(); k.moveTo(x + 82, y - 158); k.lineTo(x + 98, y - 184); k.stroke();
-      k.lineWidth = 19; k.beginPath(); k.moveTo(x - 36, y - 82); k.quadraticCurveTo(x - 62, y - 50, x - 64, y + 2); k.stroke();       // braço de apoio
-    });
-    const cabeca = (k) => esc(k, (k) => {
-      k.beginPath(); k.ellipse(x + 6, y - 124, 25, 27, 0.35, 0, TAU); k.fill();          // cabeça inclinada para o céu
-      k.beginPath(); k.moveTo(x - 20, y - 112); k.bezierCurveTo(x - 32, y - 146, x - 4, y - 162, x + 20, y - 152);
-      k.bezierCurveTo(x + 38, y - 144, x + 40, y - 120, x + 34, y - 104); k.quadraticCurveTo(x + 22, y - 98, x + 12, y - 102);
-      k.quadraticCurveTo(x - 4, y - 96, x - 14, y - 100); k.quadraticCurveTo(x - 24, y - 102, x - 20, y - 112); k.fill();   // cabelo chanel
-      k.lineCap = 'round'; k.lineWidth = 9; k.beginPath(); k.moveTo(x + 98, y - 186); k.lineTo(x + 106, y - 200); k.stroke();  // mão
-      k.lineWidth = 3.6; k.beginPath(); k.moveTo(x + 104, y - 198); k.lineTo(x + 114, y - 216); k.stroke();                    // dedo
-    });
-    silhueta(c, corpo, [20, 19, 50], [176, 192, 255], -3.5, 3.5, 360, 400, x - 140, y - 360);
-    silhueta(c, cabeca, [11, 9, 24], [190, 200, 255], -3, 3, 360, 400, x - 140, y - 360);
-    c.save(); c.translate(x, y); c.scale(E, E); c.translate(-x, -y);
-    c.fillStyle = 'rgba(150,160,240,.55)'; c.fillRect(x + 98, y - 190, 6, 4);                    // punho da manga
-    c.strokeStyle = 'rgba(70,74,140,.35)'; c.lineWidth = 1.5;                                  // dobras do moletom
-    for (const [a, b, d] of [[-30, -64, 34], [14, -74, 30], [-8, -34, 26], [30, -40, 22]]) { c.beginPath(); c.moveTo(x + a, y + b); c.quadraticCurveTo(x + a + 9, y + b + d / 2, x + a + 3, y + b + d); c.stroke(); }
-    c.strokeStyle = 'rgba(200,205,255,.14)'; c.lineWidth = 0.8;                                   // mechas no lado da lua
-    for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(x + 14 + i * 4, y - 150 + i * 2); c.quadraticCurveTo(x + 30 + i * 2, y - 130, x + 26 + i * 2, y - 106); c.stroke(); }
-    c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,170,100,.4)'; c.lineWidth = 2;   // luz quente das lâmpadas
-    c.beginPath(); c.moveTo(x - 44, y - 82); c.quadraticCurveTo(x - 24, y - 102, x + 2, y - 104); c.stroke();
-    c.beginPath(); c.arc(x + 6, y - 126, 28, -2.9, -1.9); c.stroke();
+    // de perfil, sentada de lado no parapeito, olhando para cima e apontando para os meteoros.
+    // coordenadas locais: (0,0) = onde ela senta; +x = para a frente (direita); -y = para cima. Escala E.
+    const x0 = HEROI.x, y0 = PAR, E = 1.7;
+    const T = (f) => (k) => { k.save(); k.translate(x0, y0); k.scale(E, E); k.lineCap = 'round'; k.lineJoin = 'round'; f(k); k.restore(); };
+    const HC = { x: 4, y: -122, a: -0.5 };                    // centro da cabeça e inclinação (rosto virado para o céu)
+    const Hf = (f) => T((k) => { k.translate(HC.x, HC.y); k.rotate(HC.a); f(k); });
+    const hp = (px, py) => [HC.x + px * Math.cos(HC.a) - py * Math.sin(HC.a), HC.y + px * Math.sin(HC.a) + py * Math.cos(HC.a)];
+    const bx = x0 - 150, by = y0 - 380, bw = 440, bh = 450;
+    const lua = [196, 210, 255], quente = { x: LANTERNA.x - 10, y: LANTERNA.y - 30, r: 300, col: [255, 130, 60], a: 0.24 };
+    const parte = (forma, base, borda = lua, q = quente, d = 3.2) => silhueta(c, forma, base, borda, -d, d, bw, bh, bx, by, q);
+    const PELE = [96, 64, 80], PELE_B = [255, 214, 196];
+    // 1 perna de trás, esticada sobre o parapeito, e o tênis em pé
+    parte(T((k) => { tubo(k, [[2, -14], [30, -21], [56, -22], [80, -15], [101, -11]], [30, 24, 19, 15, 12]); }), [17, 17, 38]);
+    parte(T((k) => { k.beginPath(); k.moveTo(95, -14); k.lineTo(96, -4); k.quadraticCurveTo(99, 1, 104, 0); k.lineTo(121, -20); k.quadraticCurveTo(124, -27, 118, -32);
+      k.quadraticCurveTo(113, -33, 110, -27); k.lineTo(104, -19); k.closePath(); k.fill(); }), [96, 94, 136], [230, 232, 255]);
+    // 2 braço de trás (abraça o joelho; quase todo escondido)
+    parte(T((k) => { tubo(k, [[-4, -80], [4, -58], [16, -46], [24, -42]], [14, 12.5, 11, 10]); }), [24, 24, 62]);
+    // 3 pescoço
+    parte(T((k) => { tubo(k, [[1, -92], [4, -102], [7, -110]], [11, 10, 10]); }), mixC(PELE, [20, 14, 30], 0.3), PELE_B);
+    // 4 tronco: moletom com o capuz caído nas costas
+    parte(T((k) => { k.beginPath(); k.moveTo(-30, 0);
+      k.bezierCurveTo(-38, -22, -37, -52, -31, -74); k.bezierCurveTo(-28, -86, -31, -96, -25, -103);
+      k.bezierCurveTo(-18, -111, -6, -109, -2, -99); k.lineTo(5, -96);
+      k.bezierCurveTo(15, -92, 19, -80, 18, -66); k.bezierCurveTo(16, -50, 14, -36, 19, -22);
+      k.bezierCurveTo(21, -14, 19, -6, 12, -2); k.closePath(); k.fill(); }), [34, 34, 84]);
+    // 5 perna da frente, joelho dobrado, e o tênis apoiado no parapeito
+    parte(T((k) => { tubo(k, [[-6, -14], [18, -40], [41, -60], [50, -36], [54, -14]], [33, 27, 20, 16, 13]); }), [24, 24, 52]);
+    parte(T((k) => { k.beginPath(); k.moveTo(47, -19); k.lineTo(45, -6); k.quadraticCurveTo(45, 0, 50, 0); k.lineTo(80, 0); k.quadraticCurveTo(85, -1, 83, -6);
+      k.quadraticCurveTo(80, -10, 71, -12); k.lineTo(60, -18); k.quadraticCurveTo(56, -22, 51, -22); k.closePath(); k.fill(); }), [116, 112, 160], [235, 236, 255]);
+    // 7 braço da frente, apontando para os meteoros
+    parte(T((k) => { tubo(k, [[-9, -82], [7, -86], [24, -92], [40, -110], [53, -126]], [16, 14.5, 13, 11.5, 10.5]); }), [40, 40, 96]);
+    parte(T((k) => { k.beginPath(); k.ellipse(57.5, -131, 4.6, 3.6, -0.9, 0, TAU); k.fill();            // mão pequena
+      tubo(k, [[58.5, -134], [61, -138.5], [63, -142]], [3, 2.6, 2.2]);                                    // indicador, curto e fino
+      tubo(k, [[55, -131], [58.5, -134.5]], [2.6, 2.2]);                                                   // polegar
+      k.beginPath(); k.ellipse(60.5, -130.5, 3, 2.4, -0.8, 0, TAU); k.fill(); }), PELE, PELE_B, quente, 2); // dedos dobrados
+    // 8 cabeça de perfil: testa, nariz, boca, queixo
+    parte(Hf((k) => { k.beginPath(); k.moveTo(-12, 10);
+      k.bezierCurveTo(-19, 2, -19, -12, -10, -18); k.bezierCurveTo(-3, -22, 7, -19, 11, -12);
+      k.quadraticCurveTo(13.5, -8, 13, -5); k.quadraticCurveTo(12.2, -3, 13.4, -1.2); k.quadraticCurveTo(15.6, 2, 17.4, 3.6);
+      k.quadraticCurveTo(18.4, 5.4, 15.2, 6.4); k.quadraticCurveTo(17.4, 8, 16.6, 9.8); k.lineTo(15, 10.6);
+      k.quadraticCurveTo(17, 12, 15.6, 13.8); k.quadraticCurveTo(14, 14.8, 14.4, 16.2); k.quadraticCurveTo(14.6, 19, 10.5, 19.6);
+      k.quadraticCurveTo(4, 19.6, -1, 15); k.lineTo(-4, 14); k.closePath(); k.fill(); }), PELE, PELE_B, quente, 2.4);
+    // 9 cabelo e rabo de cavalo (cai com a gravidade, então é desenhado fora do giro da cabeça)
+    const at = hp(-15, -11);
+    parte((k) => { Hf((k) => { k.beginPath(); k.moveTo(10, -13.5); k.bezierCurveTo(6, -25, -11, -26, -18, -14); k.bezierCurveTo(-22, -6, -20, 4, -14, 9);
+        k.quadraticCurveTo(-9, 6, -6, 0); k.quadraticCurveTo(-2, -6, 2, -9); k.quadraticCurveTo(6, -10, 10, -13.5); k.closePath(); k.fill(); })(k);
+      T((k) => { tubo(k, [[at[0] + 2, at[1]], [at[0] - 10, at[1] + 1], [at[0] - 18, at[1] + 11], [at[0] - 19, at[1] + 26], [at[0] - 14, at[1] + 38], [at[0] - 17, at[1] + 47], [at[0] - 12, at[1] + 52]], [11, 14, 13, 10.5, 7, 3.5, 1.2]);
+        tubo(k, [[at[0] - 6, at[1] + 2], [at[0] - 22, at[1] + 18], [at[0] - 24, at[1] + 32], [at[0] - 21, at[1] + 40]], [4, 4, 2.6, 1]); })(k);
+      Hf((k) => { tubo(k, [[-12, 6], [-12, 13], [-9, 18]], [2.4, 1.8, 0.8]); tubo(k, [[8, -12], [9.5, -6], [8.6, -1]], [2.2, 1.6, 0.7]); })(k); },
+      [18, 14, 32], [176, 186, 255], quente, 2.6);
+    // 10 detalhes por cima: orelha, olho, sobrancelha, elástico, cordão, bolso, costuras, tênis, mechas
+    Hf((k) => {
+      k.fillStyle = cor(mixC(PELE, [30, 20, 40], 0.25)); k.beginPath(); k.ellipse(-3.5, 2, 3.3, 5, -0.25, 0, TAU); k.fill();
+      k.strokeStyle = 'rgba(30,18,36,.7)'; k.lineWidth = 0.9; k.beginPath(); k.arc(-3.2, 2, 2.2, -1.2, 1.6); k.stroke();
+      k.strokeStyle = 'rgba(255,220,205,.5)'; k.lineWidth = 0.7; k.beginPath(); k.arc(-3.5, 2, 3.2, -1.9, -0.6); k.stroke();
+      k.fillStyle = '#140e1e'; k.beginPath(); k.ellipse(9.6, -3, 2.1, 1.05, 0.1, 0, TAU); k.fill();                         // olho
+      k.strokeStyle = '#140e1e'; k.lineWidth = 0.8; k.beginPath(); k.moveTo(7.6, -3.9); k.quadraticCurveTo(10, -5, 12.2, -3.8); k.stroke();
+      k.fillStyle = 'rgba(210,255,240,.95)'; k.beginPath(); k.arc(10.5, -3.3, 0.55, 0, TAU); k.fill();                    // brilho dos meteoros no olho
+      k.strokeStyle = 'rgba(20,14,32,.9)'; k.lineWidth = 0.8; k.beginPath(); k.moveTo(7.2, -7.4); k.quadraticCurveTo(10, -9.2, 12.6, -7.8); k.stroke();   // sobrancelha fina
+      k.lineWidth = 0.6; for (const [ax, ay] of [[11.2, -3.9], [12, -3.6], [12.6, -3.1]]) { k.beginPath(); k.moveTo(ax, ay); k.lineTo(ax + 1.2, ay - 1.1); k.stroke(); }   // cílios
+      k.fillStyle = 'rgba(170,70,95,.3)'; k.beginPath(); k.ellipse(16, 8.8, 0.8, 0.7, 0.3, 0, TAU); k.fill(); k.beginPath(); k.ellipse(16, 12.3, 0.9, 0.8, 0.3, 0, TAU); k.fill();   // lábios
+      k.fillStyle = '#ffd27a'; k.beginPath(); k.arc(-3.6, 8.2, 1.3, 0, TAU); k.fill();                                       // brinco
+      k.fillStyle = 'rgba(255,240,200,.9)'; k.beginPath(); k.arc(-3.2, 7.8, 0.5, 0, TAU); k.fill();
+      k.strokeStyle = 'rgba(60,30,50,.55)'; k.lineWidth = 0.8; k.beginPath(); k.moveTo(15.2, 10.8); k.lineTo(13.4, 11); k.stroke();                     // canto da boca
+      k.fillStyle = 'rgba(200,90,110,.14)'; k.beginPath(); k.ellipse(7, 5, 3, 2, 0, 0, TAU); k.fill();                   // bochecha
+      k.strokeStyle = 'rgba(150,160,230,.28)'; k.lineWidth = 0.7;
+      for (let i = 0; i < 6; i++) { k.beginPath(); k.moveTo(9 - i * 1.2, -15 - i * 0.7); k.bezierCurveTo(2 - i, -22 + i * 0.3, -10 - i * 0.6, -21 + i * 0.6, -16 + i * 0.4, -10 + i); k.stroke(); }
+      k.fillStyle = '#e0584a'; k.beginPath(); k.ellipse(-15.5, -10.5, 2.4, 3.6, 0.6, 0, TAU); k.fill();                    // elástico (acento quente)
+      k.fillStyle = 'rgba(255,200,170,.7)'; k.beginPath(); k.ellipse(-14.8, -11.6, 0.9, 1.6, 0.6, 0, TAU); k.fill();
+    })(c);
+    T((k) => {
+      k.strokeStyle = 'rgba(205,210,255,.75)'; k.lineWidth = 1.1;                       // cordão do capuz
+      k.beginPath(); k.moveTo(5, -95); k.quadraticCurveTo(7, -88, 6.5, -80); k.moveTo(8, -94); k.quadraticCurveTo(11, -87, 11, -81); k.stroke();
+      k.fillStyle = 'rgba(205,210,255,.8)'; k.fillRect(5.5, -80, 2, 3); k.fillRect(10, -81, 2, 3);
+      k.strokeStyle = 'rgba(16,14,40,.6)'; k.lineWidth = 1.2;
+      k.beginPath(); k.moveTo(1, -46); k.quadraticCurveTo(9, -42, 13, -28); k.stroke();              // bolso canguru
+      for (const [a, b, d] of [[-24, -60, 18], [-14, -40, 16], [-20, -78, 12]]) { k.beginPath(); k.moveTo(a, b); k.quadraticCurveTo(a + 7, b + d / 2, a + 2, b + d); k.stroke(); }   // dobras
+      k.beginPath(); k.moveTo(20, -88); k.quadraticCurveTo(25, -96, 30, -95); k.moveTo(28, -98); k.quadraticCurveTo(32, -104, 36, -103); k.stroke();   // dobras da manga
+      k.strokeStyle = 'rgba(200,205,255,.55)'; k.lineWidth = 1.6; k.beginPath(); k.moveTo(49, -126); k.lineTo(57, -119); k.stroke();   // punho
+      k.strokeStyle = 'rgba(14,14,36,.55)'; k.lineWidth = 1;
+      k.strokeStyle = 'rgba(14,14,36,.3)'; k.beginPath(); k.moveTo(4, -30); k.quadraticCurveTo(22, -46, 34, -58); k.stroke();       // costura da calça
+      k.strokeStyle = 'rgba(200,205,255,.45)'; k.lineWidth = 1.5; k.beginPath(); k.moveTo(47, -20); k.lineTo(58, -19); k.stroke();       // barra da calça
+      k.fillStyle = 'rgba(245,245,255,.9)'; k.fillRect(45.5, -3.2, 36, 3.2);                         // sola branca
+      k.fillStyle = '#e0584a'; k.beginPath(); k.moveTo(52, -10); k.quadraticCurveTo(62, -8, 72, -6); k.lineTo(70, -9); k.quadraticCurveTo(62, -11, 53, -13); k.fill();   // faixa do tênis
+      k.strokeStyle = 'rgba(40,36,70,.8)'; k.lineWidth = 0.9; for (let i = 0; i < 4; i++) { k.beginPath(); k.moveTo(56 + i * 3.6, -19 + i * 1.8); k.lineTo(59 + i * 3.6, -15.5 + i * 1.8); k.stroke(); }
+      k.fillStyle = 'rgba(245,245,255,.85)'; k.beginPath(); k.moveTo(98, 0); k.lineTo(104, 0.5); k.lineTo(122, -21); k.lineTo(119, -23); k.closePath(); k.fill();   // sola do tênis de trás
+      k.fillStyle = 'rgba(14,12,30,.45)'; k.beginPath(); k.ellipse(18, 2, 52, 3.5, 0, 0, TAU); k.fill();           // sombra no parapeito
+    })(c);
+    // luz quente das lâmpadas no alto da cabeça e no ombro
+    c.save(); c.globalCompositeOperation = 'lighter';
+    T((k) => { k.strokeStyle = 'rgba(255,170,100,.35)'; k.lineWidth = 1.6; k.beginPath(); k.moveTo(-31, -80); k.quadraticCurveTo(-30, -96, -22, -104); k.stroke(); })(c);
     c.restore();
   }
-  const GATO = { x: 735 };
+  const GATO = { x: 830 };
   function gatoCorpo(c) {
     const x = GATO.x, y = PAR;
     const forma = (k) => {
@@ -555,39 +685,74 @@ const Cidade = (() => {
 
   // ---------- 9. galho de ipê-rosa ----------
   function desenhaGalho(L) {
-    const c = L.c, r = rng(141), cachos = [];
+    // copa cheia: galhos que se dividem 4 vezes, cachos ao longo de cada ramo, uma copa de fundo mais escura (profundidade)
+    // e, na borda dos cachos, flores em trombeta (a forma da flor do ipê)
+    const c = L.c, r = rng(141), cachos = [], galhos = [];
     function ramo(x, y, a, len, w, d) {
-      const n = 8, pts = [[x, y]]; let px = x, py = y, aa = a;
-      for (let i = 1; i <= n; i++) { aa += (r() - 0.5) * 0.35; px += Math.cos(aa) * len / n; py += Math.sin(aa) * len / n; pts.push([px, py]); }
-      c.strokeStyle = '#231732'; c.lineCap = 'round';
-      for (let i = 1; i <= n; i++) { c.lineWidth = w * (1 - (i - 1) / n * 0.6); c.beginPath(); c.moveTo(pts[i - 1][0], pts[i - 1][1]); c.lineTo(pts[i][0], pts[i][1]); c.stroke(); }
-      c.strokeStyle = 'rgba(170,180,240,.35)'; c.lineWidth = Math.max(1, w * 0.15); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1] - w * 0.35) : c.moveTo(p[0], p[1] - w * 0.35)); c.stroke();
-      if (d > 0) for (let k = 0; k < 2 + (r() < 0.5); k++) { const i = 3 + ((r() * (n - 3)) | 0); ramo(pts[i][0], pts[i][1], aa + (r() < 0.5 ? -1 : 1) * (0.4 + r() * 0.6), len * (0.5 + r() * 0.25), w * 0.55, d - 1); }
-      cachos.push([px, py, 22 + 16 * r() + d * 6]); if (r() < 0.6) cachos.push([pts[5][0], pts[5][1], 18 + 12 * r()]);
+      const n = 9, pts = [[x, y]]; let px = x, py = y, aa = a;
+      for (let i = 1; i <= n; i++) { aa += (r() - 0.5) * 0.34 - 0.004; px += Math.cos(aa) * len / n; py += Math.sin(aa) * len / n; pts.push([px, py]); }
+      galhos.push([pts, w]);
+      if (d > 0) { const nk = 2 + (r() < 0.65 ? 1 : 0); for (let k = 0; k < nk; k++) { const i = 2 + ((r() * (n - 3)) | 0), lado = k % 2 ? 1 : -1;
+        ramo(pts[i][0], pts[i][1], aa + lado * (0.35 + r() * 0.55), len * (0.42 + r() * 0.26), w * 0.56, d - 1); } }
+      for (let i = 4; i < n; i += 2) cachos.push({ x: pts[i][0] + (r() - 0.5) * 18, y: pts[i][1] + (r() - 0.5) * 14, R: (14 + 10 * r()) * (0.75 + d * 0.08), z: r() });
+      cachos.push({ x: px, y: py, R: 22 + 14 * r() + d * 3, z: 0.3 + r() * 0.7 });
     }
-    ramo(-M - 10, 30, 0.22, 560, 20, 3); ramo(-M - 10, 210, -0.12, 360, 13, 2);
-    cachos.sort((a, b) => a[1] - b[1]);
-    for (const [x, y, R] of cachos) {
-      const subs = [], ns = 3 + ((r() * 4) | 0), tom = (r() - 0.5) * 30;
-      for (let k = 0; k < ns; k++) { const a = r() * TAU, d = r() * R * 0.75; subs.push([x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, R * (0.35 + r() * 0.35)]); }
-      for (const [sx, sy, sr] of subs) { const g = c.createRadialGradient(sx, sy + sr * 0.3, 0, sx, sy, sr * 1.2); g.addColorStop(0, 'rgba(96,30,84,.9)'); g.addColorStop(1, 'rgba(80,24,80,0)'); c.fillStyle = g; c.beginPath(); c.arc(sx, sy, sr * 1.2, 0, TAU); c.fill(); }
-      for (let k = 0; k < 5; k++) { const a = r() * TAU, d = R * (0.8 + r() * 0.4), fx = x + Math.cos(a) * d, fy = y + Math.sin(a) * d * 0.8;
+    ramo(-M - 10, 6, 0.06, 820, 28, 4);
+    ramo(-M - 10, 236, -0.2, 470, 16, 3);
+    ramo(-M + 240, -80, 0.42, 420, 13, 3);
+    const ok = cachos.filter(q => q.x < 1010 && q.y < 420 && q.y > -70);
+    INFO.cachos = ok.length;
+    function trombeta(x, y, a, s, col) {
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = cor(mixC(col, [70, 20, 60], 0.5)); c.beginPath(); c.ellipse(-s * 0.85, 0, s * 0.95, s * 0.27, 0, 0, TAU); c.fill();
+      c.fillStyle = cor(col);
+      for (let p = 0; p < 5; p++) { const pa = (p - 2) * 0.58; c.beginPath(); c.ellipse(s * 0.2 + Math.cos(pa) * s * 0.36, Math.sin(pa) * s * 0.62, s * 0.44, s * 0.3, pa, 0, TAU); c.fill(); }
+      c.fillStyle = 'rgba(255,226,140,.9)'; c.beginPath(); c.ellipse(s * 0.12, 0, s * 0.22, s * 0.13, 0, 0, TAU); c.fill();
+      c.restore(); INFO.flores++;
+    }
+    function cacho(q, fundo) {
+      const { x, y, R } = q, subs = [], ns = 4 + ((r() * 4) | 0), tom = (r() - 0.5) * 30, apaga = fundo ? 0.5 : 0;
+      for (let k = 0; k < ns; k++) { const a = r() * TAU, d = r() * R * 0.8; subs.push([x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, R * (0.38 + r() * 0.34)]); }
+      for (const [sx, sy, sr] of subs) { const g = c.createRadialGradient(sx, sy + sr * 0.3, 0, sx, sy, sr * 1.25);
+        g.addColorStop(0, fundo ? 'rgba(70,30,90,.9)' : 'rgba(100,28,86,.92)'); g.addColorStop(1, 'rgba(80,24,80,0)'); c.fillStyle = g; c.beginPath(); c.arc(sx, sy, sr * 1.25, 0, TAU); c.fill(); }
+      if (!fundo) for (let k = 0; k < 4; k++) { const a = r() * TAU, d = R * (0.85 + r() * 0.4), fx = x + Math.cos(a) * d, fy = y + Math.sin(a) * d * 0.8;
         c.fillStyle = r() < 0.5 ? '#24402e' : '#2f5236'; c.beginPath(); c.ellipse(fx, fy, 7 + r() * 5, 2.6, a, 0, TAU); c.fill(); }
       const fl = [];
-      for (const [sx, sy, sr] of subs) { const n = (sr * sr * 0.42) | 0; for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * sr; fl.push([sx + Math.cos(a) * d, sy + Math.sin(a) * d * 0.85, sx, sy, sr]); } }
+      for (const [sx, sy, sr] of subs) { const n = (sr * sr * (fundo ? 0.35 : 0.55)) | 0; for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * sr; fl.push([sx + Math.cos(a) * d, sy + Math.sin(a) * d * 0.85, sx, sy, sr]); } }
       fl.sort((a, b) => b[1] - a[1]);
       for (const [fx, fy, sx, sy, sr] of fl) {
         const cima = clamp((sy - fy) / sr * 0.5 + 0.5, 0, 1), lua = clamp(((fx - sx) * 0.7 + (sy - fy)) / sr * 0.5 + 0.5, 0, 1);
-        const col = mixC(mixC([120 + tom, 36, 108], [236 + tom * 0.3, 98, 176 - tom * 0.5], cima), [255, 210, 238], lua * lua * lua * 0.85);
-        const s = 2.2 + r() * 2.8, rot = r() * TAU;
-        c.fillStyle = cor(col);
+        let col = mixC(mixC([120 + tom, 36, 108], [238 + tom * 0.3, 100, 178 - tom * 0.5], cima), [255, 212, 240], lua * lua * lua * 0.85);
+        col = mixC(col, [86, 52, 128], apaga);
+        const s = (fundo ? 1.8 : 2.2) + r() * 2.8, rot = r() * TAU; c.fillStyle = cor(col);
         for (let p = 0; p < 5; p++) { const pa = rot + p * TAU / 5; c.beginPath(); c.ellipse(fx + Math.cos(pa) * s * 0.55, fy + Math.sin(pa) * s * 0.55, s * 0.6, s * 0.38, pa, 0, TAU); c.fill(); }
-        if (r() < 0.25) { c.fillStyle = 'rgba(255,230,150,.9)'; c.fillRect(fx - 0.6, fy - 0.6, 1.2, 1.2); }
+        if (!fundo && r() < 0.25) { c.fillStyle = 'rgba(255,230,150,.9)'; c.fillRect(fx - 0.6, fy - 0.6, 1.2, 1.2); }
         INFO.flores++;
       }
+      if (!fundo) { const nt = 7 + ((r() * 6) | 0);    // trombetas na borda, apontando para fora
+        for (let k = 0; k < nt; k++) { const a = r() * TAU, d = R * (0.75 + r() * 0.35), tx = x + Math.cos(a) * d, ty = y + Math.sin(a) * d * 0.82;
+          const luz = clamp((Math.cos(a) * 0.6 - Math.sin(a) * 0.8) * 0.5 + 0.5, 0, 1);
+          trombeta(tx, ty, a + (r() - 0.5) * 0.5, 4.5 + r() * 3, mixC([206 + tom * 0.3, 74, 156], [255, 200, 232], luz * 0.7)); } }
     }
+    // 1 copa de fundo (mais escura e azulada: fica atrás dos galhos)
+    ok.filter(q => q.z < 0.35).sort((a, b) => a.y - b.y).forEach(q => cacho({ ...q, R: q.R * 1.15 }, true));
+    // 2 galhos: casca escura, borda iluminada pela lua por cima, nós e textura
+    for (let [pts, w] of galhos) {
+      if (pts[0][1] > 400) continue;
+      { const j = pts.findIndex(p => p[1] > 425); if (j > 0) pts = pts.slice(0, j); if (pts.length < 2) continue; }
+      const n = pts.length - 1, ws = pts.map((_, i) => Math.max(1.2, w * (1 - i / n * 0.62)));
+      c.fillStyle = '#25182f'; tubo(c, pts, ws, 30);
+      c.strokeStyle = 'rgba(175,182,245,.38)'; c.lineWidth = Math.max(0.8, w * 0.13); c.lineCap = 'round';
+      c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0] + ws[i] * 0.12, p[1] - ws[i] * 0.4) : c.moveTo(p[0] + ws[i] * 0.12, p[1] - ws[i] * 0.4)); c.stroke();
+      if (w > 6) { c.strokeStyle = 'rgba(10,6,18,.5)'; c.lineWidth = 0.9;
+        for (let i = 1; i < n; i++) { const p = pts[i]; c.beginPath(); c.moveTo(p[0] - ws[i] * 0.3, p[1] + ws[i] * 0.15); c.lineTo(p[0] + ws[i] * 0.4, p[1] + ws[i] * 0.05); c.stroke(); } }
+      c.strokeStyle = 'rgba(255,150,90,.16)'; c.lineWidth = Math.max(0.6, w * 0.08);     // um pouco da luz quente da cidade por baixo
+      c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1] + ws[i] * 0.42) : c.moveTo(p[0], p[1] + ws[i] * 0.42)); c.stroke();
+    }
+    // 3 cachos da frente
+    ok.filter(q => q.z >= 0.35).sort((a, b) => a.y - b.y).forEach(q => cacho(q, false));
   }
-  const PETALAS = (() => { const r = rng(151), a = []; for (let i = 0; i < 80; i++) a.push({ x: -100 + r() * 900, y: -40 + r() * 340, vy: 22 + r() * 26, vx: 30 + r() * 50, s: 2.5 + r() * 2.5, w: 1 + r() * 2, ph: r() * TAU, d: 700 + r() * 500 }); return a; })();
+  const PETALAS = (() => { const r = rng(151), a = []; for (let i = 0; i < 120; i++) a.push({ x: -100 + r() * 1000, y: -40 + r() * 340, vy: 22 + r() * 26, vx: 30 + r() * 50, s: 2.5 + r() * 2.5, w: 1 + r() * 2, ph: r() * TAU, d: 700 + r() * 500 }); return a; })();
 
   // ---------- 2. meteoros ----------
   const METEOROS = (() => { const r = rng(171), a = [];
@@ -687,7 +852,7 @@ const Cidade = (() => {
     S.frente = camada(-M, 520, 1700, H - 520); desenhaFrente(S.frente);
     if (X.textura) pinceladas(S.frente, 12000, 7, { len: [4, 12], wid: [1.5, 3], alpha: 0.28, jit: 12, amin: 240, ang: () => 0, angJit: 0.25, area: [-M, PAR, 1560, H] });
     // galho
-    S.galho = camada(-M - 20, -60, 1000, 480); desenhaGalho(S.galho);
+    S.galho = camada(-M - 20, -80, 1140, 580); desenhaGalho(S.galho);
     CACHE = S; CHAVE = chave; return S;
   }
 
@@ -745,6 +910,7 @@ const Cidade = (() => {
     if (cam >= 4) {
       img(S.longe);
       for (const j of TROCA) { const on = Math.sin(t * TAU / j.p + j.ph) > -0.2; c.fillStyle = on ? cor(j.col, 0.85) : cor(j.fundo); c.fillRect(j.x, j.y, j.w, j.h); }
+      rodaGigante(c, t);
     }
     // 5 água com reflexo ondulando
     base(0.4);
@@ -760,16 +926,8 @@ const Cidade = (() => {
         c.fillStyle = cor([255, 210, 170], a); c.fillRect(x, y, 3 + r() * 6, 1); }
       c.restore();
     }
-    // balsa atravessando a baía (com reflexo)
-    if (cam >= 5) { const u = ((t / 90 + 0.3) % 1 + 1) % 1, bx = mix(1450, 250, u), by = 778; base(0.42);
-      for (const ref of [true, false]) { c.save(); if (ref) { c.globalAlpha = 0.35; c.translate(0, 2 * (by + 2)); c.scale(1, -1); }
-        c.fillStyle = '#1a1640'; c.beginPath(); c.moveTo(bx - 52, by - 10); c.lineTo(bx + 56, by - 10); c.lineTo(bx + 46, by + 2); c.lineTo(bx - 46, by + 2); c.fill();
-        c.fillRect(bx - 34, by - 22, 62, 12); c.fillRect(bx - 18, by - 30, 26, 8);
-        for (let i = 0; i < 9; i++) { c.fillStyle = i % 3 ? 'rgba(255,214,150,.95)' : 'rgba(255,240,210,.95)'; c.fillRect(bx - 30 + i * 6.6, by - 19, 3.4, 4); }
-        c.fillStyle = 'rgba(255,214,150,.9)'; for (let i = 0; i < 3; i++) c.fillRect(bx - 14 + i * 7, by - 28, 3, 3);
-        c.restore(); }
-      c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(bx - 54, by - 6, 0, bx - 54, by - 6, 10); g.addColorStop(0, 'rgba(255,255,240,.9)'); g.addColorStop(1, 'rgba(255,255,240,0)'); c.fillStyle = g; c.fillRect(bx - 64, by - 16, 20, 20);
-      c.strokeStyle = 'rgba(200,210,255,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(bx + 46, by + 3); c.lineTo(bx + 160, by + 6); c.moveTo(bx + 40, by + 5); c.lineTo(bx + 120, by + 10); c.stroke(); c.restore(); }
+    // balsa atravessando a baía e veleiro com lampião (com reflexo e esteira)
+    if (cam >= 5) { base(0.42); balsa(c, t); veleiro(c, t); }
     // carros na avenida da orla
     if (cam >= 4) { base(0.3); c.save(); c.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 26; i++) { const ida = i % 2, v = 40 + (i * 37 % 30), x = ((i * 173 + (ida ? 1 : -1) * t * v) % SW + SW) % SW - M;
@@ -807,6 +965,7 @@ const Cidade = (() => {
       gatoRabo(c, t);
       vapor(c, t);
       desenhaFolhas(c, t);
+      florzinhas(c, t);
     }
     // 9 galho de ipê e pétalas
     if (cam >= 9) {
@@ -826,6 +985,114 @@ const Cidade = (() => {
     const v = c.createRadialGradient(W * 0.55, H * 0.45, H * 0.35, W / 2, H / 2, H * 1.05);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,18,0.6)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
     if (X.textura) { c.globalAlpha = 0.05; c.globalCompositeOperation = 'overlay'; c.fillStyle = c.createPattern(graos[Math.floor(t * 24) % 4], 'repeat'); c.fillRect(0, 0, W, H); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  }
+  // ---------- barcos e roda-gigante (a cada frame) ----------
+  function balsa(c, t) {
+    const u = ((t / 90 + 0.3) % 1 + 1) % 1, bx = mix(1440, 260, u), by = 792 + Math.sin(t * 0.9) * 0.5, k = 0.92;
+    const P = (x, y) => [bx + x * k, by + y * k];
+    // esteira: espuma em V atrás da popa (o barco vai para a esquerda) e onda na proa
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (let i = 0; i < 34; i++) { const d = i * 7 + ((t * 18) % 7), a = 0.5 * (1 - d / 240);
+      for (const sg of [-1, 1]) { const x = bx + 96 * k + d, y = by + 3 + sg * d * 0.05 + (sg > 0 ? d * 0.05 : 0);
+        c.strokeStyle = cor([220, 230, 255], a * (0.5 + 0.5 * Math.sin(i * 1.7 + t * 3))); c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 5, y + sg * 0.3); c.stroke(); } }
+    for (let i = 0; i < 5; i++) { const ph = (t * 1.3 + i * 0.2) % 1; c.strokeStyle = cor([235, 240, 255], 0.55 * (1 - ph)); c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(bx - 104 * k + i, by + 2); c.quadraticCurveTo(bx - 96 * k + ph * 6, by + 5 + ph * 3, bx - 80 * k + ph * 10, by + 4 + ph * 2); c.stroke(); }
+    c.restore();
+    const corpo = (c) => {
+      // casco: proa alta à esquerda
+      const g = c.createLinearGradient(0, by - 18 * k, 0, by + 3); g.addColorStop(0, '#2c2a62'); g.addColorStop(1, '#141234'); c.fillStyle = g;
+      c.beginPath(); c.moveTo(...P(98, -17)); c.lineTo(...P(92, 2)); c.lineTo(...P(-78, 2)); c.quadraticCurveTo(...P(-98, 0), ...P(-108, -22)); c.lineTo(...P(98, -17)); c.fill();
+      c.fillStyle = '#e8e4f4'; c.beginPath(); c.moveTo(...P(-106, -19)); c.lineTo(...P(97, -14.5)); c.lineTo(...P(96, -12)); c.lineTo(...P(-102, -16)); c.fill();   // faixa branca
+      c.fillStyle = '#c23c3c'; c.fillRect(...P(-80, -1.5), 172 * k, 3);                                                            // faixa vermelha na linha d'água
+      // convés principal e de cima (brancos, iluminados pela lua de um lado)
+      for (const [x0, x1, y0, y1] of [[-74, 82, -36, -17], [-58, 58, -52, -36]]) {
+        const gg = c.createLinearGradient(bx + x0 * k, 0, bx + x1 * k, 0); gg.addColorStop(0, '#6a6c9e'); gg.addColorStop(1, '#a4a8d4'); c.fillStyle = gg;
+        c.fillRect(...P(x0, y0), (x1 - x0) * k, (y1 - y0) * k); c.fillStyle = 'rgba(235,240,255,.8)'; c.fillRect(...P(x0 - 2, y0 - 1.5), (x1 - x0 + 4) * k, 1.6); }
+      // casa do leme e chaminé
+      c.fillStyle = '#9a9ccc'; c.beginPath(); c.moveTo(...P(-70, -52)); c.lineTo(...P(-64, -64)); c.lineTo(...P(-34, -64)); c.lineTo(...P(-34, -52)); c.fill();
+      c.fillStyle = '#7fc8ff'; c.beginPath(); c.moveTo(...P(-67, -54)); c.lineTo(...P(-63, -61)); c.lineTo(...P(-56, -61)); c.lineTo(...P(-56, -54)); c.fill();
+      c.fillStyle = '#bf4040'; c.fillRect(...P(18, -76), 16 * k, 24 * k); c.fillStyle = '#16122e'; c.fillRect(...P(18, -79), 16 * k, 5 * k);
+      c.fillStyle = 'rgba(255,220,200,.35)'; c.fillRect(...P(31, -74), 3 * k, 22 * k);
+      // mastro
+      c.strokeStyle = '#d8dcf4'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(...P(-48, -64)); c.lineTo(...P(-48, -98)); c.moveTo(...P(-54, -88)); c.lineTo(...P(-42, -88)); c.stroke();
+      // guarda-corpos
+      c.strokeStyle = 'rgba(230,234,255,.7)'; c.lineWidth = 0.6; c.beginPath();
+      for (const [x0, x1, y] of [[-74, 82, -36], [-58, 58, -52]]) { c.moveTo(...P(x0, y - 4)); c.lineTo(...P(x1, y - 4)); for (let x = x0; x <= x1; x += 4) { c.moveTo(...P(x, y)); c.lineTo(...P(x, y - 4)); } } c.stroke();
+    };
+    const janelas = (c, on) => {
+      const r = rng(7);
+      for (let i = 0; i < 18; i++) { const x = -70 + i * 8.6, lit = r() < 0.82; if (on !== lit) continue;
+        c.fillStyle = lit ? (r() < 0.75 ? '#ffd496' : '#fff0d0') : '#3a3a6a'; c.fillRect(...P(x, -32), 5 * k, 6 * k); }
+      for (let i = 0; i < 12; i++) { const x = -52 + i * 9, lit = r() < 0.7; if (on !== lit) continue; c.fillStyle = lit ? '#ffe2b0' : '#3a3a6a'; c.fillRect(...P(x, -48), 5 * k, 5 * k); }
+    };
+    // reflexo (espelhado, mais escuro, tremendo em faixas)
+    c.save(); c.globalAlpha = 0.16; c.filter = 'blur(1.6px)'; c.translate(0, 2 * (by + 2)); c.scale(1, -1); corpo(c); janelas(c, true); janelas(c, false); c.filter = 'none'; c.restore();
+    c.save(); c.globalCompositeOperation = 'lighter'; const r = rng(Math.floor(t * 8));
+    for (let i = 0; i < 18; i++) { const x = bx + (-70 + i * 8.6 + 2.5) * k + (r() - 0.5) * 2; c.fillStyle = `rgba(255,200,130,${0.16 + r() * 0.12})`; c.fillRect(x - 1.5, by + 6 + r() * 4, 3, 10 + r() * 16); }
+    c.restore();
+    corpo(c); janelas(c, true); janelas(c, false);
+    // boias salva-vidas
+    for (const x of [-66, 74]) { c.strokeStyle = '#ff7a3a'; c.lineWidth = 1.8; c.beginPath(); c.arc(...P(x, -26), 2.8, 0, TAU); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 0.8; c.beginPath(); c.arc(...P(x, -26), 2.8, -0.4, 0.4); c.stroke(); }
+    // luzes: varal do mastro até a popa, topo do mastro, bordos, farol de proa
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const varalB = []; for (let i = 0; i <= 14; i++) { const v = i / 14, p = P(mix(-48, 96, v), mix(-98, -20, v) + Math.sin(v * Math.PI) * 10); varalB.push(p); }
+    c.strokeStyle = 'rgba(200,190,230,.35)'; c.lineWidth = 0.5; c.beginPath(); varalB.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke();
+    const luz = (x, y, R, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, cor([255, 255, 245], a)); g.addColorStop(0.3, cor(col, a * 0.8)); g.addColorStop(1, cor(col, 0)); c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R); };
+    varalB.forEach((p, i) => luz(p[0], p[1], 3.2, i % 3 === 0 ? [255, 120, 160] : i % 3 === 1 ? [255, 210, 120] : [140, 230, 255], 0.85));
+    luz(...P(-48, -99), 7, [255, 255, 240], 0.95); luz(...P(-40, -60), 5, [90, 255, 130], 0.9); luz(...P(92, -20), 5, [255, 70, 70], 0.8);
+    luz(...P(-106, -20), 12, [255, 250, 220], 0.9);
+    const fe = c.createLinearGradient(...P(-106, -20), ...P(-180, -10)); fe.addColorStop(0, 'rgba(255,245,210,.25)'); fe.addColorStop(1, 'rgba(255,245,210,0)');
+    c.fillStyle = fe; c.beginPath(); c.moveTo(...P(-106, -22)); c.lineTo(...P(-190, -30)); c.lineTo(...P(-190, -4)); c.closePath(); c.fill();
+    c.restore();
+  }
+  function veleiro(c, t) {
+    const x = 1226, y = 852 + Math.sin(t * 1.1) * 1.4, rot = Math.sin(t * 0.9) * 0.035;
+    const forma = (c) => {
+      c.fillStyle = '#1a1840'; c.beginPath(); c.moveTo(-26, -6); c.lineTo(28, -6); c.quadraticCurveTo(24, 2, 16, 3); c.lineTo(-20, 3); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(235,236,255,.85)'; c.fillRect(-25, -6.5, 52, 1.4);
+      c.strokeStyle = '#d8dcf4'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(2, -6); c.lineTo(2, -74); c.stroke();
+      let g = c.createLinearGradient(-22, 0, 2, 0); g.addColorStop(0, '#5a5c96'); g.addColorStop(1, '#c4c8f0');
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, -70); c.quadraticCurveTo(-12, -40, -22, -10); c.lineTo(0, -10); c.closePath(); c.fill();       // vela grande
+      g = c.createLinearGradient(4, 0, 24, 0); g.addColorStop(0, '#8a8cc6'); g.addColorStop(1, '#e8eaff');
+      c.fillStyle = g; c.beginPath(); c.moveTo(4, -66); c.quadraticCurveTo(14, -36, 24, -8); c.lineTo(4, -8); c.closePath(); c.fill();          // bujarrona
+      c.fillStyle = '#2a2858'; c.fillRect(-10, -12, 10, 6);
+    };
+    c.save(); c.translate(x, y); c.rotate(rot);
+    c.save(); c.scale(1, -1); c.translate(0, -6); c.globalAlpha = 0.16; c.filter = 'blur(1.2px)'; forma(c); c.filter = 'none'; c.restore();
+    forma(c);
+    c.globalCompositeOperation = 'lighter'; const k = 0.85 + 0.15 * Math.sin(t * 7) * Math.sin(t * 2.3);
+    const g = c.createRadialGradient(-5, -14, 0, -5, -14, 26); g.addColorStop(0, `rgba(255,220,150,${0.95 * k})`); g.addColorStop(0.2, `rgba(255,160,80,${0.5 * k})`); g.addColorStop(1, 'rgba(255,140,60,0)');
+    c.fillStyle = g; c.fillRect(-31, -40, 52, 52);
+    c.fillStyle = `rgba(255,190,110,${0.3 * k})`; c.fillRect(-7, 6, 4, 22);                         // reflexo do lampião
+    c.restore();
+  }
+  function rodaGigante(c, t) {
+    const cx = 1262, cy = AGUA - 66, R = 52, ang = t * 0.06, n = 16;
+    c.save();
+    c.strokeStyle = '#2a2458'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - 30, AGUA - 2); c.lineTo(cx, cy); c.lineTo(cx + 30, AGUA - 2); c.stroke();
+    c.lineWidth = 1; c.strokeStyle = 'rgba(60,54,120,.9)';
+    for (let i = 0; i < n; i++) { const a = ang + i * TAU / n; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+    c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.stroke(); c.lineWidth = 0.8; c.beginPath(); c.arc(cx, cy, R * 0.55, 0, TAU); c.stroke();
+    for (let i = 0; i < n; i++) { const a = ang + i * TAU / n, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+      c.fillStyle = '#2e2860'; c.fillRect(px - 3, py + 1, 6, 5); c.fillStyle = 'rgba(255,214,150,.8)'; c.fillRect(px - 2, py + 2, 4, 2); }
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 48; i++) { const a = ang + i * TAU / 48, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+      const h = (i / 48 + t * 0.08) % 1, col = h < 0.33 ? [255, 90, 170] : h < 0.66 ? [90, 230, 255] : [255, 210, 110];
+      const g = c.createRadialGradient(px, py, 0, px, py, 4); g.addColorStop(0, cor([255, 250, 240], 0.9)); g.addColorStop(0.35, cor(col, 0.75)); g.addColorStop(1, cor(col, 0)); c.fillStyle = g; c.fillRect(px - 4, py - 4, 8, 8); }
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, 10); g.addColorStop(0, 'rgba(255,240,220,.95)'); g.addColorStop(1, 'rgba(255,120,180,0)'); c.fillStyle = g; c.fillRect(cx - 10, cy - 10, 20, 20);
+    // reflexo colorido na água
+    for (let i = 0; i < 10; i++) { const h = (i / 10 + t * 0.08) % 1, col = h < 0.33 ? [255, 90, 170] : h < 0.66 ? [90, 230, 255] : [255, 210, 110];
+      c.fillStyle = cor(col, 0.12); c.fillRect(cx - R + i * R * 0.2 + Math.sin(t * 2 + i) * 2, AGUA + 4 + (i % 3) * 7, 5, 26 + (i % 4) * 8); }
+    c.restore();
+  }
+  function florzinhas(c, t) {   // flores laranja no vasinho da direita: o acento quente do primeiro plano
+    const r = rng(333);
+    for (let i = 0; i < 7; i++) { const bx = 1180 + r() * 26, h = 40 + r() * 36, sw = (X.vento ? 1 : 0) * Math.sin(t * 1.5 + i) * 3, fx = bx + (r() - 0.5) * 40 + sw, fy = 978 - h;
+      c.strokeStyle = '#2a5a3c'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(bx, 980); c.quadraticCurveTo(bx, fy + h * 0.4, fx, fy); c.stroke();
+      const s = 4.5 + r() * 2.5, rot = r() * TAU;
+      for (let p = 0; p < 6; p++) { const a = rot + p * TAU / 6; c.fillStyle = p % 2 ? '#ff9a4a' : '#ffb86a'; c.beginPath(); c.ellipse(fx + Math.cos(a) * s * 0.6, fy + Math.sin(a) * s * 0.6, s * 0.6, s * 0.3, a, 0, TAU); c.fill(); }
+      c.fillStyle = '#6a3018'; c.beginPath(); c.arc(fx, fy, s * 0.32, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,220,170,.5)'; c.lineWidth = 0.7; c.beginPath(); c.arc(fx, fy, s * 1.1, -2.4, -0.8); c.stroke(); }
   }
   function neon(c, n, t) {
     const pisca = Math.sin(t * 13 + n.ph) * Math.sin(t * 3.1 + n.ph) > 0.92 ? 0.35 : 1, k = (0.85 + 0.15 * Math.sin(t * 40 + n.ph)) * pisca;
