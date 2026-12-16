@@ -1,7 +1,7 @@
 # Vídeo 3: chuva de meteoros na cidade (cena primeiro)
 
-Estado: **esperando o dono do canal aprovar a cena** (regra do CLAUDE.md, passo 3.2).
-Roteiro, slides, narração e skill só começam depois disso.
+Estado: cena aprovada (capa 4). Roteiro, slides, skill, capas do YouTube e verificação prontos.
+Falta: os 2 últimos blocos da narração (cota diária do Gemini), depois corte por fala, render 1080p e descrição com capítulos.
 
 ## A cena
 Motor: `src/cidade.js` (um arquivo, só código, nenhuma imagem externa). Mesma ideia do vídeo 2: camadas fixas em cache e o resto a cada frame.
@@ -25,7 +25,14 @@ Por cima: bloom, cor, vinheta e grão.
 - `capas/movimento_8s.mp4`: 8 segundos, para ver o movimento.
 
 Segunda versão (pedido do dono do canal): pessoa redesenhada de perfil (a de costas não parecia gente), mão e dedo na proporção, ipê bem mais cheio, ponte e barco refeitos e mais detalhes (roda-gigante, veleiro, parabólicas, flores, pétalas no chão).
-Observação para o render: um frame leva cerca de 2 s (os 8 s de clipe levaram 8 min). Antes do vídeo completo, vale guardar em cache o que não muda entre frames.
+Render: cerca de 0,2 s por frame de cena (camadas fixas em cache; a balsa e o reflexo desfocado viram imagens guardadas). Na versão com `filter = 'blur'` a cada frame eram cerca de 2 s (esse é o último erro do vídeo).
+
+- `capas/youtube/capa_A..C_*.jpg`: capas no estilo das referências (gerador: `src/capa_yt.html` + `src/capa_yt.js`), com a cena da capa 4.
+- `NARRACAO.txt`: o texto da narração. `src/roteiro.json`: uma fala por linha.
+- `src/video.js` + `src/index.html`: os slides. `src/erros/`: imagens reais das versões antigas.
+- `historico/`: versões antigas do motor e quadros da produção. `VERIFICACAO.md`: onde conferir cada afirmação.
+- `voz/lote/`: os blocos da voz Rami (um pedido por parte).
+- Skill grátis: `../skills/chuva-de-meteoros/` e `../chuva-de-meteoros.zip` (montada com `src/monta_skill.sh`).
 
 ## Comandos
 ```bash
