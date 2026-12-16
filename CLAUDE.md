@@ -31,5 +31,8 @@ Todo vídeo novo pede, na narração e num slide, para a pessoa se inscrever, de
 - Slide: botões "Inscreva-se", "Like" e "Comente" no estilo do canal, aparecendo na hora da fala. Nada de prometer o que não existe (sorteio, frequência de vídeos).
 - Os vídeos 1 a 3 ficam como estão.
 
-## 5. Entregáveis de cada vídeo
+## 5. Loop só quando o dono pedir
+Versão em loop (ou longa) da cena só quando o dono do canal pedir, porque ela vai para o canal de música lofi. Fora disso, o vídeo é normal: a animação segue o ritmo da narração, sem ciclo fixo, e a skill não precisa das ferramentas de loop.
+
+## 6. Entregáveis de cada vídeo
 Vídeo (5 a 8 min, 1080p), `NARRACAO.txt`, título, thumbnail, `DESCRICAO_YOUTUBE.txt` com capítulos, a skill em .zip e a verificação de veracidade.

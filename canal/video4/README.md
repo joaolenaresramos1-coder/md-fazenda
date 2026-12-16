@@ -1,6 +1,7 @@
 # Vídeo 4 (teste): mapa animado, "A viagem de Cabral, 1500"
 
-Estado: **teste do formato mapa animado**, esperando o dono do canal aprovar a cena.
+Estado: tema e estilo **aprovados**. Cena enriquecida (astrolábio náutico, ampulheta, compasso, folhas velhas por baixo, corda fora de foco, frota de três naus, chegada ao largo de Porto Seguro). Opções de capa em `capas/` (cena_c1..c4.jpg e miniaturas_320x180.png), esperando a escolha.
+Não é vídeo de loop: a viagem vai seguir o ritmo da narração (opção `prog`). O clipe de 30 s em `teste/` foi só o teste do formato.
 
 Motor: `src/mapa.js`. Contorno da terra: `src/terra.js`, gerado do Natural Earth 1:10m (domínio público) pelo pacote world-atlas (ISC).
 - Mapa no estilo portulano (Mercator, do Caribe ao Mediterrâneo) sobre pergaminho com borda tostada, manchas e dobras.

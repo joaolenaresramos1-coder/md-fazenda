@@ -110,7 +110,7 @@ const Mapa = (() => {
     { nome: 'Porto Seguro', lon: -39.05, lat: -16.45, dia: 44, data: '22 de abril', dx: 20, dy: 34 },
   ];
   // pontos da rota (lon, lat). No mar aberto o caminho exato não é conhecido: rota aproximada
-  const ROTA_LL = [[-9.14, 38.71], [-10.3, 36.4], [-13.4, 31.2], [-16.4, 28.1], [-19.4, 23.2], [-24.3, 16.6], [-27.2, 8.5], [-29.6, 0.5], [-32.6, -7.5], [-35.9, -13.2], [-39.05, -16.45]];
+  const ROTA_LL = [[-9.14, 38.71], [-10.3, 36.4], [-13.4, 31.2], [-16.4, 28.1], [-19.4, 23.2], [-24.3, 16.6], [-27.2, 8.5], [-29.6, 0.5], [-32.6, -7.5], [-35.2, -13.4], [-36.3, -16.5]];   // o último ponto fica no mar, em frente à costa: a frota ancorou ao largo
   const ROTA = (() => {   // Catmull-Rom nos pontos projetados, depois amostrada por comprimento
     const P = ROTA_LL.map(([lo, la]) => proj(lo, la)), pts = [];
     for (let i = 0; i < P.length - 1; i++) {
@@ -143,6 +143,29 @@ const Mapa = (() => {
       out[0] = c[0]; out[1] = c[1]; out[2] = c[2];
     });
     if (X.textura) pinceladas(L, 9000, 3, { len: [14, 46], wid: [1.2, 2.6], alpha: 0.25, jit: 12, ang: 0, angJit: 0.08 });
+    folhasVelhas(L.c);
+  }
+  // outras folhas por baixo do mapa (mais escuras, com linhas de rumo apagadas): dão camadas à mesa
+  function folhasVelhas(c) {
+    for (const [x, y, w, h, a, sd] of [[1470, -70, 520, 470, 0.16, 5], [-60, 860, 470, 300, -0.1, 9]]) {
+      c.save(); c.translate(x + w / 2, y + h / 2); c.rotate(a);
+      c.shadowColor = 'rgba(10,5,0,.55)'; c.shadowBlur = 24; c.shadowOffsetX = -10; c.shadowOffsetY = -8;
+      const r = rng(sd); c.beginPath();
+      for (let i = 0; i <= 60; i++) { const u = i / 60, per = 2 * (w + h), s = u * per;
+        let px, py; if (s < w) { px = -w / 2 + s; py = -h / 2; } else if (s < w + h) { px = w / 2; py = -h / 2 + s - w; } else if (s < 2 * w + h) { px = w / 2 - (s - w - h); py = h / 2; } else { px = -w / 2; py = h / 2 - (s - 2 * w - h); }
+        const j = (r() - 0.5) * 7; i ? c.lineTo(px + j, py + j) : c.moveTo(px + j, py + j); }
+      c.closePath();
+      const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, '#a88a58'); g.addColorStop(1, '#7a5a30');
+      c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
+      c.clip();
+      c.strokeStyle = 'rgba(90,60,30,.35)'; c.lineWidth = 1;
+      for (let i = 0; i < 16; i++) { const an = i / 16 * TAU; c.beginPath(); c.moveTo(-w * 0.1, h * 0.1); c.lineTo(-w * 0.1 + Math.cos(an) * 900, h * 0.1 + Math.sin(an) * 900); c.stroke(); }
+      c.strokeStyle = 'rgba(70,40,18,.45)'; c.lineWidth = 1.4; c.beginPath();
+      for (let i = 0; i <= 40; i++) { const px = -w / 2 + i / 40 * w, py = -h * 0.15 + Math.sin(i * 0.5) * 18 + (r() - 0.5) * 8; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+      const v = c.createRadialGradient(0, 0, Math.min(w, h) * 0.2, 0, 0, Math.max(w, h) * 0.7); v.addColorStop(0, 'rgba(60,30,10,0)'); v.addColorStop(1, 'rgba(60,30,10,.45)');
+      c.fillStyle = v; c.fillRect(-w, -h, 2 * w, 2 * h);
+      c.restore();
+    }
   }
 
   // ---------- 2-5. a folha ----------
@@ -332,6 +355,14 @@ const Mapa = (() => {
     c.fillStyle = '#5b321a'; c.strokeStyle = '#2a140a'; c.lineWidth = 1.2;
     c.beginPath(); c.moveTo(-30, -10); c.lineTo(-26, 2); c.quadraticCurveTo(0, 8, 26, 1); c.lineTo(32, -12); c.lineTo(20, -8); c.lineTo(-14, -8); c.lineTo(-22, -14); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle = '#c99a54'; c.lineWidth = 1; c.beginPath(); c.moveTo(-27, -4); c.quadraticCurveTo(0, 1, 28, -5); c.stroke();
+    c.strokeStyle = 'rgba(30,14,6,.6)'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-26, -1); c.quadraticCurveTo(0, 4, 26, -2); c.stroke();   // tábuas
+    c.fillStyle = '#6e3e20'; c.strokeStyle = '#2a140a'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(-30, -10); c.lineTo(-31, -17); c.lineTo(-16, -15); c.lineTo(-14, -8); c.closePath(); c.fill(); c.stroke();      // castelo de popa
+    c.beginPath(); c.moveTo(20, -8); c.lineTo(21, -14); c.lineTo(31, -15); c.lineTo(32, -12); c.closePath(); c.fill(); c.stroke();        // castelo de proa
+    c.fillStyle = '#e0b060'; for (const px of [-26, -21]) c.fillRect(px, -14, 2.2, 2.2);                                                   // janelinhas com luz
+    c.strokeStyle = 'rgba(40,24,12,.55)'; c.lineWidth = 0.5; c.beginPath();                                                                 // cordame
+    c.moveTo(32, -14); c.lineTo(4, -52); c.moveTo(-30, -16); c.lineTo(-12, -42); c.moveTo(32, -14); c.lineTo(44, -18); c.lineTo(18, -38); c.stroke();
+    c.strokeStyle = '#3a1e0e'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(30, -12); c.lineTo(44, -18); c.stroke();                         // gurupés
     // mastros
     c.strokeStyle = '#3a1e0e'; c.lineWidth = 1.6;
     for (const [mx, mh] of [[-12, 34], [4, 44], [18, 30]]) { c.beginPath(); c.moveTo(mx, -8); c.lineTo(mx, -8 - mh); c.stroke(); }
@@ -339,7 +370,9 @@ const Mapa = (() => {
     const vela = (mx, top, w, h, cruz) => {
       const inf = Math.sin(t * 1.3 + mx) * 1.2;
       c.fillStyle = '#f4ecd8'; c.strokeStyle = 'rgba(60,40,24,.9)'; c.lineWidth = 0.9;
+      const gv = c.createLinearGradient(mx - w / 2, 0, mx + w / 2 + 4, 0); gv.addColorStop(0, '#d8ccb0'); gv.addColorStop(0.55, '#fbf4e2'); gv.addColorStop(1, '#e6d8b8'); c.fillStyle = gv;
       c.beginPath(); c.moveTo(mx - w / 2, top); c.lineTo(mx + w / 2, top); c.quadraticCurveTo(mx + w / 2 + 4 + inf, top + h / 2, mx + w / 2, top + h); c.lineTo(mx - w / 2, top + h); c.quadraticCurveTo(mx - w / 2 + 4 + inf, top + h / 2, mx - w / 2, top); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(60,40,24,.9)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(mx - w / 2 - 2, top); c.lineTo(mx + w / 2 + 2, top); c.stroke(); c.lineWidth = 0.9;   // verga
       if (cruz) { c.fillStyle = '#b3261c'; const cx = mx + 2, cy = top + h / 2, s = Math.min(w, h) * 0.32;
         c.fillRect(cx - s * 0.18, cy - s, s * 0.36, s * 2); c.fillRect(cx - s, cy - s * 0.18, s * 2, s * 0.36); }
     };
@@ -348,16 +381,16 @@ const Mapa = (() => {
     c.fillStyle = '#b3261c'; c.beginPath(); c.moveTo(4, -52); c.lineTo(14, -55); c.lineTo(4, -58); c.fill();                               // flâmula
     c.restore();
   }
-  function desenhaRota(c, f, t) {
+  function desenhaRota(c, f, t, gr = 1) {
     if (f <= 0) return;
-    const fim = pontoRota(f);
+    const fim = pontoRota(Math.max(0, f - 0.008));   // a linha para logo atrás da nau
     // tinta vermelha tracejada, com pontinhos de tinta mais escura
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(ROTA.pts[0][0], ROTA.pts[0][1]);
     for (let i = 1; i < fim.i; i++) c.lineTo(ROTA.pts[i][0], ROTA.pts[i][1]);
     c.lineTo(fim.x, fim.y);
-    c.strokeStyle = 'rgba(255,220,180,.35)'; c.lineWidth = 7; c.stroke();
-    c.setLineDash([12, 8]); c.lineDashOffset = -t * 6; c.strokeStyle = 'rgba(160,26,18,.95)'; c.lineWidth = 3.2; c.stroke(); c.setLineDash([]);
+    c.strokeStyle = 'rgba(255,220,180,.35)'; c.lineWidth = 7 * gr; c.stroke();
+    c.setLineDash([12 * gr, 8 * gr]); c.lineDashOffset = -t * 6; c.strokeStyle = 'rgba(160,26,18,.95)'; c.lineWidth = 3.2 * gr; c.stroke(); c.setLineDash([]);
     c.restore();
     // esteira: pequenos traços de onda atrás da nau
     for (let k = 1; k <= 7; k++) { const p = pontoRota(f - k * 0.004); const a = 0.5 * (1 - k / 8);
@@ -367,7 +400,7 @@ const Mapa = (() => {
   }
   function lugares(c, f, t) {
     LUGARES.forEach((l, i) => {
-      const [x, y] = proj(l.lon, l.lat), chegou = smooth(fracLugar[i] - 0.01, fracLugar[i] + 0.02, f);
+      const [x, y] = proj(l.lon, l.lat), chegou = smooth(fracLugar[i] - 0.03, Math.min(0.999, fracLugar[i] + 0.02), f);
       c.fillStyle = 'rgba(60,30,14,.9)'; c.beginPath(); c.arc(x, y, 4, 0, TAU); c.fill();
       if (chegou > 0) { const p = 0.5 + 0.5 * Math.sin(t * 3 + i); c.strokeStyle = `rgba(160,26,18,${0.8 * chegou})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 9 + p * 3, 0, TAU); c.stroke(); }
       const al = l.dx > 0 ? 'left' : 'right';
@@ -425,6 +458,9 @@ const Mapa = (() => {
     g = c.createRadialGradient(HX - 4, HY - 4, 2, HX, HY, 16); g.addColorStop(0, '#fff0c0'); g.addColorStop(1, '#8a5e1c'); c.fillStyle = g; c.beginPath(); c.arc(HX, HY, 15, 0, TAU); c.fill();
     c.strokeStyle = 'rgba(255,220,150,.8)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(HX + 4, HY + 8); c.lineTo(A2[0] + 2, A2[1] - 4); c.stroke();
     c.restore();
+    astrolabio(c, 168, 262, 104, 0.42);
+    ampulheta(c, 1735, 610, -1.32);
+    corda(c);
     // vela: prato de latão, cera e pingos
     c.save(); c.translate(VELA.x, VELA.y);
     g = c.createRadialGradient(-20, 60, 10, 0, 70, 120); g.addColorStop(0, '#f6d58a'); g.addColorStop(0.6, '#9a6a22'); g.addColorStop(1, '#3a2608');
@@ -435,6 +471,69 @@ const Mapa = (() => {
     c.fillStyle = '#eadbb8'; c.beginPath(); c.ellipse(0, -62, 34, 10, 0, 0, TAU); c.fill();
     c.strokeStyle = '#1a120a'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -62); c.quadraticCurveTo(2, -72, 0, -80); c.stroke();
     c.restore();
+  }
+  // latão: gradiente com a luz vindo de baixo à direita (a vela)
+  function latao(c, x, y, r) { const g = c.createLinearGradient(x + r, y + r, x - r, y - r); g.addColorStop(0, '#ffe7a6'); g.addColorStop(0.35, '#d1a04a'); g.addColorStop(0.75, '#7c5418'); g.addColorStop(1, '#3e2806'); return g; }
+  // astrolábio náutico (anel de latão pesado, raios em cruz, alidade com miras, argola para pendurar)
+  function astrolabio(c, x, y, R, giro) {
+    c.save(); c.filter = 'blur(9px)'; c.fillStyle = 'rgba(12,6,2,.6)'; c.beginPath(); c.arc(x - 16, y - 14, R + 4, 0, TAU); c.arc(x - 16, y - 14, R * 0.74, 0, TAU, true); c.fill('evenodd'); c.restore();
+    c.save(); c.translate(x, y);
+    const L1 = latao(c, 0, 0, R);
+    c.fillStyle = L1; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.arc(0, 0, R * 0.8, 0, TAU, true); c.fill('evenodd');
+    // peso embaixo (o astrolábio náutico é mais grosso na base, para ficar firme no balanço)
+    c.beginPath(); c.arc(0, 0, R * 0.8, 0.35 * Math.PI, 0.65 * Math.PI); c.closePath(); c.fill();
+    for (const a of [0, Math.PI / 2]) { c.save(); c.rotate(a); c.fillRect(-R * 0.8, -R * 0.05, R * 1.6, R * 0.1); c.restore(); }
+    c.strokeStyle = 'rgba(40,24,4,.9)'; c.lineWidth = 1.4;
+    for (const rr of [R, R * 0.8, R * 0.9]) { c.beginPath(); c.arc(0, 0, rr, 0, TAU); c.stroke(); }
+    // escala de graus na metade de cima
+    c.lineWidth = 1;
+    for (let i = 0; i <= 90; i++) { const a = Math.PI + i / 90 * Math.PI, l = i % 10 === 0 ? 0.09 : i % 5 === 0 ? 0.06 : 0.035;
+      c.beginPath(); c.moveTo(Math.cos(a) * R * 0.9, Math.sin(a) * R * 0.9); c.lineTo(Math.cos(a) * R * (0.9 + l), Math.sin(a) * R * (0.9 + l)); c.stroke(); }
+    // alidade com duas miras
+    c.save(); c.rotate(giro);
+    c.fillStyle = '#5a3a10'; c.fillRect(-R * 0.86 + 3, -R * 0.06 + 4, R * 1.72, R * 0.12);
+    c.fillStyle = latao(c, 0, 0, R * 0.9); c.fillRect(-R * 0.86, -R * 0.06, R * 1.72, R * 0.12); c.strokeRect(-R * 0.86, -R * 0.06, R * 1.72, R * 0.12);
+    for (const s of [-1, 1]) { c.fillStyle = '#e8c070'; c.fillRect(s * R * 0.62 - 5, -R * 0.1, 10, R * 0.2); c.strokeRect(s * R * 0.62 - 5, -R * 0.1, 10, R * 0.2);
+      c.fillStyle = '#2a1a06'; c.beginPath(); c.arc(s * R * 0.62, 0, 1.8, 0, TAU); c.fill(); }
+    c.restore();
+    let g = c.createRadialGradient(-3, -3, 1, 0, 0, 12); g.addColorStop(0, '#fff3c8'); g.addColorStop(1, '#7a5214'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 10, 0, TAU); c.fill(); c.stroke();
+    // argola
+    c.strokeStyle = latao(c, 0, -R * 1.18, 20); c.lineWidth = 6; c.beginPath(); c.arc(0, -R * 1.2, 17, 0, TAU); c.stroke();
+    c.fillStyle = L1; c.beginPath(); c.roundRect(-9, -R * 1.06, 18, 18, 4); c.fill(); c.strokeStyle = 'rgba(40,24,4,.9)'; c.lineWidth = 1.2; c.stroke();
+    // brilho da vela na borda de baixo à direita
+    c.strokeStyle = 'rgba(255,236,180,.7)'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, R - 3, -0.1, 1.1); c.stroke();
+    c.restore();
+  }
+  // ampulheta deitada: duas cúpulas de vidro, tampas e colunas de madeira, areia
+  function ampulheta(c, x, y, a) {
+    const Lh = 150, Rh = 50;
+    c.save(); c.filter = 'blur(10px)'; c.fillStyle = 'rgba(12,6,2,.55)'; c.translate(x - 18, y - 14); c.rotate(a); c.fillRect(-Lh / 2 - 8, -Rh - 6, Lh + 16, 2 * Rh + 12); c.restore();
+    c.save(); c.translate(x, y); c.rotate(a);
+    // vidro
+    const bulbo = (s) => { c.beginPath(); c.moveTo(s * Lh * 0.42, -Rh * 0.92); c.bezierCurveTo(s * Lh * 0.05, -Rh * 0.95, s * Lh * 0.12, -Rh * 0.1, 0, -Rh * 0.08);
+      c.lineTo(0, Rh * 0.08); c.bezierCurveTo(s * Lh * 0.12, Rh * 0.1, s * Lh * 0.05, Rh * 0.95, s * Lh * 0.42, Rh * 0.92); c.closePath(); };
+    for (const s of [-1, 1]) { bulbo(s); c.fillStyle = 'rgba(190,210,210,.18)'; c.fill(); c.strokeStyle = 'rgba(240,235,220,.55)'; c.lineWidth = 1.2; c.stroke(); }
+    // areia assentada no lado de baixo de cada cúpula (deitada, a areia escorre para o lado da gravidade: +y)
+    c.save(); bulbo(1); c.clip(); c.fillStyle = '#d9b36a'; c.beginPath(); c.moveTo(0, Rh); c.lineTo(Lh * 0.45, Rh); c.lineTo(Lh * 0.45, Rh * 0.2); c.quadraticCurveTo(Lh * 0.25, Rh * 0.05, Lh * 0.08, Rh * 0.5); c.closePath(); c.fill(); c.restore();
+    c.save(); bulbo(-1); c.clip(); c.fillStyle = '#c99f58'; c.beginPath(); c.moveTo(-Lh * 0.45, Rh); c.lineTo(-Lh * 0.2, Rh); c.quadraticCurveTo(-Lh * 0.3, Rh * 0.55, -Lh * 0.45, Rh * 0.45); c.closePath(); c.fill(); c.restore();
+    // reflexos no vidro
+    c.strokeStyle = 'rgba(255,250,235,.75)'; c.lineWidth = 2;
+    for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * Lh * 0.36, Rh * 0.7); c.quadraticCurveTo(s * Lh * 0.2, Rh * 0.6, s * Lh * 0.12, Rh * 0.3); c.stroke(); }
+    // tampas e colunas
+    for (const s of [-1, 1]) { const gx = s * Lh / 2; let g = c.createLinearGradient(0, -Rh, 0, Rh); g.addColorStop(0, '#3a1e0c'); g.addColorStop(0.6, '#7a4a24'); g.addColorStop(1, '#a8703a');
+      c.fillStyle = g; c.beginPath(); c.roundRect(gx - 9, -Rh - 10, 18, 2 * Rh + 20, 5); c.fill(); c.strokeStyle = '#1e0e04'; c.lineWidth = 1.2; c.stroke(); }
+    for (const yy of [-Rh - 4, Rh + 4]) { const g = c.createLinearGradient(0, yy - 5, 0, yy + 5); g.addColorStop(0, '#4a2810'); g.addColorStop(1, '#b07a40');
+      c.fillStyle = g; c.beginPath(); c.roundRect(-Lh / 2, yy - 5, Lh, 10, 5); c.fill(); c.strokeStyle = '#1e0e04'; c.stroke(); }
+    c.restore();
+  }
+  // corda enrolada no canto de baixo à esquerda, fora de foco (plano mais perto da câmera)
+  function corda(c) {
+    const T = camada(0, 820, 520, 260, 1), t = T.c, r = rng(131);
+    t.lineCap = 'round';
+    for (let volta = 0; volta < 3; volta++) { const R = 150 - volta * 34;
+      for (let i = 0; i < 70; i++) { const a = -0.2 + i / 70 * 2.2, x = 60 + Math.cos(a) * R * 1.4, y = 1110 - Math.sin(a) * R * 0.9, tom = 0.6 + 0.4 * Math.sin(i * 1.7 + volta);
+        t.strokeStyle = cor(mixC([90, 60, 32], [220, 176, 112], tom)); t.lineWidth = 30; t.beginPath(); t.moveTo(x - 9, y - 4); t.lineTo(x + 9, y + 4); t.stroke(); } }
+    c.save(); c.filter = 'blur(4px)'; c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 26; c.drawImage(T.cv, 0, 820, 520, 260); c.restore();
   }
   function chama(c, t) {
     const fl = fbm(t * 3.1, 2.7, 3), sw = (vn(t * 2.3, 9) - 0.5) * 6;
@@ -513,8 +612,12 @@ const Mapa = (() => {
     c.drawImage(S.folha.cv, 0, 0, FW, FH); c.restore();
     // dinâmico sobre a folha
     c.save(); c.beginPath(); c.rect(MAPA.x0, MAPA.y0, MAPA.x1 - MAPA.x0, MAPA.y1 - MAPA.y0); c.clip();
-    ondas(c, t); desenhaRota(c, f, t); lugares(c, f, t);
-    const p = pontoRota(f); nau(c, p.x, p.y - 4, p.ang, t, o.nau ?? 0.95);
+    ondas(c, t); desenhaRota(c, f, t, o.rota ?? 1); lugares(c, f, t);
+    const kn = o.nau ?? 0.95;
+    if (o.frota !== false) for (const [df, lado, k] of [[0.06, -0.5, 0.6], [0.03, -1.3, 0.68]]) {   // a frota tinha 13 navios: dois menores atrás da nau
+      const q = pontoRota(Math.max(0, f - df)), nx = -Math.sin(q.ang), ny = Math.cos(q.ang);
+      nau(c, q.x + nx * lado * 30 * kn, q.y + ny * lado * 30 * kn - 4, q.ang, t + df * 40, kn * k); }
+    const p = pontoRota(f); nau(c, p.x, p.y - 4, p.ang, t, kn);
     c.restore();
     // data da viagem, embaixo da cartela
     { const d = diaDeFrac(f), s = f <= 0 ? '9 de março de 1500' : `${MESES(d)} de 1500`;
