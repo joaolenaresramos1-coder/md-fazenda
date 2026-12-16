@@ -22,7 +22,14 @@ A cena principal vai na capa e é ela que gera o clique. Ela precisa ser **bem m
 2. Mostrar ao dono do canal e só seguir quando ele aprovar a cena.
 3. Depois: roteiro (escrito para o ouvido, frases curtas), slides, render, áudio.
 4. Renderizar frames soltos e olhar cada um antes do render completo.
-5. A narração é gravada pelo dono do canal: entregar o texto puro (`NARRACAO.txt`) e, quando o áudio chegar, cortar com `cortar_narracao.py`.
+5. Narração: voz Rami do Gemini TTS (`gemini_lote.py`), um pedido por parte do roteiro, nunca o texto inteiro de uma vez. Cortar por fala aqui (`words.py` + `cortar_narracao.py`), conferir transcrevendo e tirar o chiado do fim de cada bloco. Entregar também o texto puro (`NARRACAO.txt`).
 
-## 4. Entregáveis de cada vídeo
+## 4. Pedido de inscrição, like e comentário (do vídeo 4 em diante)
+Todo vídeo novo pede, na narração e num slide, para a pessoa se inscrever, deixar o like e comentar. Curto, sem implorar, ligado ao trabalho mostrado:
+- **Logo depois do gancho** (uma fala, uns 5 s): o vídeo deu trabalho, então se a pessoa curtir, o like e a inscrição ajudam o canal a continuar.
+- **No fim**, junto da skill grátis: inscrever-se para ver a próxima cena e comentar qual cena quer ver feita só com código (a pergunta do comentário puxa o próximo vídeo).
+- Slide: botões "Inscreva-se", "Like" e "Comente" no estilo do canal, aparecendo na hora da fala. Nada de prometer o que não existe (sorteio, frequência de vídeos).
+- Os vídeos 1 a 3 ficam como estão.
+
+## 5. Entregáveis de cada vídeo
 Vídeo (5 a 8 min, 1080p), `NARRACAO.txt`, título, thumbnail, `DESCRICAO_YOUTUBE.txt` com capítulos, a skill em .zip e a verificação de veracidade.
