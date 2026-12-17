@@ -1,6 +1,6 @@
 # Vídeo 4 : mapa animado, "A viagem de Cabral, 1500"
 
-Estado: cena aprovada (capa da mesa inteira). Roteiro (`src/roteiro.json`, `NARRACAO.txt`), slides (`src/video.js`) e skill (`../skills/mapa-animado`, `../mapa-animado.zip`, testada em pasta limpa) prontos. Falta a narração Rami: a cota diária do Gemini (10 pedidos) acabou no vídeo 3; volta por volta das 08:00 UTC.
+Estado: pronto. Vídeo final `mapa-de-cabral-claude-code.mp4` (1080p, 6:04, voz Rami, -14 LUFS), `NARRACAO.txt`, `TITULO.txt`, `DESCRICAO_YOUTUBE.txt` (capítulos), `VERIFICACAO.md`, skill `../skills/mapa-animado` e `../mapa-animado.zip` (testada em pasta limpa). Voz em `voz/` (falas cortadas) e `voz/lote/` (7 pedidos; `narracao_bruta.wav` tem a repetição de b7–b8 que foi cortada). `previa_voz_provisoria.mp4` é a prévia com a voz offline, só de referência. Falta só a escolha da capa (A ou B).
 
 - Motor: `src/mapa.js` (lê a viagem de `window.VIAGEM`; sem ele, usa a de Cabral). Contorno: `src/terra.js` (Natural Earth 1:10m, domínio público, via world-atlas, ISC).
 - Capas: `capas/cena_capa.jpg` (a cena escolhida), `capas/youtube/` (A: "Claude fez este mapa", B: "Cabral em código 1500").
