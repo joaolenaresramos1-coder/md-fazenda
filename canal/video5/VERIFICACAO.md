@@ -54,6 +54,7 @@ Este vídeo **não tem skill grátis**, a pedido do dono do canal. A narração 
 | g7 | música, cliques de relé, alarme no problema, fita puxada, asas no final, tudo em código | `audio_short.py`: pad e batida, cliques de "RELÉS" até o fim de s3, 3 bipes em "PROBLEMA", fita em s6, asas e sino no pouso de s10; nenhum arquivo de som de fora |
 
 ## O Short
+- Vídeo longo `short-de-palito-claude-code.mp4`: 1920×1080, 30 fps, 5 min 31 s, -14 LUFS, sem estouros de áudio (varredura em janelas de 10 ms).
 - `short/o-primeiro-bug-short.mp4`: 1080×1920, 30 fps, 50,0 s, áudio AAC 48 kHz, -14 LUFS.
 - 7 cenas: `retrato`, `lab`, `painel`, `caderno`, `carta`, `museu`, `final`.
 - No fim do vídeo longo ele passa inteiro: o celular desenha `Short.draw()` no mesmo tempo, e `audio.py` põe a trilha do Short no mesmo segundo (0,3 s depois do fim da fala f1) e tira a música do vídeo enquanto ele toca.

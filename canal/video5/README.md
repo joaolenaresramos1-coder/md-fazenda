@@ -2,9 +2,9 @@
 
 Pedido do dono do canal: um vídeo que ensine a criar conteúdo de Short com bonequinho de palito, mostrando o Claude criando (inclusive os prompts no chat, numa animação). Tema do Short: programação. **Sem skill grátis neste vídeo** (pedido do dono).
 
-Estado: o Short está pronto (`short/o-primeiro-bug-short.mp4`). O vídeo longo (como o Short foi feito, no estilo de sempre do canal) tem slides prontos (`src/video.js`) e prévia com voz provisória; a narração com a voz Rami sai quando a cota diária do Gemini voltar.
+Estado: pronto. Vídeo final `short-de-palito-claude-code.mp4` (5 min 31 s, 1080p, -14 LUFS), com a narração gravada enviada pelo dono do canal, cortada por fala e conferida (ver `VERIFICACAO.md`). O Short está em `short/o-primeiro-bug-short.mp4`.
 
-Entregáveis: `short/o-primeiro-bug-short.mp4`, `NARRACAO.txt`, `TITULO.txt`, `DESCRICAO_YOUTUBE.txt` (gerada por `src/descricao.py`), capa do YouTube em `capas/youtube/` (A: "Short de palito", B: "Claude fez este Short"), `VERIFICACAO.md`.
+Entregáveis: `short-de-palito-claude-code.mp4`, `short/o-primeiro-bug-short.mp4`, `NARRACAO.txt`, `TITULO.txt`, `DESCRICAO_YOUTUBE.txt` (gerada por `src/descricao.py`), capa do YouTube em `capas/youtube/` (A: "Short de palito", B: "Claude fez este Short"), `VERIFICACAO.md`.
 Como renderizar: `node src/render_short.js pasta` (Short), `node src/render.js voz/timeline.json pasta` (vídeo longo), `python src/audio.py voz/timeline.json saida.wav trilha_do_short.wav` (áudio do vídeo longo com o Short dentro).
 
 - Motor: `src/palito.js` (canvas, determinístico). Cenas: `lab` (laboratório com o Mark II), `painel` (close nos relés), `caderno` (o caderno de registro), `retrato` (capa: o boneco segurando a mariposa contra a luz).
