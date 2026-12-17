@@ -69,7 +69,7 @@ function chat(pai, x, y, w, h, titulo) {
   const c = el(`<div class="chat" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="barra"><b></b>${titulo}</div><div class="corpo"></div></div>`, pai);
   return { c, corpo: c.querySelector('.corpo') };
 }
-const msg = (ch, quem, txt) => el(`<div class="msg ${quem === 'eu' ? 'eu' : 'cl'}"><span class="quem">${quem === 'eu' ? 'dono do canal' : 'Claude'}</span>${txt}</div>`, ch.corpo);
+const msg = (ch, quem, txt) => el(`<div class="msg ${quem === 'eu' ? 'eu' : 'cl'}"><span class="quem">${quem === 'eu' ? 'Descodificando' : 'Claude'}</span>${txt}</div>`, ch.corpo);
 const ferr = (ch, txt) => el(`<div class="ferr"><i></i>${txt}</div>`, ch.corpo);
 const perg = (ch, q, ops, sim) => el(`<div class="perg"><div class="q">${q}</div>${ops.map((o, i) => `<span class="op ${i === sim ? 'sim' : ''}">${o}</span>`).join('')}</div>`, ch.corpo);
 function entra(n, a) { n.style.display = a > 0 ? '' : 'none'; n.style.opacity = a; n.style.transform = `translateY(${(1 - a) * 14}px)`; }
@@ -137,18 +137,18 @@ shot('h4', 'p1', (s) => {
 parteCard('p1', 1, 'O pedido');
 shot('a1', 'a5', (s) => {
   const cab = cabecalho(s, 'Parte 1 · o pedido', 'Tudo começou <span class="hl">com uma mensagem</span>');
-  const ch = chat(s, 64, 150, 760, 500, 'conversa com o Claude Code');
-  const m1 = msg(ch, 'eu', 'Um vídeo eu quero que ele ensine também, tipo, a criar conteúdo, tipo, conteúdo de short. Conteúdo de short em palito, um bonequinho de palito, entendeu?');
-  const q1 = perg(ch, 'Qual formato você quer?', ['Vídeo normal + Short pronto', 'Só o vídeo normal', 'Só o Short']);
-  const q2 = perg(ch, 'Sobre o que deve ser o Short de exemplo?', ['História em 60 segundos', 'Curiosidade / "E se..."', 'Historinha engraçada', 'Programação / IA'], 3);
-  const m2 = msg(ch, 'eu', '"...tem que mostrar ele criando... Mostra até os prompts colocados no Claude... sem skill grátis, beleza?"');
-  const n1 = nota(s, 880, 200, '2 perguntas antes de fazer', 'formato e tema');
-  const n2 = nota(s, 880, 380, 'sem skill grátis', 'pedido do dono do canal', -2);
+  const ch = chat(s, 64, 128, 800, 524, 'conversa com o Claude Code');
+  const m1 = msg(ch, 'eu', 'Quero um vídeo que ensine a criar Shorts com um bonequinho de palito, mostrando o passo a passo de como um Short nesse estilo é feito.');
+  const q1 = perg(ch, 'O que eu entrego?', ['Vídeo explicando + o Short pronto', 'Só o vídeo explicando', 'Só o Short']);
+  const q2 = perg(ch, 'Qual o tema do Short de exemplo?', ['História em 60 segundos', 'Curiosidade / "E se..."', 'Historinha engraçada', 'Programação / IA']);
+  const m2 = msg(ch, 'eu', '<b>Formato:</b> o vídeo explicando e o Short pronto. Mostre o processo inteiro, do pedido até o Short final, com os prompts.<br><b>Tema:</b> programação. Escolha uma história boa para a demonstração.<br>Dessa vez, sem skill grátis.');
+  const n1 = nota(s, 900, 200, '2 perguntas antes de fazer', 'formato e tema');
+  const n2 = nota(s, 900, 400, 'sem skill grátis', 'dessa vez', -2);
   return t => {
     cab(t, L('a1') - .2);
     entra(m1, ap(t, L('a1') + .3, .4));
     entra(q1, ap(t, L('a3') + D('a3') * .35, .4)); entra(q2, ap(t, L('a3') + D('a3') * .6, .4));
-    q2.querySelectorAll('.op')[3].className = 'op' + (t > L('a4') + D('a4') * .8 ? ' sim' : '');
+    const esc = t > L('a4') + D('a4') * .25; q1.querySelectorAll('.op')[0].className = 'op' + (esc ? ' sim' : ''); q2.querySelectorAll('.op')[3].className = 'op' + (esc ? ' sim' : '');
     entra(m2, ap(t, L('a4') + .2, .4));
     fade(n1, ap(t, L('a3') + D('a3') * .5)); fade(n2, ap(t, L('a4') + D('a4') * .5));
   };

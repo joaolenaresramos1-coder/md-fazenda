@@ -7,9 +7,9 @@ Este vídeo **não tem skill grátis**, a pedido do dono do canal. A narração 
 ## O pedido (parte 1)
 | fala | o que diz | conferência |
 |---|---|---|
-| a1, a2 | a mensagem que começou tudo | texto exato do dono do canal: "Um vídeo eu quero que ele ensine também, tipo, a criar conteúdo, tipo, conteúdo de short. Conteúdo de short em palito, um bonequinho de palito, entendeu?" (no slide sem alteração) |
-| a3 | duas perguntas antes de fazer: formato e tema | as duas perguntas feitas na conversa de produção, com as opções que aparecem no slide: formato ("Vídeo normal + Short pronto", "Só o vídeo normal", "Só o Short") e tema ("História em 60 segundos", "Curiosidade / E se...", "Historinha engraçada", "Programação / IA") |
-| a4 | mostrar o processo, sem skill grátis, tema programação | resposta do dono: "...tem que mostrar ele criando... Mostra até tipo os prompts colocados no Claude... sem skill grátis, beleza?" e a opção "Programação / IA" |
+| a1, a2 | a mensagem que começou tudo | no slide, o pedido aparece reescrito de forma mais clara (a pedido do dono do canal, para o público entender), com o mesmo conteúdo do pedido original: "Um vídeo eu quero que ele ensine também, tipo, a criar conteúdo, tipo, conteúdo de short. Conteúdo de short em palito, um bonequinho de palito, entendeu?" |
+| a3 | duas perguntas antes de fazer: formato e tema | as duas perguntas da conversa de produção, com as mesmas opções (texto das perguntas encurtado): formato ("Vídeo normal + Short pronto", "Só o vídeo normal", "Só o Short") e tema ("História em 60 segundos", "Curiosidade / E se...", "Historinha engraçada", "Programação / IA") |
+| a4 | mostrar o processo, sem skill grátis, tema programação | a resposta do slide resume a resposta original: "Sim, ele vai criar, tem que mostrar ele criando... Faça um vídeo muito bem feito de shorts, pegue qualquer tema... Mostra até tipo os prompts colocados no Claude... sem skill grátis, beleza?" + a opção "Programação / IA" |
 | a5, a6 | o tema escolhido pelo Claude e o motivo | escolha feita na conversa; o Short tem máquina (`lab`, `painel`), mariposa (`mariposa()`), caderno (`caderno`) e a virada do final (s7 a s10) |
 
 ## Os fatos do Short (parte 2)
