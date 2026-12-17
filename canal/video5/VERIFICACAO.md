@@ -60,3 +60,9 @@ Este vídeo **não tem skill grátis**, a pedido do dono do canal. A narração 
 
 ## Pedido de inscrição, like e comentário
 - h4 (depois do gancho) e f2 (no fim), com os botões "Like", "Inscreva-se" e "Comente". Nada de sorteio nem promessa de frequência.
+
+## Narração do vídeo longo
+- Gravação enviada pelo dono do canal num arquivo só (`voz/lote/narracao_bruta.wav`, 295,3 s), seguindo o `NARRACAO.txt`.
+- Transcrita com tempo por palavra (`words.py`, faster-whisper large-v3, `voz/lote/palavras_bruta.json`) e cortada por fala (`cortar_narracao.py`), no meio do silêncio entre uma fala e a próxima. O transcritor escreve números com algarismos ("1947"), e aí o corte entre b1 e b2 foi procurado entre 66,6 s e 67,7 s (`JANELAS`).
+- Cada um dos 47 cortes foi transcrito de novo (large-v3, sem mostrar o roteiro) e comparado com o roteiro: todas as falas batem. As diferenças são só números em algarismos e homófonos ("concerto" por "conserto"). Na primeira transcrição, "ficou de fora" saiu "ficou de fome"; transcrevendo só aquele trecho, saiu "ficou de fora", com probabilidade 1,0.
+- Pontas de cada fala com fade de 12 ms na entrada e 60 ms na saída, para não ter estalo nem chiado no fim.

@@ -1,0 +1,26 @@
+TÍTULO:
+Como fazer um Short de bonequinho de palito com Claude Code (só com código)
+
+DESCRIÇÃO:
+Um Short inteiro de bonequinho de palito, feito só com código pelo Claude Code: a história do primeiro bug de computador, a mariposa presa num relé do Mark II, em Harvard, em 1947. São 7 cenas desenhadas em código, bonecos com poses, piscadas e traço que treme, legenda palavra por palavra e até o som (música, cliques de relé, alarme, fita e asas) gerado por código. Sem desenho, sem vídeo de IA, sem banco de imagens. Mostro como foi feito, do pedido no chat até o Short pronto, inclusive os erros do caminho. O Short inteiro passa no fim do vídeo.
+
+⏱️ Capítulos
+0:00 Um Short feito só com código
+0:26 O pedido
+0:57 Os fatos (e o que ficou de fora)
+1:44 O bonequinho de palito
+2:26 O cenário e os erros
+3:38 Montando o Short: voz, legenda e som
+4:28 O Short inteiro
+
+Fontes dos fatos do Short:
+• Smithsonian, National Museum of American History: "Log Book With Computer Bug" (objeto nmah_334663). O caderno com a mariposa colada e a frase "First actual case of bug being found". O museu diz que o caderno provavelmente não era da Grace Hopper.
+• Computer History Museum: a data, 9 de setembro de 1947, e a mariposa presa entre os contatos de um relé do Mark II.
+• Cartas de Thomas Edison de 1878 usando "bug" para defeito (citadas pela IEEE Spectrum, entre outras).
+O número exato do relé e do painel ficou de fora: só achei numa fonte fraca.
+
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python, faster-whisper (tempo de cada palavra da legenda). Voz: Google Gemini TTS. Fontes tipográficas: DM Sans, Caveat, Newsreader e JetBrains Mono (SIL OFL).
+
+Se curtiu, se inscreve pra ver a próxima cena. E me conta: qual cena você quer ver feita só com código? 👇
+
+#claudecode #shorts #bonecodepalito #programação #ia
