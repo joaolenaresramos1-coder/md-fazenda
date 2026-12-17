@@ -92,6 +92,7 @@ function botao(pai, x, y, tipo, txt) { return el(`<div class="botao ${tipo}" sty
 function pop(n, a) { n.style.opacity = a; n.style.transform = `scale(${.7 + .3 * a})`; }
 const P = Palito.POSES;
 const SH = window.SHORT, SL = Object.fromEntries(SH.linhas.map(l => [l.id, l]));
+const T_EQ = (SL.s3.palavras.find(p => /equipe/i.test(p[0])) || [0, SL.s3.start])[1] + 0.05;   // "A EQUIPE" na legenda
 
 // ================================================================ GANCHO
 shot(0, 'h3', (s) => {
@@ -190,8 +191,8 @@ shot('b4', 'b5', (s) => {
   const cab = cabecalho(s, 'Parte 2 · os fatos', 'O que <span class="hl">ficou de fora</span>');
   const f = el(`<div class="fato" style="left:400px;top:230px;width:480px"><div class="n">relé nº ? · painel ?</div><div class="d">o número exato do relé e do painel</div></div>`, s);
   const c = chip(s, 430, 380, 'fonte: um site fraco');
-  const st = carimbo(s, 680, 200, 'Fora');
-  return t => { cab(t, L('b4') - .2); fade(f, ap(t, L('b4') + D('b4') * .2)); fade(c, ap(t, L('b4') + D('b4') * .55)); st(t, L('b4') + D('b4') * .8); };
+  const st = carimbo(s, 720, 370, 'Fora');
+  return t => { cab(t, L('b4') - .2); fade(f, ap(t, L('b4') + D('b4') * .2)); fade(c, ap(t, L('b4') + D('b4') * .55)); st(t, L('b4') + D('b4') * .6); };
 });
 shot('b5', 'b7', (s) => {
   const cab = cabecalho(s, 'Parte 2 · os fatos', 'A <span class="hl">pegadinha</span>');
@@ -199,7 +200,7 @@ shot('b5', 'b7', (s) => {
   const r = el(`<div class="fonte" style="left:64px;top:340px;font-size:20px">Smithsonian: o caderno provavelmente não era dela<small>ela e a equipe do Mark II ajudaram a deixar o termo famoso</small></div>`, s);
   const n = nota(s, 700, 220, 'o Short não diz que foi ela', 'só diz "a equipe"', -2);
   const cel = celular(s, 1000, 120, 470);
-  return t => { cab(t, L('b5') - .2); fade(q, ap(t, L('b5') + .4)); fade(r, ap(t, L('b5') + D('b5') * .55)); fade(n, ap(t, L('b6') + .2)); fade(cel.card, ap(t, L('b6'))); Short.draw(cel.cv, SL.s3.start + 1.2 + (t - L('b6')) * .5); };
+  return t => { cab(t, L('b5') - .2); fade(q, ap(t, L('b5') + .4)); fade(r, ap(t, L('b5') + D('b5') * .55)); fade(n, ap(t, L('b6') + .2)); fade(cel.card, ap(t, L('b6'))); Short.draw(cel.cv, T_EQ + Math.min(1.2, Math.max(0, t - L('b6')) * .5)); };
 });
 shot('b7', 'p3', (s) => {
   const cv = tela(s);
@@ -227,7 +228,7 @@ shot('d1', 'd3', (s) => {
 aponta: { aF: [<span class="n">2.05</span>, <span class="n">0.05</span>], pT: [<span class="n">0.12</span>, <span class="n">0</span>], ... },
 coca:   { aF: [<span class="n">2.5</span>, <span class="n">2.35</span>], ... },
 susto:  { aT: [<span class="n">2.6</span>, <span class="n">0.35</span>], aF: [<span class="n">2.7</span>, <span class="n">0.3</span>], ... },`;
-  const cs = ['quadril', 'pescoço', '4 membros × 2 partes'].map((x, i) => chip(s, 560 + i * 170, 470, x, i === 2));
+  const cs = ['quadril', 'pescoço', '4 membros × 2 partes'].map((x, i) => chip(s, 560, 200 + i * 60, x, i === 2));
   const nomes = ['aponta', 'coca', 'susto'], tag = chip(s, 80, 156, '', true);
   return t => {
     cab(t, L('d1') - .2); mostra(A, ap(t, L('d1') + .2));
@@ -254,8 +255,8 @@ shot('d3', 'd4', (s) => {
 });
 shot('d4', 'd5', (s) => {
   const cab = cabecalho(s, 'Parte 3 · o bonequinho', 'O traço que <span class="hl">treme</span>');
-  const C = [0, 1, 2].map(i => cena(s, 64 + i * 390, 150, 360, 380, `quadro ${i + 1} · t = ${(i / 8).toFixed(3).replace('.', ',')} s`));
-  const j = janela(s, 64, 570, 1152, 70, 'palito.js');
+  const C = [0, 1, 2].map(i => cena(s, 64 + i * 390, 140, 360, 320, `quadro ${i + 1} · t = ${(i / 8).toFixed(3).replace('.', ',')} s`));
+  const j = janela(s, 64, 515, 1152, 92, 'palito.js');
   const cod = `BT = Math.floor(t * <span class="n">8</span>)   <span class="k">// a fervura do traço muda 8 vezes por segundo</span>`;
   return t => {
     cab(t, L('d4') - .2);
@@ -265,15 +266,15 @@ shot('d4', 'd5', (s) => {
 });
 shot('d5', 'p4', (s) => {
   const cab = cabecalho(s, 'Parte 3 · o bonequinho', 'Olhos, boca e <span class="hl">emoção</span>');
-  const EX = [['reta', 'normal', 'reta'], ['triste', 'normal', 'triste'], ['susto', 'surpreso', 'o'], ['sorriso', 'normal', 'sorriso']];
+  const EX = [['normal', 'normal', 'reta'], ['triste', 'normal', 'triste'], ['susto', 'surpreso', 'o'], ['sorriso', 'normal', 'sorriso']];
   const C = EX.map((e, i) => cena(s, 64 + i * 292, 160, 268, 300, e[0]));
   const c1 = chip(s, 64, 520, 'piscam sozinhos, cada um no seu tempo'), c2 = chip(s, 420, 520, 'o tronco balança: respiração', true);
   return t => {
     cab(t, L('d5') - .2);
     Palito.tempo(t); C.forEach((c, i) => { const a = ap(t, (i === 0 ? L('d5') + .2 : L('d6') + i * D('d6') * .2)); mostra(c, a); if (a <= 0) return;
       const cx = c.cv.getContext('2d'), W = c.cv.width, H = c.cv.height; cx.drawImage(Palito.papel(W, H, [236, 226, 204], 21), 0, 0);
-      cx.save(); cx.translate(W / 2, H * .62); cx.scale(2.2, 2.2); cx.translate(-W / 2, -H * .62);
-      Palito.boneco(cx, { pose: P.pe, x: W / 2, y: H * .95, s: .9, f: 1, t: t + i * .9, seed: 3 + i, olhos: EX[i][1], boca: EX[i][2], resp: true }); cx.restore(); });
+      const sb = 1.55, U = 110 * sb;
+      Palito.boneco(cx, { pose: P.pe, x: W / 2, y: H * .44 + U * 1.35, s: sb, f: 1, t: t + i * .9, seed: 3 + i, olhos: EX[i][1], boca: EX[i][2], resp: true }); });
     fade(c1, ap(t, L('d5') + D('d5') * .2)); fade(c2, ap(t, L('d5') + D('d5') * .6));
   };
 });
@@ -282,7 +283,7 @@ shot('d5', 'p4', (s) => {
 parteCard('p4', 4, 'O cenário e os erros');
 shot('e1', 'e3', (s) => {
   const cv = tela(s);
-  const R = [['1 · parede', 80, 120], ['2 · armários do fundo, na névoa', 60, 270], ['3 · o Mark II', 560, 200], ['4 · chão', 900, 560], ['5 · bonecos', 470, 460], ['6 · cabos fora de foco', 80, 640]].map(([x, l, tp], i) => rot(s, l, tp, x, i === 2));
+  const R = [['1 · parede', 230, 60], ['2 · armários do fundo, na névoa', 40, 270], ['3 · o Mark II', 860, 300], ['4 · chão', 900, 662], ['5 · bonecos', 600, 560], ['6 · cabos fora de foco', 60, 676]].map(([x, l, tp], i) => rot(s, l, tp, x, i === 2));
   const ti = el(`<div class="pergunta">Cena rica: ela vai na capa</div>`, s);
   return t => { pal(cv, { cena: 'lab', t }); fade(ti, ap(t, L('e1') + .2) * (1 - ap(t, L('e2'), .3)));
     R.forEach((r, i) => fade(r, ap(t, L('e2') + i * D('e2') / 6.5, .3))); };
@@ -295,10 +296,10 @@ shot('e3', 'e4', (s) => {
 shot('e4', 'e5', (s) => {
   const cab = cabecalho(s, 'Parte 4 · o cenário', 'Uma <span class="hl">única luz</span>');
   const A = cena(s, 64, 150, 560, 315, 'sem a lâmpada'), B = cena(s, 656, 150, 560, 315, 'com a lâmpada');
-  const Z = cena(s, 920, 400, 296, 220); const zl = chip(s, 930, 410, 'fio de luz na borda', true);
+  const Z = cena(s, 900, 505, 316, 160); const zl = chip(s, 910, 515, 'fio de luz na borda', true);
   return t => { cab(t, L('e4') - .2); mostra(A, ap(t, L('e4') + .2)); mostra(B, ap(t, L('e4') + D('e4') * .3));
     pal(A.cv, { cena: 'lab', t, semLuz: true, cam: [0, 160, 2000] }); pal(B.cv, { cena: 'lab', t, cam: [0, 160, 2000] });
-    const a = ap(t, L('e4') + D('e4') * .7); mostra(Z, a); fade(zl, a); if (a > 0) pal(Z.cv, { cena: 'lab', t, cam: [1080, 480, 380] }); };
+    const a = ap(t, L('e4') + D('e4') * .7); mostra(Z, a); fade(zl, a); if (a > 0) pal(Z.cv, { cena: 'lab', t, cam: [1095, 800, 260] }); };
 });
 shot('e5', 'e8', (s) => {
   const cab = cabecalho(s, 'Parte 4 · os erros', 'A <span class="hl">primeira versão</span>');
@@ -316,9 +317,9 @@ shot('e8', 'e9', (s) => {
 });
 shot('e9', 'e10', (s) => {
   const cab = cabecalho(s, 'Parte 4 · os erros', 'Mais <span class="hl">dois erros</span>');
-  const A = img(s, 64, 150, 700, 700 * 1440 / 1685 * .5, 'erros/v3_lab_e_retrato.jpg', 'versão deitada: bonecos cortados no ombro', 'top left', '172% auto');
-  const B = img(s, 810, 150, 300, 533, 'erros/linhas_na_cabeca.jpg', 'o fio de luz por cima da cabeça');
-  const s1 = carimbo(s, 520, 160, 'Erro'), s2 = carimbo(s, 960, 160, 'Erro', 6);
+  const A = img(s, 64, 150, 720, 405, 'erros/v3_lab_e_retrato.jpg', 'versão deitada: bonecos cortados no ombro', 'top left', `${720 * 1685 / 1280}px auto`);
+  const B = img(s, 840, 150, 240, 427, 'erros/linhas_na_cabeca.jpg', 'o fio de luz por cima da cabeça');
+  const s1 = carimbo(s, 520, 160, 'Erro'), s2 = carimbo(s, 990, 160, 'Erro', 6);
   return t => { cab(t, L('e9') - .2); mostra(A, ap(t, L('e9') + .3)); s1(t, L('e9') + D('e9') * .35); mostra(B, ap(t, L('e9') + D('e9') * .5)); s2(t, L('e9') + D('e9') * .8); };
 });
 shot('e10', 'p5', (s) => {
@@ -357,18 +358,22 @@ shot('g4', 'g5', (s) => {
 });
 shot('g5', 'g6', (s) => {
   const cab = cabecalho(s, 'Parte 5 · os erros', 'As palavras <span class="hl">grudaram</span>');
-  const A = img(s, 64, 150, 560, 280, 'erros/legenda_grudada_2.jpg', 'antes: "UMBICHOMESMO"', '50% 0', '480% auto');
-  const B = img(s, 656, 150, 560, 280, 'erros/legenda_corrigida.jpg', 'depois', '33% 0', '193% auto');
+  const A = img(s, 64, 150, 520, 300, 'erros/legenda_grudada_2.jpg', 'antes: "UMBICHOMESMO", "COMA MARIPOSA"', '-1300px -130px', '2600px auto');
+  const B = cena(s, 696, 150, 520, 300, 'depois: o Short final');
+  const tw = (id, re) => { const w = SL[id].palavras.find(p => re.test(p[0])); return (w ? w[1] : SL[id].start) + 0.08; };
+  let feito = false;
   const st = carimbo(s, 420, 140, 'Erro');
-  const j = janela(s, 64, 500, 1152, 70, 'short.js');
+  const j = janela(s, 64, 512, 1152, 92, 'short.js');
   return t => { cab(t, L('g5') - .2); mostra(A, ap(t, L('g5') + .2)); st(t, L('g5') + D('g5') * .3); mostra(B, ap(t, L('g5') + D('g5') * .55));
-    fade(j.j, ap(t, L('g5') + D('g5') * .6)); digita(j.pre, `x += larguraDaPalavra + <span class="n">espaço</span>   <span class="k">// espaço fixo: 30% do tamanho da letra</span>`, (t - L('g5') - D('g5') * .6) / 1.2); };
+    if (!feito) { const F = document.createElement('canvas'); F.width = 1080; F.height = 1920; const c = B.cv.getContext('2d'), w = B.cv.width / 2, h = B.cv.height;
+      [tw('s8', /mesmo/i), tw('s9', /mariposa/i)].forEach((tt, i) => { Short.draw(F, tt); c.drawImage(F, 0, 541, 1080, 1245, i * w, 0, w, h); }); feito = true; }
+    fade(j.j, ap(t, L('g5') + D('g5') * .6)); digita(j.pre, `x += largura * escala + <span class="n">espaço</span>   <span class="k">// espaço fixo: 30% do tamanho da letra</span>`, (t - L('g5') - D('g5') * .6) / 1.2); };
 });
 shot('g6', 'g7', (s) => {
   const cab = cabecalho(s, 'Parte 5 · montando', 'Um plano <span class="hl">por frase</span>');
-  const C = SH.linhas.map((l, i) => { const c = el(`<div class="card" style="left:${64 + (i % 5) * 232}px;top:${140 + Math.floor(i / 5) * 270}px;width:136px;height:242px"><canvas width="270" height="480"></canvas></div>`, s); return c; });
+  const C = SH.linhas.map((l, i) => { const c = el(`<div class="card" style="left:${64 + (i % 5) * 260}px;top:${140 + Math.floor(i / 5) * 252}px;width:112px;height:199px"><canvas width="270" height="480"></canvas></div>`, s); return c; });
   const F = document.createElement('canvas'); F.width = 1080; F.height = 1920; let feito = false;
-  const rots = SH.linhas.map((l, i) => el(`<div class="legenda" style="left:${64 + (i % 5) * 232}px;top:${388 + Math.floor(i / 5) * 270}px;width:136px">${l.id}</div>`, s));
+  const rots = SH.linhas.map((l, i) => el(`<div class="legenda" style="left:${64 + (i % 5) * 260}px;top:${345 + Math.floor(i / 5) * 252}px;width:112px">${l.id}</div>`, s));
   return t => { cab(t, L('g6') - .2);
     if (!feito) { SH.linhas.forEach((l, i) => { Short.draw(F, l.start + l.dur * .6); C[i].querySelector('canvas').getContext('2d').drawImage(F, 0, 0, 270, 480); }); feito = true; }
     C.forEach((c, i) => { fade(c, ap(t, L('g6') + i * .25, .3)); fade(rots[i], ap(t, L('g6') + i * .25, .3)); }); };
@@ -395,12 +400,12 @@ shot('f1', 'f2', (s) => {
   let fundo = false;
   return t => { if (!fundo) { pal(cv, { cena: 'lab', t: 2, cam: [0, 160, 2000] }); fundo = true; }
     fade(ti, ap(t, L('f1') + .2) * (1 - ap(t, T0S() + 2, .5)));
-    const ts = t - T0S(); Short.draw(cel.cv, clamp(ts, 0, SH.total + 0.25)); };
+    const ts = t - T0S(); Short.draw(cel.cv, clamp(ts, 0.3, SH.total + 0.25)); };
 });
 shot('f2', 'fim', (s) => {
   const cv = tela(s); cv.style.filter = 'blur(10px) brightness(.45)'; cv.style.transform = 'scale(1.08)';
   const b1 = botao(s, 380, 120, 'inscreva', 'Inscreva-se');
-  const t1 = el(`<div style="position:absolute;left:630px;top:134px;font:500 italic 26px News;color:#eadfca">pra ver a próxima cena</div>`, s);
+  const t1 = el(`<div style="position:absolute;left:672px;top:136px;font:500 italic 26px News;color:#eadfca">pra ver a próxima cena</div>`, s);
   const o = el(`<div class="opcao" style="left:380px;top:290px"><div class="l">?</div><div class="t">Que cena você quer ver<br>feita só com código?</div></div>`, s);
   const b2 = botao(s, 380, 450, 'comente', 'Comente');
   let feito = false;
@@ -423,7 +428,7 @@ SHOTS.forEach((sh, i) => { sh.t1 = sh.ate === null ? SHOTS[i + 1].t0 : tempo(sh.
 
 (function () { const c = document.getElementById('fundo').getContext('2d'); let s = 77; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 160; i++) { c.fillStyle = `rgba(255,220,170,${.04 + r() * .12})`; const z = r() < .9 ? 1.5 : 2.5; c.fillRect(r() * 1920, r() * 1080, z, z); } })();
 
-window.PRONTO = Promise.all([...new Set(FOTOS)].map(src => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = src; })));
+window.PRONTO = Promise.all(['900 40px Sans', '800 40px Sans', '600 40px Mao', '700 40px Mao', '600 40px Mono', '500 40px News'].map(f => document.fonts.load(f)).concat([...new Set(FOTOS)].map(src => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = src; }))));
 
 const prog = document.getElementById('progresso');
 const PARTES = ['p1', 'p2', 'p3', 'p4', 'p5'], NOMES = ['O pedido', 'Os fatos', 'O bonequinho', 'Cenário e erros', 'Montando o Short'];

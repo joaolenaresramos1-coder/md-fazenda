@@ -51,14 +51,15 @@ const Short = (() => {
     const esp = fs * 0.3, larg = pal.reduce((s, w) => s + c.measureText(w.txt).width + esp, 0) - esp;
     let linhas = [pal]; if (larg > W * 0.88) { const m = Math.ceil(pal.length / 2); linhas = [pal.slice(0, m), pal.slice(m)]; }
     linhas.forEach((lp, li) => {
-      const lw = lp.reduce((s, w) => s + c.measureText(w.txt).width + esp, 0) - esp; let x = (W - lw) / 2;
+      // a palavra que está sendo dita cresce; a largura dela já entra crescida na conta, pra não cobrir a vizinha
+      const escala = w => { const dita = t >= w.tt - 0.04, agora = dita && t < w.tt + 0.22; return agora ? 1 + 0.12 * Math.sin(clamp((t - w.tt + 0.04) / 0.26, 0, 1) * Math.PI) : 1; };
+      const lw = lp.reduce((s, w) => s + c.measureText(w.txt).width * escala(w) + esp, 0) - esp; let x = (W - lw) / 2;
       const yy = y + (li - (linhas.length - 1) / 2) * fs * 1.1;
-      for (const w of lp) { const ww = c.measureText(w.txt).width, dita = t >= w.tt - 0.04, agora = dita && t < w.tt + 0.22;
-        const sc = agora ? 1 + 0.12 * Math.sin(clamp((t - w.tt + 0.04) / 0.26, 0, 1) * Math.PI) : 1;
-        c.save(); c.translate(x + ww / 2, yy); c.scale(sc, sc);
+      for (const w of lp) { const sc = escala(w), ww = c.measureText(w.txt).width, dita = t >= w.tt - 0.04;
+        c.save(); c.translate(x + ww * sc / 2, yy); c.scale(sc, sc);
         c.lineWidth = 18; c.strokeStyle = 'rgba(16,10,6,.95)'; c.strokeText(w.txt, -ww / 2, 0);
         c.fillStyle = !dita ? 'rgba(255,248,234,.55)' : w.forte ? '#f68c28' : '#fff8ea'; c.fillText(w.txt, -ww / 2, 0); c.restore();
-        x += ww + esp; } });
+        x += ww * sc + esp; } });
     c.restore();
   }
   function draw(cv, t) {

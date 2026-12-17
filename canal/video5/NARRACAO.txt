@@ -84,7 +84,7 @@ A legenda aparece em pedaços de até três palavras. A palavra que está sendo 
 
 Teve erro aqui também: as palavras da legenda grudaram umas nas outras. O conserto foi um espaço fixo entre elas.
 
-Cada frase ganhou o seu plano, com a câmera andando devagar e cortes secos, pra manter o ritmo.
+Cada frase ganhou o seu plano, com a câmera andando devagar e cortes rápidos, pra manter o ritmo.
 
 E o som: música, cliques de relé, um alarme no problema, a fita sendo puxada, e as asas da mariposa no final. Tudo feito em código.
 

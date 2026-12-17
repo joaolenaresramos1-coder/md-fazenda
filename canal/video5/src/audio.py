@@ -1,7 +1,9 @@
 """audio.py — monta a trilha: narração no tempo certo + uma cama musical constante feita em código.
 Regras do canal aplicadas: a voz nunca é esticada; a música não pula embaixo da voz;
 um instante de silêncio antes do grande momento (a cena final).
-uso: python audio.py timeline.json saida.wav"""
+uso: python audio.py timeline.json saida.wav [trilha_do_short.wav]
+Vídeo 5: o Short inteiro toca depois da fala f1 (começa 0,3 s depois do fim dela, igual ao video.js);
+a música do vídeo some enquanto ele toca, e o áudio dele (voz, música e efeitos) entra no lugar."""
 import json, sys, wave
 import numpy as np
 
@@ -71,13 +73,21 @@ env = np.ones(N, np.float32)
 def rampa(a, b, v0, v1):
     i, j = int(a * SR), int(b * SR); env[i:j] = np.linspace(v0, v1, j - i); return j
 rampa(0, 2.0, 0, 1)
-tem_final = all(k in L for k in ("f1", "f2", "e1"))   # silêncio + plano final só se o roteiro tiver f1, f2 e e1
-fim_f1 = L["f1"]["start"] + L["f1"]["dur"] if tem_final else 0
-if tem_final:
-    fim_f2 = L["f2"]["start"] + L["f2"]["dur"]                  # a música sobe quando a narração para
-    j = rampa(fim_f2 + 0.2, fim_f2 + 2.5, 1, 5.0)               # e a cena passeia sozinha (pôr do sol -> noite)
-    env[j:int((L["e1"]["start"] - 1.5) * SR)] = 5.0
-    j = rampa(L["e1"]["start"] - 1.5, L["e1"]["start"], 5.0, 1)
+short = None
+if len(sys.argv) > 3 and "f1" in L:
+    short = le_wav(sys.argv[3]) if wave.open(sys.argv[3]).getnchannels() == 1 else None
+    if short is None:                                   # estéreo -> mono
+        w_ = wave.open(sys.argv[3]); a_ = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).astype(np.float32).reshape(-1, 2).mean(1) / 32768
+        short = np.interp(np.arange(0, len(a_), w_.getframerate() / SR), np.arange(len(a_)), a_).astype(np.float32)
+    t0s = L["f1"]["start"] + L["f1"]["dur"] + 0.3
+    t1s = t0s + len(short) / SR
+    rampa(t0s - 0.8, t0s - 0.05, 1, 0)                  # a música do vídeo sai antes do Short
+    env[int((t0s - 0.05) * SR):int((t1s + 0.2) * SR)] = 0
+    rampa(t1s + 0.2, t1s + 1.6, 0, 1)                   # e volta pro pedido final
+    ativo = np.abs(voz) > 0.02
+    alvo = np.sqrt(np.mean(voz[ativo] ** 2)); atual = np.sqrt(np.mean(short[np.abs(short) > 0.02] ** 2))
+    short *= alvo / atual                               # o Short no mesmo volume da narração
+    i = int(t0s * SR); voz[i:i + len(short)] += short[: N - i]
 rampa(dur - 3.5, dur, 1, 0)
 env[int(dur * SR) - 1:] = 0
 musica *= env
