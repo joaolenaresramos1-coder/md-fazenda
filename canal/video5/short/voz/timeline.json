@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "s1",
+   "txt": "O primeiro bug de computador era um inseto de verdade.",
+   "start": 0.3,
+   "dur": 3.18,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/00_s1.wav"
+  },
+  {
+   "id": "s2",
+   "txt": "Mil novecentos e quarenta e sete. Universidade Harvard.",
+   "start": 3.76,
+   "dur": 2.89,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/01_s2.wav"
+  },
+  {
+   "id": "s3",
+   "txt": "A equipe cuidava do Mark Dois, um computador enorme, cheio de relés: pecinhas que abrem e fecham com um clique.",
+   "start": 6.93,
+   "dur": 6.64,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/02_s3.wav"
+  },
+  {
+   "id": "s4",
+   "txt": "Um dia, a máquina deu problema.",
+   "start": 13.85,
+   "dur": 2.24,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/03_s4.wav"
+  },
+  {
+   "id": "s5",
+   "txt": "Eles foram procurar o defeito, e acharam uma mariposa, presa entre os contatos de um relé.",
+   "start": 16.37,
+   "dur": 4.76,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/04_s5.wav"
+  },
+  {
+   "id": "s6",
+   "txt": "Tiraram a mariposa, colaram no caderno com fita, e escreveram: primeiro caso real de bug encontrado.",
+   "start": 21.41,
+   "dur": 6.39,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/05_s6.wav"
+  },
+  {
+   "id": "s7",
+   "txt": "Real, porque bug já era gíria de engenheiro pra defeito. O Thomas Edison usava essa palavra em cartas de mil oitocentos e setenta e oito.",
+   "start": 28.08,
+   "dur": 6.9,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/06_s7.wav"
+  },
+  {
+   "id": "s8",
+   "txt": "Só que dessa vez, o bug era um bicho mesmo.",
+   "start": 35.56,
+   "dur": 2.82,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/07_s8.wav"
+  },
+  {
+   "id": "s9",
+   "txt": "E esse caderno, com a mariposa, está hoje num museu, o Smithsonian, nos Estados Unidos.",
+   "start": 38.66,
+   "dur": 4.52,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/08_s9.wav"
+  },
+  {
+   "id": "s10",
+   "txt": "Então, se o seu código deu bug, confere se não tem uma mariposa aí.",
+   "start": 43.81,
+   "dur": 3.54,
+   "wav": "/home/user/md-fazenda/canal/video5/short/voz/09_s10.wav"
+  }
+ ],
+ "total": 49.73,
+ "voz": "gravada"
+}

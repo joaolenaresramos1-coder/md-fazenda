@@ -350,12 +350,15 @@ const Palito = (() => {
     const bs = hz ? 1.3 : 1.75, m1 = boneco(c, { ...b1, s: bs, t, chao: b1.y + 268 * bs / 1.75, seed: 3, luz: [L.x, L.y], resp: true, oculos: true });
     const m2 = boneco(c, { ...b2, s: bs, t, chao: b2.y + 268 * bs / 1.75, seed: 5, luz: [L.x, L.y], resp: true, cabelo: true });
     if (o.mariposaLab !== false) { const mt = o.mariposaLab ?? {}; const ang = t * 1.4; mariposa(c, (mt.x ?? 1010) + Math.cos(ang) * 70, (mt.y ?? 520) + Math.sin(ang * 1.7) * 40, mt.s ?? 1.1, t, { ang: Math.cos(ang) * 0.4 }); }
+    if (o.problema) { const pk = 0.5 + 0.5 * Math.sin(t * 9); const rx = 1000, ry = 700;
+      c.fillStyle = `rgba(230,40,30,${0.6 + 0.4 * pk})`; c.beginPath(); c.arc(rx, ry, 18, 0, TAU); c.fill(); LUZES.push([rx, ry, 120 * (0.6 + 0.4 * pk), 1]);
+      const q = (hx, hy, sc, sd) => { c.save(); c.translate(hx, hy); c.scale(sc, sc); c.font = '900 120px Sans'; c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = INK; c.strokeText('?', 0, 0); c.fillStyle = cor(LARANJA); c.fillText('?', 0, 0); c.restore(); };
+      q(m1.cabeca[0] + 20, m1.cabeca[1] - m1.R - 40 + Math.sin(t * 4) * 6, 0.8 + 0.1 * smooth(0, 0.3, o.u ?? 1), 1); }
     lampada(c, L.x, L.y, L.s, 0);
     // 6 primeiro plano: cabos e relés fora de foco
     c.save(); c.filter = 'blur(9px)'; for (let i = 0; i < 3; i++) traco(c, [[-40, 1700 + i * 40], [500, 1580 + i * 50], [900, 1900]], 26, 600 + i, '#2a2018'); traco(c, [[2040, 1620], [1600, 1720], [1300, 1920]], 30, 610, '#2a2018'); c.restore();
     // 7 luz
-    luz(c, 2000, 1900, L, t, { escuro: '52,38,30' });
-    brilhoLuzes(c);
+    if (!o.semLuz) { luz(c, 2000, 1900, L, t, { escuro: '52,38,30' }); brilhoLuzes(c); }
     c.restore();
     return { m1, m2 };
   }
@@ -410,7 +413,7 @@ const Palito = (() => {
     c.fillStyle = INK; c.beginPath(); c.arc(hx, hy, 24 * k, 0, TAU); c.fill();
     const L = { x: o.lampX ?? W * 0.6, y: -H * 0.12, s: 2 * k, alcance: Math.max(W, H) * 0.62 };
     luz(c, W, H, L, t, { escuro: '60,42,30' }); brilhoLuzes(c);
-    if (o.lupa) { const lx = mx, ly = my, lr = 330 * k; c.save(); c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip(); c.globalCompositeOperation = 'screen'; c.fillStyle = 'rgba(255,240,210,.1)'; c.fill(); c.restore();
+    if (o.lupa) { const lx = o.lupaX ?? mx, ly = o.lupaY ?? my, lr = 330 * k; c.save(); c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip(); c.globalCompositeOperation = 'screen'; c.fillStyle = 'rgba(255,240,210,.1)'; c.fill(); c.restore();
       c.strokeStyle = '#1a1410'; c.lineWidth = 20 * k; c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke(); c.strokeStyle = 'rgba(255,236,200,.5)'; c.lineWidth = 6 * k; c.beginPath(); c.arc(lx, ly, lr - 22 * k, 3.6, 4.5); c.stroke(); }
   }
   // o caderno visto de cima, na mesa, com a mão de palito e o lápis
@@ -435,7 +438,7 @@ const Palito = (() => {
     lampada(c, L.x, L.y, L.s, -100);
     const bx = o.bx ?? W * 0.68, by = o.by ?? H * 1.02;
     const pose = { ...POSES.ergue, aF: o.braco ?? [2.25, 0.5], aT: [0.12, 0.15] };
-    const m = boneco(c, { pose, x: bx, y: by, s: 4.3 * k, f: -1, t, seed: 7, olhos: 'surpreso', boca: 'o', olhar: -0.6, luz: [L.x, L.y], luzK: 1.2, cabelo: true, tilt: 0.12 });
+    const m = boneco(c, { pose, x: bx, y: by, s: 4.3 * k, f: -1, t, seed: 7, olhos: o.olhos ?? 'surpreso', boca: o.boca ?? 'o', olhar: -0.6, luz: [L.x, L.y], luzK: 1.2, cabelo: true, tilt: 0.12 });
     // pinça na mão, apontando para a luz; a mariposa na ponta
     const ang = Math.atan2(L.y + H * 0.35 - m.mF[1], L.x - m.mF[0]), len = 300 * k, ex = m.mF[0] + Math.cos(ang) * len, ey = m.mF[1] + Math.sin(ang) * len;
     c.save(); c.translate(m.mF[0], m.mF[1]); c.rotate(ang); const gp = c.createLinearGradient(0, -20 * k, 0, 20 * k); gp.addColorStop(0, '#f1eee4'); gp.addColorStop(1, '#8c8a82');
@@ -448,15 +451,102 @@ const Palito = (() => {
     // primeiro plano: relé fora de foco no canto
     c.save(); c.filter = `blur(${16 * k}px)`; rele(c, -60 * k, H * 0.62, 330 * k, 420 * k, t, 2000, k * 1.4, 0.3); c.restore();
   }
+  // a carta de 1878: papel velho, rabiscos, a palavra "bug" circulada
+  function carta(c, W, H, t, o) {
+    c.drawImage(papel(W, H, [96, 64, 40], 12), 0, 0);
+    c.save(); c.globalAlpha = 0.25; for (let i = 0; i < 40; i++) { const y = (i / 40) * H; traco(c, [[0, y], [W * 0.5, y + Math.sin(i * 1.3) * 12], [W, y + 4]], 2, 1700 + i, 'rgba(40,24,10,.5)'); } c.restore();
+    const vert = H > W, cw = vert ? W * 0.84 : H * 0.8, ch = cw * 1.25, x = (W - cw) / 2, y = vert ? H * 0.2 : (H - ch) / 2 + ch * 0.18;
+    c.save(); c.translate(x + cw / 2, y + ch / 2); c.rotate(0.035); c.translate(-cw / 2, -ch / 2);
+    c.save(); c.filter = 'blur(18px)'; c.fillStyle = 'rgba(20,10,4,.5)'; c.fillRect(16, 24, cw, ch); c.restore();
+    c.drawImage(papel(Math.round(cw), Math.round(ch), [232, 214, 176], 13), 0, 0);
+    const g = c.createRadialGradient(cw / 2, ch / 2, cw * 0.3, cw / 2, ch / 2, cw * 0.9); g.addColorStop(0, 'rgba(120,80,30,0)'); g.addColorStop(1, 'rgba(120,80,30,.35)'); c.fillStyle = g; c.fillRect(0, 0, cw, ch);
+    retangulo(c, 0, 0, cw, ch, 3, 1750, 'rgba(60,40,20,.7)');
+    const r = rng(17), lh = ch * 0.055, tinta = 'rgba(52,34,22,.85)';
+    c.fillStyle = tinta; c.font = `700 ${Math.round(lh * 1.0)}px Mao`; c.textAlign = 'right'; c.fillText('1878', cw * 0.9, ch * 0.1);
+    let alvo = null;
+    for (let i = 0; i < 12; i++) { const yy = ch * 0.2 + i * lh * 1.15, larg = cw * (i === 11 ? 0.4 : 0.62 + r() * 0.16), x0 = cw * 0.1;
+      if (i === 5) { const pts = []; for (let xx = 0; xx < cw * 0.28; xx += 9) pts.push([x0 + xx, yy - r() * 6 - Math.sin(xx * 0.37) * 3]); traco(c, pts, 2, 1760 + i, tinta);
+        c.fillStyle = tinta; c.font = `700 ${Math.round(lh * 1.35)}px Mao`; c.textAlign = 'left'; const bx = x0 + cw * 0.31; c.fillText('bug', bx, yy + lh * 0.1);
+        const bw = c.measureText('bug').width; alvo = [bx + bw / 2, yy - lh * 0.3, bw * 0.85, lh * 0.95];
+        const pts2 = []; for (let xx = bx + bw + 16; xx < x0 + larg; xx += 9) pts2.push([xx, yy - r() * 6 - Math.sin(xx * 0.37) * 3]); traco(c, pts2, 2, 1790 + i, tinta); continue; }
+      const pts = []; for (let xx = 0; xx < larg; xx += 9) pts.push([x0 + xx, yy - r() * 6 - Math.sin(xx * 0.37) * 3]); traco(c, pts, 2, 1760 + i, tinta); }
+    if (alvo) { const k = clamp(o.circulo ?? 1, 0, 1), pts = []; for (let i = 0; i <= 40 * k; i++) { const a = -2.2 + i / 40 * TAU * 1.08; pts.push([alvo[0] + Math.cos(a) * alvo[2], alvo[1] + Math.sin(a) * alvo[3]]); }
+      if (pts.length > 1) traco(c, pts, 6, 1800, 'rgba(200,40,30,.9)'); }
+    c.restore();
+    // pena na mão de palito
+    const px = W * (vert ? 0.8 : 0.72) + Math.sin(t * 7) * 5, py = H * (vert ? 0.7 : 0.75);
+    c.save(); c.translate(px, py); c.rotate(-0.9); c.fillStyle = '#efe6d2'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(120, -40, 300, -10); c.quadraticCurveTo(130, 30, 0, 0); c.fill(); traco(c, [[0, 0], [300, -10]], 3, 1810); c.restore();
+    traco(c, [[px + 120, py - 140], [W + 60, py - 380]], 22, 1811);
+    const L = { x: W * 0.3, y: -H * 0.15, s: 2, alcance: Math.max(W, H) * 0.75 }; luz(c, W, H, L, t, { escuro: '50,32,18' });
+  }
+  // o museu: o caderno numa vitrine, um visitante de palito
+  function museu(c, W, H, t, o) {
+    const k = Math.min(W, H) / 1080;
+    c.drawImage(papel(W, H, [70, 58, 50], 14), 0, 0);
+    const chao = H * 0.72; c.fillStyle = 'rgba(30,22,16,.6)'; c.fillRect(0, chao, W, H - chao); linha(c, [0, chao], [W, chao], 3 * k, 1900, 'rgba(240,220,190,.2)');
+    // pedestal e vitrine
+    const vx = W * 0.5, vw = Math.min(W * 0.62, 640 * k), vh = vw * 0.55, py = chao - 40 * k, ph = 260 * k;
+    c.fillStyle = '#2a211b'; c.fillRect(vx - vw * 0.55, py - ph * 0.1, vw * 1.1, ph); retangulo(c, vx - vw * 0.55, py - ph * 0.1, vw * 1.1, ph, 3 * k, 1901, 'rgba(240,220,190,.4)');
+    const gy = py - ph * 0.1 - vh;
+    { const cw = vw * 0.84, ch = cw * 1.28; c.save(); c.beginPath(); c.rect(vx - vw / 2, gy - 10 * k, vw, vh + 10 * k); c.clip();
+      caderno(c, vx - cw / 2, gy + vh * 0.55 - 0.56 * ch, cw, ch, t, { linhas: 5, rot: -0.02 }); c.restore(); }   // o caderno aberto na página da mariposa
+    c.fillStyle = '#2a211b'; c.fillRect(vx - vw * 0.6, gy + vh, vw * 1.2, H); // o pedestal esconde o resto
+    c.fillRect(vx - vw * 0.55, py - ph * 0.1, vw * 1.1, ph);
+    c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = 'rgba(180,210,230,.07)'; c.fillRect(vx - vw / 2, gy - 10 * k, vw, vh + 10 * k); c.restore();
+    retangulo(c, vx - vw / 2, gy - 10 * k, vw, vh + 10 * k, 3 * k, 1902, 'rgba(230,240,250,.55)');
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(vx - vw * 0.4, gy + vh * 0.9); c.lineTo(vx - vw * 0.1, gy + 10 * k); c.stroke(); c.lineWidth = 2 * k; c.beginPath(); c.moveTo(vx - vw * 0.3, gy + vh * 0.95); c.lineTo(vx, gy + 30 * k); c.stroke();
+    // placa
+    c.fillStyle = '#d8c9a8'; const pw = vw * 0.7; c.fillRect(vx - pw / 2, py + ph * 0.15, pw, 70 * k); c.fillStyle = '#2a211b'; c.font = `600 ${Math.round(24 * k)}px Sans`; c.textAlign = 'center';
+    c.fillText('Log Book With Computer Bug', vx, py + ph * 0.15 + 32 * k); c.font = `600 ${Math.round(17 * k)}px Mono`; c.fillText('HARVARD · 1947', vx, py + ph * 0.15 + 58 * k);
+    // visitante
+    const L = { x: vx, y: -H * 0.05, s: 2 * k, alcance: H * 0.85 };
+    boneco(c, { pose: POSES.maos_cin, x: W * (W > H ? 0.22 : 0.14), y: chao + 40 * k - 110 * 1.9 * k * 1.22, s: 1.9 * k, f: 1, t, seed: 9, olhos: 'normal', boca: 'sorriso', chao: chao + 40 * k, luz: [L.x, L.y], resp: true, oculos: true });
+    // cordão de isolamento (primeiro plano, desfocado)
+    c.save(); c.filter = `blur(${8 * k}px)`; c.fillStyle = '#b08a3a'; for (const x of [W * 0.06, W * 0.94]) c.fillRect(x - 10 * k, H * 0.78, 20 * k, H * 0.3);
+    c.strokeStyle = '#7a1e1a'; c.lineWidth = 16 * k; c.beginPath(); c.moveTo(W * 0.06, H * 0.8); c.quadraticCurveTo(W * 0.5, H * 0.9, W * 0.94, H * 0.8); c.stroke(); c.restore();
+    luz(c, W, H, L, t, { escuro: '30,22,18' });
+  }
+  // hoje: o boneco no notebook com erro, e a mariposa pousando na tela
+  function final(c, W, H, t, o) {
+    const k = Math.min(W, H) / 1080, u = o.u ?? 1;
+    c.drawImage(papel(W, H, [58, 62, 74], 15), 0, 0);
+    const mesa = H * 0.66; c.fillStyle = '#3a2a1e'; c.fillRect(0, mesa, W, H - mesa); linha(c, [0, mesa], [W, mesa], 4 * k, 2000);
+    // notebook
+    const nx = W * (W > H ? 0.56 : 0.62), nw = Math.min(W * 0.6, 760 * k), nh = nw * 0.62, ny = mesa - nh - 10 * k;
+    c.fillStyle = '#20242c'; c.fillRect(nx - nw / 2, ny, nw, nh); retangulo(c, nx - nw / 2, ny, nw, nh, 4 * k, 2001);
+    const sx = nx - nw / 2 + 18 * k, sy = ny + 18 * k, sw = nw - 36 * k, sh = nh - 36 * k;
+    c.fillStyle = '#0f1420'; c.fillRect(sx, sy, sw, sh);
+    c.font = `500 ${Math.round(19 * k)}px Mono`; c.textAlign = 'left';
+    const cod = ['function calcula(x) {', '  let total = 0;', '  for (const v of x)', '    total += v.preco;', '  return total;', '}'];
+    cod.forEach((ln, i) => { c.fillStyle = i === 3 ? '#ffb4a8' : '#9fb4d0'; c.fillText(ln, sx + 18 * k, sy + 36 * k + i * 28 * k); });
+    const pk = 0.6 + 0.4 * Math.sin(t * 6); c.fillStyle = `rgba(210,50,40,${0.85 * pk + 0.15})`; c.fillRect(sx, sy + sh - 64 * k, sw, 64 * k);
+    c.fillStyle = '#fff'; c.font = `600 ${Math.round(22 * k)}px Mono`; c.fillText('✕ Erro na linha 4', sx + 22 * k, sy + sh - 22 * k);
+    c.fillStyle = '#2a2f3a'; c.beginPath(); c.moveTo(nx - nw * 0.6, mesa); c.lineTo(nx + nw * 0.6, mesa); c.lineTo(nx + nw * 0.52, mesa - 14 * k); c.lineTo(nx - nw * 0.52, mesa - 14 * k); c.fill();
+    // caneca
+    c.fillStyle = '#c94f2a'; c.fillRect(nx + nw * 0.56, mesa - 90 * k, 70 * k, 90 * k); retangulo(c, nx + nw * 0.56, mesa - 90 * k, 70 * k, 90 * k, 4 * k, 2003);
+    // o boneco, inclinado pra tela
+    const se = u > 0.72;
+    boneco(c, { pose: se ? POSES.susto : { ...POSES.coca, lean: 0.18 }, x: Math.max(W * 0.15, nx - nw * 0.78), y: mesa + 40 * k, s: 1.9 * k, f: 1, t, seed: 4, olhos: se ? 'surpreso' : 'normal', boca: se ? 'o' : 'reta', cabelo: true, luz: [sx + sw / 2, sy + sh / 2], luzK: 1.1 });
+    // a mariposa chega voando e pousa na tela
+    const pouso = [sx + sw * 0.62, sy + sh * 0.42], ch = smooth(0.25, 0.7, u);
+    const mx = mix(W * 1.1, pouso[0], ch) + (1 - ch) * Math.sin(t * 5) * 40 * k, my = mix(H * 0.1, pouso[1], ch) + (1 - ch) * Math.cos(t * 4) * 40 * k;
+    mariposa(c, mx, my, 0.9 * k, t, ch > 0.99 ? { aberta: 0.75 + 0.25 * Math.sin(t * 2), ang: 0.1, sombra: true } : { ang: -0.5 });
+    // a luz da tela (fria) é a única luz
+    c.save(); c.globalCompositeOperation = 'multiply'; const g = c.createRadialGradient(nx, ny + nh / 2, nw * 0.2, nx, ny + nh / 2, Math.max(W, H) * 0.75);
+    g.addColorStop(0, 'rgb(255,255,255)'); g.addColorStop(1, 'rgb(40,40,56)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+    c.save(); c.globalCompositeOperation = 'screen'; const g2 = c.createRadialGradient(nx, ny + nh / 2, 0, nx, ny + nh / 2, nw * 0.9); g2.addColorStop(0, 'rgba(120,160,230,.28)'); g2.addColorStop(1, 'rgba(120,160,230,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+    const g3 = c.createRadialGradient(sx, sy + sh, 0, sx, sy + sh, nw * 0.6); g3.addColorStop(0, `rgba(230,70,50,${0.25 * pk})`); g3.addColorStop(1, 'rgba(230,70,50,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H); c.restore();
+  }
   function draw(cv, o = {}) {
     const c = cv.getContext('2d'), W = cv.width, H = cv.height, t = o.t ?? 0;
     BT = Math.floor(t * 8); LUZES.length = 0; INFO.reles = INFO.luzes = INFO.tracos = 0;
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none';
     const cena = o.cena ?? 'lab';
-    if (cena === 'lab') lab(c, W, H, t, o); else if (cena === 'painel') painel(c, W, H, t, o); else if (cena === 'caderno') mesaCaderno(c, W, H, t, o); else if (cena === 'retrato') retrato(c, W, H, t, o);
+    if (cena === 'lab') lab(c, W, H, t, o); else if (cena === 'painel') painel(c, W, H, t, o); else if (cena === 'caderno') mesaCaderno(c, W, H, t, o); else if (cena === 'retrato') retrato(c, W, H, t, o); else if (cena === 'carta') carta(c, W, H, t, o); else if (cena === 'museu') museu(c, W, H, t, o); else if (cena === 'final') final(c, W, H, t, o);
     if (o.pos !== false) posProc(cv, c, W, H, t, o);
     if (o.legenda) legenda(c, W, H, o.legenda, o.legK ?? 1, { destaque: o.destaque, y: o.legY, fs: o.legFs });
   }
-  return { draw, info: () => ({ ...INFO }), POSES, misturaPose, boneco, mariposa, caderno, legenda, papel, traco };
+  const tempo = t => { BT = Math.floor(t * 8); };   // para desenhar um boneco solto com a fervura no tempo certo
+  return { draw, tempo, info: () => ({ ...INFO }), POSES, misturaPose, boneco, mariposa, caderno, legenda, papel, traco };
 })();
 if (typeof module !== 'undefined') module.exports = Palito;

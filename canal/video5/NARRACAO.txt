@@ -1,0 +1,93 @@
+Esse Short foi feito do zero pelo Claude Code. O bonequinho, a mariposa, a luz, e cada legenda.
+
+Nada de desenho, nada de vídeo gerado por IA, nada de banco de imagens. A imagem é toda código.
+
+Nesse vídeo eu te mostro o caminho inteiro: o que eu pedi, o que ele fez, e o que deu errado. E no fim, o Short passa inteiro.
+
+Esse vídeo deu trabalho. Se você curtir, deixa o like e se inscreve. Isso ajuda o canal a continuar.
+
+Parte um. O pedido.
+
+Tudo começou com essa mensagem.
+
+Eu pedi um vídeo que ensinasse a fazer Short com bonequinho de palito.
+
+O Claude não saiu fazendo. Primeiro, ele me fez duas perguntas: qual formato, e qual tema.
+
+Eu respondi que ele tinha que mostrar o processo, que dessa vez não teria skill grátis, e que o tema era programação.
+
+Aí ele escolheu a história: o primeiro bug de computador, que era um inseto de verdade.
+
+O motivo: dá pra desenhar com bonequinho, tem uma máquina, uma mariposa e um caderno, e tem uma virada no final.
+
+Parte dois. Os fatos.
+
+Short é curto, mas tem que ser verdade. Então, antes de desenhar, o Claude pesquisou.
+
+Mil novecentos e quarenta e sete, em Harvard. A equipe do computador Mark Dois achou uma mariposa presa num relé, e colou no caderno de registro.
+
+Quem guarda esse caderno é o museu Smithsonian. E o Museu de História do Computador dá a data: nove de setembro.
+
+Uma das buscas trouxe um detalhe a mais: o número do relé e do painel. Mas esse detalhe vinha de um site fraco. Então ficou de fora.
+
+E tem uma pegadinha. Muita gente conta que foi a Grace Hopper quem achou a mariposa. O Smithsonian diz que o caderno provavelmente não era dela.
+
+Ela ajudou a deixar a história famosa. Mas o Short não diz que foi ela.
+
+E a palavra bug já existia. O Thomas Edison usava em cartas de mil oitocentos e setenta e oito. Isso virou a virada do final.
+
+Parte três. O bonequinho.
+
+O bonequinho de palito é um esqueleto: um quadril, um pescoço, e quatro membros, cada um com duas partes.
+
+Cada pose é só uma lista de ângulos. Ombro e cotovelo, quadril e joelho. Apontar, coçar a cabeça, levar um susto.
+
+Pra passar de uma pose pra outra, o código mistura os ângulos aos poucos.
+
+O traço não é uma linha perfeita. Ele treme de leve, e muda oito vezes por segundo, como um desenho feito à mão.
+
+Os olhos piscam sozinhos, cada boneco no seu tempo. E o tronco balança um pouquinho, como se o boneco respirasse.
+
+A boca e os olhos fazem a emoção: reta, triste, susto, sorriso.
+
+Parte quatro. O cenário e os erros.
+
+A regra do canal pede uma cena rica, porque ela vai na capa. Então o laboratório ganhou camadas.
+
+A parede, os armários do fundo na névoa, o Mark Dois cheio de relés, o chão, os bonecos, e cabos fora de foco na frente.
+
+Cada relé tem um contato que abre e fecha. E algumas luzes piscam, cada uma no seu ritmo.
+
+A única luz forte é a lâmpada. O que está longe dela escurece. E na borda dos bonecos aparece um fio de luz.
+
+A primeira versão errou bastante.
+
+A sala ficou clara e chapada. As luzes dos relés viraram manchas enormes. E aquele fio de luz pintou os braços dos bonecos de laranja.
+
+No caderno, a mariposa ficou bem em cima da frase.
+
+O conserto: sala mais escura, menos luzes e menores, e o fio de luz mais fino, só na borda.
+
+Depois teve mais. Na versão deitada, os bonecos ficaram cortados no ombro. E no quadro de abertura do Short, o fio de luz passou por cima da cabeça do boneco.
+
+Eu não vi nada disso. O Claude renderizou, olhou cada quadro, e corrigiu antes de me mandar as opções.
+
+Parte cinco. Montando o Short.
+
+Primeiro, a voz. O roteiro do Short tem dez frases curtas, cento e quarenta palavras.
+
+A voz é do Rami, do Gemini, num pedido só. Deu quarenta e oito segundos.
+
+Depois, um programa transcreve o áudio e acha o tempo de cada palavra. É isso que sincroniza a legenda.
+
+A legenda aparece em pedaços de até três palavras. A palavra que está sendo dita cresce, e as importantes ficam laranja.
+
+Teve erro aqui também: as palavras da legenda grudaram umas nas outras. O conserto foi um espaço fixo entre elas.
+
+Cada frase ganhou o seu plano, com a câmera andando devagar e cortes secos, pra manter o ritmo.
+
+E o som: música, cliques de relé, um alarme no problema, a fita sendo puxada, e as asas da mariposa no final. Tudo feito em código.
+
+Então é isso. Agora, o Short inteiro.
+
+Se você curtiu, se inscreve pra ver a próxima cena. E me conta nos comentários: qual cena você quer ver feita só com código?

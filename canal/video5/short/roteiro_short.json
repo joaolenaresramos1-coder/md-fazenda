@@ -1,0 +1,55 @@
+[
+ {
+  "id": "s1",
+  "txt": "O primeiro bug de computador era um inseto de verdade.",
+  "leg": "O primeiro BUG de computador era um INSETO de verdade."
+ },
+ {
+  "id": "s2",
+  "txt": "Mil novecentos e quarenta e sete. Universidade Harvard.",
+  "leg": "1947. Universidade Harvard."
+ },
+ {
+  "id": "s3",
+  "txt": "A equipe cuidava do Mark Dois, um computador enorme, cheio de relés: pecinhas que abrem e fecham com um clique.",
+  "leg": "A equipe cuidava do MARK II, um computador enorme, cheio de RELÉS: pecinhas que abrem e fecham com um CLIQUE."
+ },
+ {
+  "id": "s4",
+  "txt": "Um dia, a máquina deu problema.",
+  "leg": "Um dia, a máquina deu PROBLEMA."
+ },
+ {
+  "id": "s5",
+  "txt": "Eles foram procurar o defeito, e acharam uma mariposa, presa entre os contatos de um relé.",
+  "leg": "Eles foram procurar o defeito, e acharam uma MARIPOSA, presa entre os contatos de um relé."
+ },
+ {
+  "id": "s6",
+  "txt": "Tiraram a mariposa, colaram no caderno com fita, e escreveram: primeiro caso real de bug encontrado.",
+  "leg": "Tiraram a mariposa, colaram no CADERNO com fita, e escreveram: primeiro caso REAL de bug encontrado."
+ },
+ {
+  "id": "s7",
+  "txt": "Real, porque bug já era gíria de engenheiro pra defeito. O Thomas Edison usava essa palavra em cartas de mil oitocentos e setenta e oito.",
+  "leg": "REAL, porque BUG já era gíria de engenheiro pra DEFEITO. O Thomas EDISON usava essa palavra em cartas de 1878."
+ },
+ {
+  "id": "s8",
+  "txt": "Só que dessa vez, o bug era um bicho mesmo.",
+  "leg": "Só que dessa vez, o bug era um BICHO mesmo.",
+  "gap": 0.3
+ },
+ {
+  "id": "s9",
+  "txt": "E esse caderno, com a mariposa, está hoje num museu, o Smithsonian, nos Estados Unidos.",
+  "leg": "E esse caderno, com a mariposa, está hoje num MUSEU, o SMITHSONIAN, nos Estados Unidos."
+ },
+ {
+  "id": "s10",
+  "txt": "Então, se o seu código deu bug, confere se não tem uma mariposa aí.",
+  "leg": "Então, se o seu código deu BUG, confere se não tem uma MARIPOSA aí.",
+  "gap": 0.35,
+  "post": 1.6
+ }
+]

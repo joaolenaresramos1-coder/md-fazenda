@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Short: o primeiro bug</title>
+<style>
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: 'Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'Mao'; src: url(fonts/caveat-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'Mao'; src: url(fonts/caveat-latin-700-normal.woff2); font-weight: 700; }
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="palito.js"></script><script src="legendas.js"></script><script src="short.js"></script>
+<script>
+const cv = document.getElementById('c');
+const fontes = Promise.all(['900 20px Sans', '600 20px Sans', '500 20px Mono', '600 20px Mono', '600 20px Mao', '700 20px Mao'].map(f => document.fonts.load(f)));
+window.quadro = async (t) => { await fontes; Short.draw(cv, t); };
+</script></body></html>
