@@ -14,7 +14,7 @@ Eu pedi um vídeo que ensinasse a fazer Short com bonequinho de palito.
 
 O Claude não saiu fazendo. Primeiro, ele me fez duas perguntas: qual formato, e qual tema.
 
-Eu respondi que ele tinha que mostrar o processo, que dessa vez não teria skill grátis, e que o tema era programação.
+Eu respondi: o vídeo explicando e o Short pronto, mostrando o processo inteiro. E o tema, programação.
 
 Aí ele escolheu a história: o primeiro bug de computador, que era um inseto de verdade.
 

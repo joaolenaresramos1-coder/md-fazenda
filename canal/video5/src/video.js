@@ -141,9 +141,9 @@ shot('a1', 'a5', (s) => {
   const m1 = msg(ch, 'eu', 'Quero um vídeo que ensine a criar Shorts com um bonequinho de palito, mostrando o passo a passo de como um Short nesse estilo é feito.');
   const q1 = perg(ch, 'O que eu entrego?', ['Vídeo explicando + o Short pronto', 'Só o vídeo explicando', 'Só o Short']);
   const q2 = perg(ch, 'Qual o tema do Short de exemplo?', ['História em 60 segundos', 'Curiosidade / "E se..."', 'Historinha engraçada', 'Programação / IA']);
-  const m2 = msg(ch, 'eu', '<b>Formato:</b> o vídeo explicando e o Short pronto. Mostre o processo inteiro, do pedido até o Short final, com os prompts.<br><b>Tema:</b> programação. Escolha uma história boa para a demonstração.<br>Dessa vez, sem skill grátis.');
+  const m2 = msg(ch, 'eu', '<b>Formato:</b> o vídeo explicando e o Short pronto. Mostre o processo inteiro, do pedido até o Short final, com os prompts.<br><b>Tema:</b> programação. Escolha uma história boa para a demonstração.');
   const n1 = nota(s, 900, 200, '2 perguntas antes de fazer', 'formato e tema');
-  const n2 = nota(s, 900, 400, 'sem skill grátis', 'dessa vez', -2);
+  const n2 = nota(s, 900, 400, 'o processo inteiro', 'do pedido ao Short final', -2);
   return t => {
     cab(t, L('a1') - .2);
     entra(m1, ap(t, L('a1') + .3, .4));
