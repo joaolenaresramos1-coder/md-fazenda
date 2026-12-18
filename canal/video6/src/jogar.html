@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>Lume</title>
+<meta name="claude:search" content="Lume, um jogo de plataforma 2D feito só com código: uma raposinha com uma lanterna corre por uma floresta à noite, pega 18 vagalumes, desvia de sombras, mariposas e espinhos e ganha pulo duplo, investida e clarão até reacender a Árvore-Mãe. Joga com teclado ou com botões de toque no celular. Cenário pintado em camadas com lua, névoa e paralaxe.">
+<style>
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: 'Sans'; src: url(fonts/dm-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: 'News'; src: url(fonts/newsreader-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+:root { --ambar: #e9a23b; --creme: #f2ede3; }
+html, body { margin: 0; height: 100%; background: #05080d; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; font-family: 'Sans', system-ui, sans-serif; color: var(--creme); }
+#palco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+canvas { display: block; }
+.camada { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(4,8,14,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 5; padding: 16px; box-sizing: border-box; }
+.camada[hidden] { display: none; }
+.cartao { max-width: 560px; text-align: center; }
+.cartao h1 { font: 600 clamp(56px, 12vw, 108px)/1 'News', serif; letter-spacing: .06em; margin: 0 0 12px; color: #ffe7b8; text-shadow: 0 0 40px rgba(233,162,59,.45); }
+.cartao h2 { font: 600 clamp(28px, 5vw, 44px)/1.1 'News', serif; margin: 0 0 14px; color: #ffe7b8; }
+.cartao p { font: 500 italic clamp(16px, 2.6vw, 21px)/1.4 'News', serif; margin: 0 0 18px; opacity: .92; }
+.teclas { display: grid; grid-template-columns: auto auto; gap: 6px 14px; justify-content: center; text-align: left; font: 600 14px 'Sans'; margin: 0 auto 22px; opacity: .9; }
+.teclas b { font-weight: 900; color: var(--ambar); text-align: right; }
+.so-toque { display: none; } .toque .so-toque { display: block; } .toque .so-teclado { display: none; }
+.botao { font: 900 18px 'Sans'; color: #1a1206; background: var(--ambar); border: 0; border-radius: 999px; padding: 14px 34px; margin: 4px 6px; cursor: pointer; box-shadow: 0 8px 30px rgba(233,162,59,.35); }
+.botao.leve { background: rgba(255,255,255,.14); color: var(--creme); box-shadow: none; }
+.numeros { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin: 6px 0 22px; }
+.numeros div { font: 600 13px 'Sans'; opacity: .85; } .numeros b { display: block; font: 900 30px 'Sans'; color: #ffe7b8; }
+#topo { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 4; }
+#topo button { width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); background: rgba(10,16,24,.55); color: var(--creme); font: 900 17px 'Sans'; cursor: pointer; }
+#aviso { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); font: 900 clamp(16px, 2.6vw, 22px) 'Sans'; background: rgba(10,16,24,.78); border: 1px solid rgba(233,162,59,.6); color: #ffe7b8; padding: 10px 18px; border-radius: 14px; z-index: 4; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
+#aviso.ver { opacity: 1; }
+#aviso small { display: block; font: 600 13px 'Sans'; color: var(--creme); opacity: .85; margin-top: 3px; }
+/* controles de toque */
+#toque { position: fixed; inset: 0; z-index: 3; pointer-events: none; display: none; }
+.toque #toque { display: block; }
+#pad { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); width: 190px; height: 92px; pointer-events: auto; display: flex; gap: 10px; }
+#pad div, .acao { border-radius: 50%; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.28); color: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; font: 900 15px 'Sans'; }
+#pad div { width: 90px; height: 90px; font-size: 30px; }
+#pad div.on, .acao.on { background: rgba(233,162,59,.5); border-color: rgba(255,214,150,.9); }
+.acao { position: absolute; pointer-events: auto; }
+.acao.off { opacity: .22; }
+#bPulo { width: 96px; height: 96px; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+#bDash { width: 70px; height: 70px; right: calc(max(18px, env(safe-area-inset-right)) + 108px); bottom: max(22px, env(safe-area-inset-bottom)); font-size: 12px; }
+#bLuz { width: 70px; height: 70px; right: calc(max(18px, env(safe-area-inset-right)) + 14px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 108px); font-size: 12px; }
+#girar { display: none; }
+@media (orientation: portrait) { .toque #girar { display: block; position: fixed; left: 0; right: 0; top: max(12px, env(safe-area-inset-top)); text-align: center; font: 600 14px 'Sans'; opacity: .8; z-index: 2; } }
+</style></head>
+<body>
+<div id="palco"><canvas id="c" width="1280" height="720"></canvas></div>
+<div id="girar">Gire o celular para jogar deitado</div>
+
+<div id="topo"><button id="bPausa" aria-label="Pausar">II</button><button id="bTela" aria-label="Tela cheia">⛶</button></div>
+<div id="aviso"></div>
+
+<div id="toque">
+  <div id="pad"><div data-k="esq">◀</div><div data-k="dir">▶</div></div>
+  <div class="acao off" id="bLuz" data-k="luz">clarão</div>
+  <div class="acao off" id="bDash" data-k="dash">investida</div>
+  <div class="acao" id="bPulo" data-k="pulo">pulo</div>
+</div>
+
+<div class="camada" id="inicio"><div class="cartao">
+  <h1>LUME</h1>
+  <p>O Breu apagou a Árvore-Mãe e espalhou os vagalumes.<br>Junte a luz de volta e chegue até a árvore.</p>
+  <div class="teclas so-teclado"><b>← →</b><span>andar</span><b>espaço</b><span>pular (segure para ir mais alto)</span><b>X</b><span>investida</span><b>C</b><span>clarão</span><b>P</b><span>pausa</span></div>
+  <div class="teclas so-toque"><b>◀ ▶</b><span>andar</span><b>pulo</b><span>segure para ir mais alto</span><b>investida, clarão</b><span>aparecem quando você pega o poder</span></div>
+  <button class="botao" id="bJogar">Jogar</button>
+</div></div>
+
+<div class="camada" id="pausa" hidden><div class="cartao">
+  <h2>Pausado</h2>
+  <button class="botao" id="bContinua">Continuar</button><button class="botao leve" id="bRecomeca">Recomeçar</button>
+</div></div>
+
+<div class="camada" id="fim" hidden><div class="cartao">
+  <h2>A Árvore-Mãe acendeu</h2>
+  <div class="numeros" id="numeros"></div>
+  <button class="botao" id="bDeNovo">Jogar de novo</button>
+</div></div>
+
+<script src="jogo.js"></script>
+<script>
+// ---------------------------------------------------------------- tela
+const cv = document.getElementById('c'), $ = (id) => document.getElementById(id);
+let qual = 1, leve = false;                          // qualidade: escala da resolução; 'leve' tira textura e pós-processamento
+function ajusta() {
+  const W = innerWidth, H = innerHeight; let w = W, h = W * 9 / 16; if (h > H) { h = H; w = H * 16 / 9; }
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  const px = Math.max(480, Math.round(Math.min(1920, w * Math.min(devicePixelRatio || 1, 2) * qual)));
+  if (cv.width !== px) { cv.width = px; cv.height = Math.round(px * 9 / 16); }
+}
+addEventListener('resize', ajusta); ajusta();
+const toque = () => document.body.classList.add('toque');
+if (matchMedia('(pointer: coarse)').matches) toque();
+
+// ---------------------------------------------------------------- entrada
+const seg = { dir: false, esq: false, pulo: false, dash: false, luz: false }, ap = { pulo: false, dash: false, luz: false };
+function aperta(k, v) { if (v && !seg[k] && k in ap) ap[k] = true; seg[k] = v; document.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.classList.toggle('on', v)); }
+const MAPA = { ArrowRight: 'dir', KeyD: 'dir', ArrowLeft: 'esq', KeyA: 'esq', Space: 'pulo', ArrowUp: 'pulo', KeyW: 'pulo', KeyZ: 'pulo',
+  KeyX: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash', KeyC: 'luz', KeyE: 'luz' };
+addEventListener('keydown', (ev) => {
+  if (ev.code === 'KeyP' || ev.code === 'Escape') { if (estado === 'jogando') pausa(!pausado); ev.preventDefault(); return; }
+  if ((ev.code === 'Space' || ev.code === 'Enter') && estado !== 'jogando' && !ev.repeat) { ev.preventDefault(); comeca(); return; }
+  const k = MAPA[ev.code]; if (!k) return; ev.preventDefault(); if (!ev.repeat) aperta(k, true);
+});
+addEventListener('keyup', (ev) => { const k = MAPA[ev.code]; if (k) { ev.preventDefault(); aperta(k, false); } });
+addEventListener('blur', () => { Object.keys(seg).forEach(k => aperta(k, false)); if (estado === 'jogando') pausa(true); });
+// botões de ação: cada dedo é um ponteiro
+document.querySelectorAll('.acao').forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); toque(); b.setPointerCapture(e.pointerId); aperta(k, true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, () => aperta(k, false)));
+});
+// direcional: deslizar o dedo troca de lado sem soltar
+const pad = $('pad'); let padId = null;
+function lePad(e) { const r = pad.getBoundingClientRect(), d = e.clientX > r.left + r.width / 2; aperta('dir', d); aperta('esq', !d); }
+pad.addEventListener('pointerdown', (e) => { e.preventDefault(); toque(); padId = e.pointerId; pad.setPointerCapture(e.pointerId); lePad(e); });
+pad.addEventListener('pointermove', (e) => { if (e.pointerId === padId) lePad(e); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pad.addEventListener(n, (e) => { if (e.pointerId === padId) { padId = null; aperta('dir', false); aperta('esq', false); } }));
+addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---------------------------------------------------------------- jogo
+const DT = 1 / 120, NOMES = { pulo2: ['Pulo duplo', 'aperte pulo de novo no ar'], investida: ['Investida', 'X ou o botão investida: atravessa as sombras'], clarao: ['Clarão', 'C ou o botão clarão: desfaz tudo em volta'] };
+let estado = 'inicio', pausado = false, m = null, s = null, acum = 0, ult = null, camX = 0, tFim = null, tReal = 0, poderAnt = 0, danoAnt = null;
+function comeca() {
+  ['inicio', 'fim', 'pausa'].forEach(id => $(id).hidden = true);
+  m = Jogo.motor({ x: 200, y: 560 }); s = m.passo({}); camX = Jogo.camera(s.x); tFim = null; acum = 0; poderAnt = 0; danoAnt = null;
+  Object.keys(seg).forEach(k => aperta(k, false)); ap.pulo = ap.dash = ap.luz = false;
+  estado = 'jogando'; pausado = false; botoesPoder();
+}
+function pausa(v) { pausado = v; $('pausa').hidden = !v; if (!v) ult = null; }
+let avisoAte = 0;
+function avisa(html, dur = 2.8) { const a = $('aviso'); a.innerHTML = html; a.classList.add('ver'); avisoAte = performance.now() + dur * 1000; }
+function botoesPoder() { const p = s ? s.poderes : []; $('bDash').classList.toggle('off', !p.includes('investida')); $('bLuz').classList.toggle('off', !p.includes('clarao')); }
+function termina() {
+  estado = 'fim';
+  const n = [[`${s.pegos.length}/${Jogo.VAGALUMES.length}`, 'vagalumes'], [`${s.mortos.length}/${Jogo.INIMIGOS.length}`, 'inimigos desfeitos'],
+    [`${tFim.toFixed(1).replace('.', ',')} s`, 'tempo'], [s.danos, s.danos === 1 ? 'dano' : 'danos']];
+  $('numeros').innerHTML = n.map(([v, r]) => `<div><b>${v}</b>${r}</div>`).join('');
+  $('fim').hidden = false;
+}
+$('bJogar').onclick = comeca; $('bDeNovo').onclick = comeca; $('bRecomeca').onclick = comeca; $('bContinua').onclick = () => pausa(false);
+$('bPausa').onclick = () => { if (estado === 'jogando') pausa(!pausado); };
+$('bTela').onclick = async () => { const d = document.documentElement;
+  try { if (document.fullscreenElement) await document.exitFullscreen();
+    else { await (d.requestFullscreen || d.webkitRequestFullscreen).call(d); await screen.orientation?.lock?.('landscape').catch(() => {}); } }
+  catch (e) { avisa('Tela cheia não disponível aqui', 2); } };
+
+// ---------------------------------------------------------------- laço
+let somaMs = 0, nMs = 0;
+function quadro(agora) {
+  requestAnimationFrame(quadro);
+  const dtR = ult == null ? 0 : Math.min(0.1, (agora - ult) / 1000); ult = agora; tReal += dtR;
+  if (avisoAte && agora > avisoAte) { $('aviso').classList.remove('ver'); avisoAte = 0; }
+  if (estado === 'jogando' && !pausado) {
+    acum += dtR;
+    while (acum >= DT) {
+      const vivo = tFim === null;      // depois de chegar na árvore, a raposa para e a árvore acende
+      s = m.passo(vivo ? { dir: seg.dir, esq: seg.esq, pulo: seg.pulo, puloAp: ap.pulo, dashAp: ap.dash, luzAp: ap.luz } : {});
+      ap.pulo = ap.dash = ap.luz = false; acum -= DT;
+      if (s.chegou !== null && tFim === null) tFim = s.chegou;
+    }
+    if (s.poderes.length > poderAnt) { const p = s.poderes[s.poderes.length - 1]; poderAnt = s.poderes.length; botoesPoder();
+      avisa(`${NOMES[p][0]}!<small>${NOMES[p][1]}</small>`); }
+    if (tFim !== null && s.t - tFim > 3.6) termina();
+  }
+  // desenho
+  const t0 = performance.now();
+  if (s) {
+    camX += (Jogo.camera(s.x) - camX) * Math.min(1, dtR * 6);
+    Jogo.draw(cv, { t: s.t, camX, raposa: s, pegos: s.pegos, mortos: s.mortos, poderes: s.poderes, acesas: s.acesas, vidas: s.vidas,
+      arvore: tFim === null ? 0 : Math.min(1, (s.t - tFim) / 3), placar: true, ...(leve ? { textura: false, pos: false } : {}) });
+  } else {    // tela de início: a floresta passando devagar
+    Jogo.draw(cv, { t: tReal, camX: 200 + 260 * Math.sin(tReal * 0.05), arvore: 0, ...(leve ? { textura: false, pos: false } : {}) });
+  }
+  // qualidade adaptativa: se o desenho passa de ~20 ms, diminui a resolução (e por fim tira a textura)
+  somaMs += performance.now() - t0; nMs++;
+  if (nMs === 40) { const med = somaMs / nMs; somaMs = nMs = 0;
+    if (med > 20) { if (qual > 0.55) { qual *= 0.8; ajusta(); } else leve = true; } }
+}
+document.fonts.ready.then(() => requestAnimationFrame(quadro));
+</script>
+</body></html>

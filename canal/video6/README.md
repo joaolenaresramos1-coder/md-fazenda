@@ -8,6 +8,9 @@ Estado: pronto. Vídeo final `jogo-de-plataforma-claude-code.mp4` (6 min 17 s, 1
 
 Entregáveis: `jogo-de-plataforma-claude-code.mp4`, `NARRACAO.txt`, `TITULO.txt`, `DESCRICAO_YOUTUBE.txt` (gerada por `src/descricao.py`), capa do YouTube em `capas/youtube/` (A: "Claude fez este jogo", B: "Jogo 2D só com código"), `VERIFICACAO.md`, `ERROS.md`. Sem skill grátis (pedido do dono).
 
+## Jogar
+`lume-jogo.html` é o jogo para jogar de verdade, num arquivo só (abre em qualquer navegador, sem internet). Teclado: ← → andam, espaço pula (segure para ir mais alto), X investida, C clarão, P pausa. No celular aparecem botões de toque. A página se monta com `python3 src/monta_jogo.py` a partir de `src/jogar.html` e `src/jogo.js`. O jogo ao vivo usa o mesmo motor (`Jogo.motor()`) que a partida do vídeo; `simula()` agora chama esse motor e dá exatamente o mesmo resultado de antes.
+
 ## Arquivos
 - `src/jogo.js`: o jogo inteiro (cenário em 6 camadas, raposa, inimigos, poderes, física `simula()` a 120 passos por segundo, desenho `draw()`).
 - `src/partida.json`: a partida do vídeo (lista de teclas). `src/partida.js` é a mesma lista para o navegador.

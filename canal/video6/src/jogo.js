@@ -86,39 +86,40 @@ const Jogo = (() => {
   const aguaY = 612;
 
   // simula a raposa com uma lista de teclas no tempo: [[t0, t1, 'dir'|'esq'|'pulo'|'dash'|'luz'], ...]; passo fixo de 1/120 s
-  function simula(teclas, ate, ini = { x: 200, y: 560 }) {
-    const dt = 1 / 120, S = solidos(), n = Math.ceil((ate - (ini.t0 ?? 0)) / dt), out = new Array(n + 1);
+  // motor: a física passo a passo. Cada passo recebe o que está apertado agora (para jogar ao vivo)
+  // e devolve o estado. simula() usa o mesmo motor com uma lista de teclas.
+  function motor(ini = { x: 200, y: 560 }) {
+    const dt = 1 / 120, S = solidos();
     let x = ini.x, y = ini.y, vx = 0, vy = 0, noChao = true, coy = 0, buf = 0, pulando = false, fase = 0, f = 1, saltos = 0;
     let pegos = [], mortos = [], poderes = [...(ini.poderes ?? [])], acesas = [], vidas = 3, invul = 0, tonto = 0, quedas = 0, danos = 0;
     let dash = 0, dashDir = 1, dashCd = 0, dashUsado = false, dashT0 = null, claraoCd = 0, clarao = null, pulo2 = null, dano = null, chegou = null, ganhou = null;
     let ckp = [ini.x, ini.y], batidaGrande = null;
-    const segura = (t, k) => teclas.some(([a, b, kk]) => kk === k && t >= a && t < b);
-    // 'apertou' compara o número do passo, não o tempo em segundos: 14,30 / (1/120) não dá um número exato no computador
-    const t0 = ini.t0 ?? 0, apertou = (i, k) => teclas.some(([a, , kk]) => kk === k && Math.round((a - t0) / dt) === i);
+    const t0 = ini.t0 ?? 0; let i = 0;
     const tem = (p) => poderes.includes(p);
     const vivo = (k) => !mortos.some(([kk]) => kk === k);
     const volta = () => { x = ckp[0]; y = ckp[1]; vx = vy = 0; dash = 0; invul = FIS.invencivel; };
     const ferir = (t, deX) => { if (invul > 0 || dash > 0) return false; vidas--; danos++; dano = t; invul = FIS.invencivel; tonto = FIS.tonto;
       vx = (x >= deX ? 1 : -1) * 320; vy = -420; noChao = false; if (vidas <= 0) { vidas = 3; volta(); } return true; };
-    for (let i = 0; i <= n; i++) {
-      const t = t0 + i * dt;
+    // e: { dir, esq, pulo (segurando), puloAp, dashAp, luzAp (apertou neste passo) }
+    function passo(e) {
+      const t = t0 + i * dt; i++;
       const livre = tonto <= 0 && dash <= 0;
-      const dir = livre ? (segura(t, 'dir') ? 1 : 0) - (segura(t, 'esq') ? 1 : 0) : 0;
+      const dir = livre ? (e.dir ? 1 : 0) - (e.esq ? 1 : 0) : 0;
       if (dir) f = dir;
       // investida: pouco tempo, velocidade alta, sem gravidade; uma vez por pulo
-      if (apertou(i, 'dash') && tem('investida') && dashCd <= 0 && !dashUsado && tonto <= 0) { dash = FIS.dashT; dashDir = f; dashCd = FIS.dashEspera; dashT0 = t; if (!noChao) dashUsado = true; }
+      if (e.dashAp && tem('investida') && dashCd <= 0 && !dashUsado && tonto <= 0) { dash = FIS.dashT; dashDir = f; dashCd = FIS.dashEspera; dashT0 = t; if (!noChao) dashUsado = true; }
       // clarão: onda de luz que desfaz todo inimigo perto
-      if (apertou(i, 'luz') && tem('clarao') && claraoCd <= 0) { clarao = [t, x, y - 26]; claraoCd = FIS.claraoEspera;
-        INIMIGOS.forEach((e, k) => { if (!vivo(k)) return; const p = posInimigo(e, t); if (Math.hypot(p.x - x, p.y - (e.tipo === 'sombra' ? 20 : 0) - (y - 26)) < FIS.raioLuz) mortos = [...mortos, [k, t]]; }); }
+      if (e.luzAp && tem('clarao') && claraoCd <= 0) { clarao = [t, x, y - 26]; claraoCd = FIS.claraoEspera;
+        INIMIGOS.forEach((en, k) => { if (!vivo(k)) return; const p = posInimigo(en, t); if (Math.hypot(p.x - x, p.y - (en.tipo === 'sombra' ? 20 : 0) - (y - 26)) < FIS.raioLuz) mortos = [...mortos, [k, t]]; }); }
       if (dash > 0) { dash -= dt; vx = dashDir * FIS.dash; vy = 0; if (dash <= 0) vx = dashDir * FIS.corrida; }
       else {
         if (dir) vx += clamp(dir * FIS.corrida - vx, -FIS.acel * dt, FIS.acel * dt);      // acelera até a velocidade de corrida
         else vx = Math.sign(vx) * Math.max(0, Math.abs(vx) - FIS.atrito * dt * (tonto > 0 ? 0.3 : 1));
-        if (apertou(i, 'pulo') && tonto <= 0) buf = FIS.buffer; else buf = Math.max(0, buf - dt);
+        if (e.puloAp && tonto <= 0) buf = FIS.buffer; else buf = Math.max(0, buf - dt);
         coy = noChao ? FIS.coyote : Math.max(0, coy - dt);
         if (buf > 0 && coy > 0) { vy = -FIS.pulo; buf = 0; coy = 0; noChao = false; pulando = true; saltos = 1; }
         else if (buf > 0 && coy <= 0 && !noChao && tem('pulo2') && saltos < 2) { vy = -FIS.pulo2; buf = 0; pulando = true; saltos = 2; pulo2 = [t, x, y]; }
-        if (pulando && vy < 0 && !segura(t, 'pulo')) { vy *= FIS.corte; pulando = false; }
+        if (pulando && vy < 0 && !e.pulo) { vy *= FIS.corte; pulando = false; }
         vy = Math.min(FIS.quedaMax, vy + FIS.gravidade * dt);
       }
       // move em x e resolve colisão
@@ -133,12 +134,12 @@ const Jogo = (() => {
       if (noChao) { saltos = 0; dashUsado = false; }
       if (y > aguaY + 30) { quedas++; danos++; vidas--; dano = t; if (vidas <= 0) vidas = 3; volta(); }   // caiu na água: perde uma vida e volta pra última lanterna
       // inimigos: pisar em cima desfaz a sombra; encostar de lado machuca; a investida atravessa
-      INIMIGOS.forEach((e, k) => {
+      INIMIGOS.forEach((en, k) => {
         if (!vivo(k)) return;
-        const p = posInimigo(e, t), [l, tp, r, b] = caixaInimigo(e, p);
+        const p = posInimigo(en, t), [l, tp, r, b] = caixaInimigo(en, p);
         if (!(x + FIS.w / 2 > l && x - FIS.w / 2 < r && y > tp && y - FIS.h < b)) return;
         const deCima = vy > 0 && yAnt <= tp + 12;
-        if (e.grande) {                       // a sombra grande não cai com pulo nem investida: só com o clarão
+        if (en.grande) {                       // a sombra grande não cai com pulo nem investida: só com o clarão
           if (deCima) { vy = -FIS.quique; y = tp; pulando = false; saltos = 1; batidaGrande = t; }
           else if (dash > 0) { dash = 0; vx = -dashDir * 300; vy = -300; batidaGrande = t; }
           else ferir(t, p.x);
@@ -156,8 +157,17 @@ const Jogo = (() => {
       LANTERNAS.forEach(([lx, ly], k) => { if (!acesas.some(([kk]) => kk === k) && x > lx - 20 && Math.abs(y - ly) < 60) { acesas = [...acesas, [k, t]]; ckp = [lx, ly]; } });
       if (chegou === null && x > TOCA.x - 40) chegou = t;
       invul = Math.max(0, invul - dt); tonto = Math.max(0, tonto - dt); dashCd = Math.max(0, dashCd - dt); claraoCd = Math.max(0, claraoCd - dt);
-      out[i] = { t, x, y, vx, vy, noChao, fase, f, pegos, mortos, poderes, acesas, vidas, invul, tonto, dash, dashDir, dashT0, clarao, pulo2, dano, chegou, ganhou, quedas, danos, batidaGrande };
+      return { t, x, y, vx, vy, noChao, fase, f, pegos, mortos, poderes, acesas, vidas, invul, tonto, dash, dashDir, dashT0, clarao, pulo2, dano, chegou, ganhou, quedas, danos, batidaGrande };
     }
+    return { passo };
+  }
+  function simula(teclas, ate, ini = { x: 200, y: 560 }) {
+    const dt = 1 / 120, t0 = ini.t0 ?? 0, n = Math.ceil((ate - t0) / dt), out = new Array(n + 1), m = motor(ini);
+    const segura = (t, k) => teclas.some(([a, b, kk]) => kk === k && t >= a && t < b);
+    // 'apertou' compara o número do passo, não o tempo em segundos: 14,30 / (1/120) não dá um número exato no computador
+    const apertou = (i, k) => teclas.some(([a, , kk]) => kk === k && Math.round((a - t0) / dt) === i);
+    for (let i = 0; i <= n; i++) { const t = t0 + i * dt;
+      out[i] = m.passo({ dir: segura(t, 'dir'), esq: segura(t, 'esq'), pulo: segura(t, 'pulo'), puloAp: apertou(i, 'pulo'), dashAp: apertou(i, 'dash'), luzAp: apertou(i, 'luz') }); }
     return out;
   }
   // câmera que segue a raposa, um pouco à frente dela
@@ -821,7 +831,7 @@ const Jogo = (() => {
     if (o.placar) { c.setTransform(S0, 0, 0, S0, 0, (oy + (o.placarY ?? 0)) * S0); placar(c, { ...o, t }); }
   }
 
-  return { draw, simula, camera, posInimigo, FIS, CHAO, PEDRAS, VAGALUMES, TOCA, LARGURA, INIMIGOS, ESPINHOS, SEMENTES, LANTERNAS,
+  return { draw, simula, motor, camera, posInimigo, FIS, CHAO, PEDRAS, VAGALUMES, TOCA, LARGURA, INIMIGOS, ESPINHOS, SEMENTES, LANTERNAS,
     raposa, vagalume, cogumelo, sombra, mariposa, semente, icone, espinhos, pedraLuz, COR };
 })();
 if (typeof module !== 'undefined') module.exports = Jogo;
