@@ -802,11 +802,11 @@ const Jogo = (() => {
       const n = pegos.size, luz = n / VAGALUMES.length;
       if (n) { const g = c.createRadialGradient(R.x - cam, R.y - 30, 0, R.x - cam, R.y - 30, 130 + n * 7); g.addColorStop(0, rgb(COR.vagalume, Math.min(0.3, 0.07 + n * 0.015))); g.addColorStop(1, rgb(COR.vagalume, 0));
         c.fillStyle = g; c.fillRect(R.x - cam - 300, R.y - 330, 600, 600); }
-      if (R.pulo2 && t - R.pulo2[0] < 0.5) efeitoPulo2(c, R.pulo2[1] - cam, R.pulo2[2], (t - R.pulo2[0]) / 0.5);
-      if (R.dashT0 != null && t - R.dashT0 < FIS.dashT + 0.15) rastroInvestida(c, R, cam, t, clamp((t - R.dashT0) / (FIS.dashT + 0.15), 0, 1));
+      if (R.pulo2 && t >= R.pulo2[0] && t - R.pulo2[0] < 0.5) efeitoPulo2(c, R.pulo2[1] - cam, R.pulo2[2], (t - R.pulo2[0]) / 0.5);
+      if (R.dashT0 != null && t >= R.dashT0 && t - R.dashT0 < FIS.dashT + 0.15) rastroInvestida(c, R, cam, t, clamp((t - R.dashT0) / (FIS.dashT + 0.15), 0, 1));
       c.save(); if ((R.invul ?? 0) > 0 && Math.floor(t * 16) % 2) c.globalAlpha = 0.35;
       raposa(c, R.x - cam, R.y, { ...R, luz }, t); c.restore();
-      if (R.clarao && t - R.clarao[0] < 0.8) efeitoClarao(c, R.clarao[1] - cam, R.clarao[2], (t - R.clarao[0]) / 0.8);
+      if (R.clarao && t >= R.clarao[0] && t - R.clarao[0] < 0.8) efeitoClarao(c, R.clarao[1] - cam, R.clarao[2], (t - R.clarao[0]) / 0.8);
     }
     // poeira/pólen no ar
     for (let i = 0; i < 70; i++) { const x = (hash(i, 51) * 1400 - cam * 0.9 + t * (8 + hash(i, 52) * 10)) % 1400, xx = x < 0 ? x + 1400 : x, y = 200 + hash(i, 53) * 480 + Math.sin(t * 0.8 + i) * 10;

@@ -452,7 +452,7 @@ function clipePoder(id, kicker, titulo, de, dur, vel, zoom, zx, zy, ks) {
     const chips = ks.map((k, i) => chip(s, 64, 210 + i * 46, k, i === ks.length - 1));
     return t => {
       cab(t, L(id) - .2);
-      const tg = de + ((t - L(id)) * vel) % dur;
+      const tg = de + (Math.max(0, t - L(id)) * vel) % dur;
       jogo(cv, PARTIDA, tg, { zoom, zx, zy, placarY: 108 });
       chips.forEach((c, i) => fade(c, ap(t, L(id) + D(id) * (.3 + i * .18))));
     };

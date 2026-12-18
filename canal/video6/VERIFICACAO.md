@@ -88,4 +88,4 @@ Este vídeo **não tem skill grátis**, a pedido do dono do canal. A narração 
 ## Números do vídeo final
 - Duração: 6 min 17 s (377,3 s), 1920×1080, 30 fps.
 - Narração: voz Rami (Gemini TTS), 9 pedidos (um por parte do roteiro), cortada aqui em 60 falas e conferida por transcrição (faster-whisper large-v3). Um corte (entre b3 e b4) caiu no lugar errado e foi refeito.
-- Áudio: -14 LUFS integrado, pico -1,4 dBTP.
+- Áudio do vídeo final: -14,1 LUFS integrado, pico -0,9 dBTP.

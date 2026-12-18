@@ -28,9 +28,14 @@ fs.mkdirSync(outDir, { recursive: true });
   const p0 = await abre(); const dur = await p0.evaluate(() => DURACAO); await p0.close();
   const total = Math.ceil(dur * fps), bloco = Math.ceil(total / workers);
   console.log('frames', total, 'duração', dur);
+  // FALTAM=1: só os quadros que ainda não existem, alternados entre os workers (f % workers), para dividir por igual
+  const nome = (f) => path.join(outDir, `f_${String(f).padStart(5, '0')}.jpg`);
+  const faltam = process.env.FALTAM ? [...Array(total).keys()].filter(f => !fs.existsSync(nome(f))) : null;
+  if (faltam) console.log('faltam', faltam.length);
   await Promise.all([...Array(workers)].map(async (_, w) => {
     const p = await abre();
-    for (let f = w * bloco; f < Math.min(total, (w + 1) * bloco); f++) {
+    const meus = faltam ? faltam.filter((_, i) => i % workers === w) : [...Array(Math.max(0, Math.min(total, (w + 1) * bloco) - w * bloco)).keys()].map(i => w * bloco + i);
+    for (const f of meus) {
       await p.evaluate(t => render(t), f / fps);
       await p.screenshot({ path: path.join(outDir, `f_${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
       if (f % 300 === 0) console.log('worker', w, 'frame', f);

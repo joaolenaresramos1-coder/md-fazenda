@@ -21,5 +21,5 @@ Entregáveis: `jogo-de-plataforma-claude-code.mp4`, `NARRACAO.txt`, `TITULO.txt`
 1. Voz: `GEMINI_VOZ=Rami python3 src/gemini_lote.py src/roteiro.json voz/lote`, depois `python3 src/words.py voz/lote/narracao.wav voz/lote/palavras.json`, `JANELAS='{"b4":[96.65,97.35]}' python3 src/cortar_narracao.py src/roteiro.json voz/lote/narracao.wav voz/lote/palavras.json voz` e `TTS=gravada python3 src/tts.py src/roteiro.json voz`.
 2. Quadros: `node src/render.js voz/timeline.json frames 30 4`.
 3. Trilha: `python3 src/audio.py voz/timeline.json voz/trilha.wav`, depois `ffmpeg -i voz/trilha.wav -af "volume=3.6dB,alimiter=limit=0.84:attack=2:release=60:level=false" -ar 48000 voz/trilha_lim.wav`.
-4. Vídeo: `ffmpeg -framerate 30 -i frames/f_%05d.jpg -i voz/trilha_lim.wav -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart jogo-de-plataforma-claude-code.mp4`.
+4. Vídeo: `ffmpeg -framerate 30 -i frames/f_%05d.jpg -i voz/trilha_lim.wav -c:v libx264 -crf 24 -preset slow -tune grain -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart jogo-de-plataforma-claude-code.mp4`.
 5. Capa: `node src/capa_yt.js pasta A,B`.
