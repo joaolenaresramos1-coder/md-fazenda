@@ -87,33 +87,34 @@ const Jogo = (() => {
 
   // simula a raposa com uma lista de teclas no tempo: [[t0, t1, 'dir'|'esq'|'pulo'|'dash'|'luz'], ...]; passo fixo de 1/120 s
   function simula(teclas, ate, ini = { x: 200, y: 560 }) {
-    const dt = 1 / 120, S = solidos(), n = Math.ceil(ate / dt), out = new Array(n + 1);
+    const dt = 1 / 120, S = solidos(), n = Math.ceil((ate - (ini.t0 ?? 0)) / dt), out = new Array(n + 1);
     let x = ini.x, y = ini.y, vx = 0, vy = 0, noChao = true, coy = 0, buf = 0, pulando = false, fase = 0, f = 1, saltos = 0;
-    let pegos = [], mortos = [], poderes = [], acesas = [], vidas = 3, invul = 0, tonto = 0, quedas = 0, danos = 0;
+    let pegos = [], mortos = [], poderes = [...(ini.poderes ?? [])], acesas = [], vidas = 3, invul = 0, tonto = 0, quedas = 0, danos = 0;
     let dash = 0, dashDir = 1, dashCd = 0, dashUsado = false, dashT0 = null, claraoCd = 0, clarao = null, pulo2 = null, dano = null, chegou = null, ganhou = null;
     let ckp = [ini.x, ini.y], batidaGrande = null;
     const segura = (t, k) => teclas.some(([a, b, kk]) => kk === k && t >= a && t < b);
-    const apertou = (t, k) => teclas.some(([a, , kk]) => kk === k && t >= a && t < a + dt);
+    // 'apertou' compara o número do passo, não o tempo em segundos: 14,30 / (1/120) não dá um número exato no computador
+    const t0 = ini.t0 ?? 0, apertou = (i, k) => teclas.some(([a, , kk]) => kk === k && Math.round((a - t0) / dt) === i);
     const tem = (p) => poderes.includes(p);
     const vivo = (k) => !mortos.some(([kk]) => kk === k);
     const volta = () => { x = ckp[0]; y = ckp[1]; vx = vy = 0; dash = 0; invul = FIS.invencivel; };
     const ferir = (t, deX) => { if (invul > 0 || dash > 0) return false; vidas--; danos++; dano = t; invul = FIS.invencivel; tonto = FIS.tonto;
       vx = (x >= deX ? 1 : -1) * 320; vy = -420; noChao = false; if (vidas <= 0) { vidas = 3; volta(); } return true; };
     for (let i = 0; i <= n; i++) {
-      const t = i * dt;
+      const t = t0 + i * dt;
       const livre = tonto <= 0 && dash <= 0;
       const dir = livre ? (segura(t, 'dir') ? 1 : 0) - (segura(t, 'esq') ? 1 : 0) : 0;
       if (dir) f = dir;
       // investida: pouco tempo, velocidade alta, sem gravidade; uma vez por pulo
-      if (apertou(t, 'dash') && tem('investida') && dashCd <= 0 && !dashUsado && tonto <= 0) { dash = FIS.dashT; dashDir = f; dashCd = FIS.dashEspera; dashT0 = t; if (!noChao) dashUsado = true; }
+      if (apertou(i, 'dash') && tem('investida') && dashCd <= 0 && !dashUsado && tonto <= 0) { dash = FIS.dashT; dashDir = f; dashCd = FIS.dashEspera; dashT0 = t; if (!noChao) dashUsado = true; }
       // clarão: onda de luz que desfaz todo inimigo perto
-      if (apertou(t, 'luz') && tem('clarao') && claraoCd <= 0) { clarao = [t, x, y - 26]; claraoCd = FIS.claraoEspera;
+      if (apertou(i, 'luz') && tem('clarao') && claraoCd <= 0) { clarao = [t, x, y - 26]; claraoCd = FIS.claraoEspera;
         INIMIGOS.forEach((e, k) => { if (!vivo(k)) return; const p = posInimigo(e, t); if (Math.hypot(p.x - x, p.y - (e.tipo === 'sombra' ? 20 : 0) - (y - 26)) < FIS.raioLuz) mortos = [...mortos, [k, t]]; }); }
       if (dash > 0) { dash -= dt; vx = dashDir * FIS.dash; vy = 0; if (dash <= 0) vx = dashDir * FIS.corrida; }
       else {
         if (dir) vx += clamp(dir * FIS.corrida - vx, -FIS.acel * dt, FIS.acel * dt);      // acelera até a velocidade de corrida
         else vx = Math.sign(vx) * Math.max(0, Math.abs(vx) - FIS.atrito * dt * (tonto > 0 ? 0.3 : 1));
-        if (apertou(t, 'pulo') && tonto <= 0) buf = FIS.buffer; else buf = Math.max(0, buf - dt);
+        if (apertou(i, 'pulo') && tonto <= 0) buf = FIS.buffer; else buf = Math.max(0, buf - dt);
         coy = noChao ? FIS.coyote : Math.max(0, coy - dt);
         if (buf > 0 && coy > 0) { vy = -FIS.pulo; buf = 0; coy = 0; noChao = false; pulando = true; saltos = 1; }
         else if (buf > 0 && coy <= 0 && !noChao && tem('pulo2') && saltos < 2) { vy = -FIS.pulo2; buf = 0; pulando = true; saltos = 2; pulo2 = [t, x, y]; }
@@ -745,32 +746,40 @@ const Jogo = (() => {
   // o: { t, camX, raposa (estado da simulação ou {x,y,vx,vy,noChao,fase,f}), pegos, mortos, poderes, acesas, vidas,
   //      efeitos via estado (pulo2, clarao, dashT0), arvore (0..1), placar, galhos, tInim (tempo dos inimigos) }
   function draw(cv, o = {}) {
-    const c = cv.getContext('2d'), W = cv.width, H = cv.height, S = W / 1280, t = o.t ?? 0, tI = o.tInim ?? t;
-    const R = o.raposa, cam = o.camX ?? (R ? camera(R.x) : 0), oy = (H / S - 720) / 2;
-    c.setTransform(S, 0, 0, S, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none';
+    const c = cv.getContext('2d'), W = cv.width, H = cv.height, z = o.zoom ?? 1, S0 = W / 1280, S = S0 * z, t = o.t ?? 0, tI = o.tInim ?? t;
+    const R = o.raposa, cam = o.camX ?? (R ? camera(R.x) : 0), oy = (H / S0 - 720) / 2;
+    // zoom de câmera: amplia em volta do ponto (zx, zy) da tela de 1280×720
+    const ox = z === 1 ? 0 : W / 2 - (o.zx ?? 640) * S, oyy = (z === 1 ? 0 : H / 2 - ((o.zy ?? 360) + oy) * S) + oy * S;
+    const M = (q) => q.setTransform(S, 0, 0, S, ox, oyy);
+    const so = (k) => !o.mostra || o.mostra.includes(k);       // mostra só algumas camadas (para explicar)
+    const tex = o.textura !== false;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    c.setTransform(S, 0, 0, S, ox, oyy - oy * S); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none';
     c.save(); c.translate(0, oy);
-    ceu(c, t);
+    if (so('ceu')) ceu(c, t);
+    if (so('montes')) {
     montanha(c, cam * 0.08, 520, 230, 0.0016, COR.monte1, 3.1, 0.18);
     nevoa(c, 470, 70, 0.22, t, 6, 1);
     montanha(c, cam * 0.16, 560, 170, 0.0028, COR.monte2, 8.7, 0.14);
-    nevoa(c, 520, 60, 0.2, t, 9, 2);
-    let [lc, l] = camada(W, H, 'p'); l.setTransform(S, 0, 0, S, 0, oy * S);
-    pinheiros(l, cam * 0.3, 600, 70, 120, 230, COR.pinho, 11, 0.16); pinta(l, lc, S, cam * 0.3, 0.16);
-    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); c.setTransform(S, 0, 0, S, 0, oy * S);
-    nevoa(c, 590, 70, 0.26, t, 12, 3);
+    nevoa(c, 520, 60, 0.2, t, 9, 2); }
+    let [lc, l] = camada(W, H, 'p'); M(l);
+    if (so('longe')) pinheiros(l, cam * 0.3, 600, 70, 120, 230, COR.pinho, 11, 0.16); if (tex) pinta(l, lc, S, cam * 0.3, 0.16);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); M(c);
+    if (so('longe')) nevoa(c, 590, 70, 0.26, t, 12, 3);
     // vagalumes pequenos e longe (os que ainda estão soltos pela floresta)
-    for (let i = 0; i < 26; i++) { const x = ((hash(i, 81) * 1600 - cam * 0.4 + Math.sin(t * 0.5 + i) * 20) % 1600 + 1600) % 1600 - 160, y = 380 + hash(i, 82) * 200 + Math.sin(t * 0.9 + i * 2) * 8, p = 0.5 + 0.5 * Math.sin(t * 3 + i * 5);
+    if (so('longe')) for (let i = 0; i < 26; i++) { const x = ((hash(i, 81) * 1600 - cam * 0.4 + Math.sin(t * 0.5 + i) * 20) % 1600 + 1600) % 1600 - 160, y = 380 + hash(i, 82) * 200 + Math.sin(t * 0.9 + i * 2) * 8, p = 0.5 + 0.5 * Math.sin(t * 3 + i * 5);
       const g = c.createRadialGradient(x, y, 0, x, y, 8); g.addColorStop(0, rgb(COR.vagalume, 0.5 * p)); g.addColorStop(1, rgb(COR.vagalume, 0)); c.fillStyle = g; c.fillRect(x - 8, y - 8, 16, 16); }
-    [lc, l] = camada(W, H, 'a'); l.setTransform(S, 0, 0, S, 0, oy * S);
-    arvores(l, cam * 0.55, t); pinta(l, lc, S, cam * 0.55, 0.14);
-    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); c.setTransform(S, 0, 0, S, 0, oy * S);
-    nevoa(c, 640, 60, 0.24, t, 16, 4);
-    raios(c, t);
+    [lc, l] = camada(W, H, 'a'); M(l);
+    if (so('meio')) arvores(l, cam * 0.55, t); if (tex) pinta(l, lc, S, cam * 0.55, 0.14);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); M(c);
+    if (so('meio')) nevoa(c, 640, 60, 0.24, t, 16, 4);
+    if (so('ceu')) raios(c, t);
     // camada do jogo
-    agua(c, cam, t);
-    [lc, l] = camada(W, H, 'j'); l.setTransform(S, 0, 0, S, 0, oy * S);
-    toca(l, cam, t, o.arvore ?? 0); chao(l, cam, t); pinta(l, lc, S, cam, 0.12);
-    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); c.setTransform(S, 0, 0, S, 0, oy * S);
+    if (so('jogo')) agua(c, cam, t);
+    [lc, l] = camada(W, H, 'j'); M(l);
+    if (so('jogo')) { toca(l, cam, t, o.arvore ?? 0); chao(l, cam, t); } if (tex) pinta(l, lc, S, cam, 0.12);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); M(c);
+    if (so('jogo')) {
     COGUMELOS.forEach(([x, y], k) => { if (x - cam > -80 && x - cam < 1360) cogumelo(c, x - cam, y, t, 1, k); });
     for (const [x, y, w] of ESPINHOS) if (x - cam > -150 && x - cam < 1400) espinhos(c, x - cam, y, w, t, x);
     const acesas = new Map((o.acesas ?? []).map(([k, ta]) => [k, ta]));
@@ -802,16 +811,17 @@ const Jogo = (() => {
     // poeira/pólen no ar
     for (let i = 0; i < 70; i++) { const x = (hash(i, 51) * 1400 - cam * 0.9 + t * (8 + hash(i, 52) * 10)) % 1400, xx = x < 0 ? x + 1400 : x, y = 200 + hash(i, 53) * 480 + Math.sin(t * 0.8 + i) * 10;
       c.fillStyle = rgb(COR.luzLua, 0.25 * hash(i, 54)); c.fillRect(xx - 60, y, 1.6, 1.6); }
+    }
     // primeiro plano desfocado
-    [lc, l] = camada(W, H, 'f'); l.setTransform(S, 0, 0, S, 0, oy * S); frente(l, cam * 1.35, t, o.galhos !== false);
+    [lc, l] = camada(W, H, 'f'); M(l); if (so('frente')) frente(l, cam * 1.35, t, o.galhos !== false);
     c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${2.5 * S}px)`; c.drawImage(lc, 0, 0); c.filter = 'none';
-    c.setTransform(S, 0, 0, S, 0, oy * S);
+    M(c);
     c.restore();
     if (o.pos !== false) posProc(cv, c, W, H, t);
-    if (o.placar) { c.setTransform(S, 0, 0, S, 0, oy * S); placar(c, { ...o, t }); }
+    if (o.placar) { c.setTransform(S0, 0, 0, S0, 0, (oy + (o.placarY ?? 0)) * S0); placar(c, { ...o, t }); }
   }
 
   return { draw, simula, camera, posInimigo, FIS, CHAO, PEDRAS, VAGALUMES, TOCA, LARGURA, INIMIGOS, ESPINHOS, SEMENTES, LANTERNAS,
-    raposa, vagalume, cogumelo, sombra, mariposa, semente, icone, COR };
+    raposa, vagalume, cogumelo, sombra, mariposa, semente, icone, espinhos, pedraLuz, COR };
 })();
 if (typeof module !== 'undefined') module.exports = Jogo;

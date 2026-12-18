@@ -1,0 +1,119 @@
+Esse jogo é código. A raposa, a floresta, a lua, os inimigos, até a física do pulo.
+
+Nenhuma imagem, nenhum motor de jogo pronto. Só um arquivo de JavaScript desenhando num canvas.
+
+E essa partida não fui eu jogando. É uma lista de teclas que o próprio código executa. Sempre igual.
+
+Eu vou te mostrar como o Claude Code montou isso. A história, os poderes, a física, e os erros do caminho.
+
+Esse vídeo deu trabalho. Se você curtir, deixa o like e se inscreve. Isso ajuda o canal a continuar.
+
+Parte um. A ideia.
+
+Eu pedi pro Claude um jogo de plataforma em duas dimensões.
+
+A primeira versão era bonita. Uma raposa pegando vagalumes numa floresta, à noite.
+
+Mas não tinha perigo nenhum. Então eu pedi mais: inimigos, poderes, e uma história.
+
+A história ficou assim. Uma sombra, o Breu, apagou a Árvore-Mãe da floresta, e espalhou os vagalumes.
+
+A Lume, uma raposinha com uma lanterna no pescoço, precisa juntar essa luz de volta e reacender a árvore.
+
+No caminho tem dezoito vagalumes, três poderes, e o Breu em três formas. Sombras, mariposas e espinhos.
+
+Parte dois. A floresta.
+
+O cenário é feito de camadas, uma atrás da outra.
+
+O céu com a lua, duas cadeias de montanhas, pinheiros longe, pinheiros perto, o chão do jogo, e as plantas da frente.
+
+Quando a câmera anda, cada camada anda numa velocidade. A montanha do fundo anda oito por cento. O chão, cem. As plantas da frente, cento e trinta e cinco.
+
+É isso que dá a sensação de profundidade. O nome disso é paralaxe.
+
+Entre as camadas tem névoa. E as plantas da frente ficam desfocadas, como numa câmera de verdade.
+
+Nenhuma área grande é cor chapada. Uma textura de ruído é pintada por cima, só onde a camada tem tinta.
+
+O capim é desenhado folha por folha. Cada folha balança com o vento, no seu próprio tempo. E na borda do chão, ele tomba pra fora.
+
+Embaixo das bordas tem raízes penduradas. Algumas têm uma gota de luz na ponta.
+
+Parte três. A raposa.
+
+A Lume é feita só de curvas. Corpo, cabeça, orelhas e rabo. Nenhuma imagem.
+
+Cada pata tem dois pedaços, a coxa e a canela. Na corrida, o ângulo de cada uma segue um seno.
+
+As patas de trás vão meio ciclo atrasadas em relação às da frente. É isso que vira um galope.
+
+No ar, as patas encolhem. E o rabo balança com a corrida e com a velocidade da queda.
+
+A lanterna brilha mais a cada vagalume que ela pega. Com os dezoito, a luz quente toma conta em volta dela.
+
+E de vez em quando, ela pisca.
+
+Parte quatro. O pulo.
+
+A física roda em passos fixos. Cento e vinte por segundo. Assim o pulo sai sempre igual.
+
+A gravidade puxa dois mil e duzentos pixels por segundo, a cada segundo. O pulo começa subindo a setecentos e sessenta.
+
+Se você solta o botão no meio da subida, ela é cortada. Toque curto, pulo baixo. Segurou, pulo alto.
+
+E tem dois truques que deixam o controle justo.
+
+O primeiro: se você aperta pular um pouquinho antes de encostar no chão, o jogo guarda esse aperto por doze centésimos de segundo.
+
+O segundo: se você acabou de sair da borda, ainda dá pra pular. Por um décimo de segundo.
+
+A colisão é resolvida em duas etapas. Primeiro o movimento na horizontal, depois na vertical. Cada eixo resolve o seu choque.
+
+Parte cinco. O Breu e os poderes.
+
+As sombras vão e voltam entre dois pontos. A posição delas é uma conta com o tempo, um cosseno. Por isso o desenho e a física sempre concordam.
+
+Encostou de lado, a Lume perde um coração, é jogada pra trás e fica piscando. Caiu por cima, a sombra se desfaz e solta a luz que tinha presa.
+
+Os poderes vêm das sementes de luz. A primeira dá o pulo duplo. Um segundo pulo no ar, com um anel de luz embaixo das patas.
+
+A segunda dá a investida. Dezessete centésimos de segundo, a setecentos e sessenta pixels por segundo, sem gravidade. Ela atravessa as sombras.
+
+A terceira é o clarão. Uma onda de luz que desfaz todo inimigo a até duzentos e vinte pixels. Depois, tem que esperar dois segundos e meio.
+
+No fim tem uma sombra grande. Pulo não derruba, investida não atravessa. Só o clarão.
+
+E se cair na água, perde um coração e volta pra última pedra-lanterna acesa.
+
+Parte seis. A partida do vídeo.
+
+Pra gravar a partida, ninguém jogou. A simulação recebe uma lista de teclas. Quando começa, quando termina, e qual tecla.
+
+O Claude montou essa lista com um programinha que testa vários momentos pra cada pulo, e fica com o melhor. Mais vagalumes, menos dano.
+
+Como tudo é determinístico, a mesma lista dá sempre a mesma partida. Dezoito vagalumes, seis inimigos desfeitos, nenhum dano, e a toca em dezoito segundos.
+
+Parte sete. Os erros.
+
+O primeiro foi no cenário. As árvores do meio saíram enormes e chapadas, e uma delas escondeu a lua.
+
+Viraram pinheiros mais finos, com um fio de luz da lua na borda. Depois, a copa da árvore grande também tapou a lua, e foi inclinada pro outro lado.
+
+O segundo foi na raposa nova. O rabo saiu maior que o corpo, reto, com o contorno serrilhado. E o peito parecia uma camisa com crachá.
+
+O rabo encolheu e subiu. O peito virou um tufo pequeno.
+
+O terceiro foi o mais escondido. Montando a partida, o Claude mandou pular aos catorze segundos e trinta. A raposa não pulou, e caiu na água.
+
+O código conferia se o tempo do passo estava dentro de uma janela de um cento e vinte avos de segundo.
+
+Só que catorze vírgula três não tem valor exato no computador. Um passo dava catorze vírgula dois nove nove nove, antes da janela. O seguinte caía bem no fim dela, que fica de fora. A tecla se perdeu.
+
+A correção foi comparar o número do passo, e não os segundos. E a partida inteira teve que ser montada de novo.
+
+No fim, a Lume chega na toca. A luz sobe pelos veios do tronco, e os vagalumes pousam na copa inteira.
+
+Tudo isso sem imagem e sem motor de jogo. Só código.
+
+Se inscreve pra ver a próxima cena. E me conta nos comentários: qual cena ou qual jogo você quer ver feito só com código?

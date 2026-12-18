@@ -1,0 +1,22 @@
+TÍTULO:
+Como fazer um jogo de plataforma com Claude Code (só com código)
+
+DESCRIÇÃO:
+Um jogo de plataforma 2D inteiro feito só com código pelo Claude Code: a Lume, uma raposinha com uma lanterna no pescoço, precisa juntar 18 vagalumes e reacender a Árvore-Mãe que o Breu apagou. Floresta em camadas com paralaxe, névoa e textura pintada, a raposa desenhada só com curvas, física com 120 passos por segundo, sombras, mariposas e espinhos, e três poderes: pulo duplo, investida e clarão. Nenhuma imagem, nenhum motor de jogo pronto: um arquivo de JavaScript desenhando num canvas. A partida do vídeo não foi jogada por uma pessoa: é uma lista de teclas que o próprio código executa, sempre igual. Mostro como foi feito, inclusive os erros do caminho.
+
+⏱️ Capítulos
+0:00 Um jogo feito só de código
+0:32 A ideia e a história da Lume
+1:09 A floresta: camadas, paralaxe e textura
+2:03 A raposa: só curvas e um seno
+2:42 O pulo: física em passos fixos
+3:26 O Breu e os três poderes
+4:20 A partida que ninguém jogou
+4:47 Os erros do caminho
+5:54 O final
+
+Ferramentas: Claude Code, Playwright (Chromium), ffmpeg, Python. Voz: Google Gemini TTS. Fontes tipográficas: Newsreader, DM Sans e JetBrains Mono (SIL OFL).
+
+Se curtiu, se inscreve pra ver a próxima cena. E me conta: qual cena ou qual jogo você quer ver feito só com código? 👇
+
+#claudecode #gamedev #jogo2d #programação #ia
