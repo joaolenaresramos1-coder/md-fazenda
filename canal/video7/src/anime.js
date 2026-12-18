@@ -45,7 +45,6 @@ const Anime = (() => {
     vermelho: [222, 46, 52], vermelhoEscuro: [150, 24, 40], aro: [255, 196, 120],
   };
   const SOL = { x: 958, y: 372, r: 40 }, HOR = 412;
-  const LUZ = [1, -0.1];                                   // direção da luz (vem da direita, do sol baixo)
 
   // ---------- 1. céu e sol ----------
   function ceu(c, t) {
@@ -89,17 +88,21 @@ const Anime = (() => {
       const al = Math.hypot(SOL.x - mx, SOL.y - my) || 1, lx = (SOL.x - mx) / al, ly = (SOL.y - my) / al - 0.25;   // luz: do sol, um pouco de baixo
       const bolas = (q, d, k, sx = 0, sy = 0) => { for (const [x, y, r] of n.cs) { q.beginPath(); q.arc(x + ox + lx * r * d + sx, y + ly * r * d + sy, r * k, 0, TAU); q.fill(); } };
       const [mc, m] = camada(lc.width, lc.height, 'nuvem'); m.setTransform(l.getTransform());
+      if (NUV === 0) { m.strokeStyle = 'rgba(255,255,255,0.9)'; m.lineWidth = 1.5; for (const [x, y, r] of n.cs) { m.beginPath(); m.arc(x + ox, y, r, 0, TAU); m.stroke(); }
+        l.save(); l.setTransform(1, 0, 0, 1, 0, 0); l.drawImage(mc, 0, 0); l.restore(); continue; }       // etapa 0: só os círculos
       m.fillStyle = rgb(COR.nuvemSombra); bolas(m, 0, 1);
       m.globalCompositeOperation = 'source-atop';
-      m.fillStyle = rgb(COR.nuvemRosa); bolas(m, 0.34, 0.78);
-      m.fillStyle = rgb(COR.nuvemLuz); bolas(m, 0.62, 0.5);
+      if (NUV >= 2) { m.fillStyle = rgb(COR.nuvemRosa); bolas(m, 0.34, 0.78); }
+      if (NUV >= 3) { m.fillStyle = rgb(COR.nuvemLuz); bolas(m, 0.62, 0.5); }
       // a base se dissolve no ar quente perto do horizonte
       const b = m.createLinearGradient(0, 250, 0, 380); b.addColorStop(0, 'rgba(255,200,170,0)'); b.addColorStop(1, 'rgba(255,196,160,0.6)');
-      m.fillStyle = b; m.fillRect(-400, 200, 2100, 220);
+      if (NUV >= 3) { m.fillStyle = b; m.fillRect(-400, 200, 2100, 220); }
       // luz de borda: a forma inteira, menos ela mesma empurrada pro lado contrário do sol = só a beirada virada pro sol
+      if (NUV >= 4) {
       const [rc, r] = camada(lc.width, lc.height, 'borda'); r.setTransform(l.getTransform());
       r.fillStyle = rgb(COR.nuvemBorda, 0.85); bolas(r, 0, 1); r.globalCompositeOperation = 'destination-out'; bolas(r, 0, 1, -lx * 2.6, -ly * 2.6);
-      m.globalCompositeOperation = 'source-over'; m.setTransform(1, 0, 0, 1, 0, 0); m.drawImage(rc, 0, 0);
+      m.globalCompositeOperation = 'source-over'; m.setTransform(1, 0, 0, 1, 0, 0); m.drawImage(rc, 0, 0); }
+      m.globalCompositeOperation = 'source-over';
       l.save(); l.setTransform(1, 0, 0, 1, 0, 0); l.drawImage(mc, 0, 0); l.restore();
     }
     // fiapos baixos, compridos, perto do horizonte
@@ -239,7 +242,10 @@ const Anime = (() => {
   // ---------- 6. a Aoi ----------
   // origem nos pés; olha pra direita (pro sol). Desenhada como no anime: contorno, cor base, sombra dura, luz de borda.
   // tc: o tempo dela, em degraus de 1/8 s ("em três": um desenho a cada 3 quadros de 24)
-  function linha(c, w = 1.8) { c.strokeStyle = rgb(COR.linha); c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round'; }
+  // CEL: liga e desliga as etapas do desenho, pra mostrar no vídeo (sombra dura, luz de borda, contorno)
+  let OLHO = 9, NUV = 9, LUZ = {};
+  let CEL = { sombra: true, luz: true, linha: true };
+  function linha(c, w = 1.8) { c.strokeStyle = CEL.linha ? rgb(COR.linha) : 'rgba(0,0,0,0)'; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round'; }
   function forma(c, pts, fecha = true) {   // pts: lista de [x,y] ou ['q', cx, cy, x, y] ou ['c', c1x, c1y, c2x, c2y, x, y]
     c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length; i++) { const p = pts[i];
@@ -250,8 +256,8 @@ const Anime = (() => {
   function peca(c, pts, base, sombra, fSombra, luz, fLuz, w = 1.8) {
     forma(c, pts); c.fillStyle = rgb(base); c.fill();
     c.save(); forma(c, pts); c.clip();
-    if (sombra) { c.fillStyle = rgb(sombra); fSombra(c); }
-    if (luz) { c.fillStyle = rgb(luz); fLuz(c); }
+    if (sombra && CEL.sombra) { c.fillStyle = rgb(sombra); fSombra(c); }
+    if (luz && CEL.luz) { c.fillStyle = rgb(luz); fLuz(c); }
     c.restore();
     linha(c, w); forma(c, pts); c.stroke();
   }
@@ -290,7 +296,7 @@ const Anime = (() => {
       [96, 106, 170], (q) => { q.beginPath(); q.moveTo(30, -250); q.lineTo(52, -160); q.lineTo(42, -160); q.lineTo(24, -240); q.fill(); });
     linha(c, 1.2); for (const [a, b] of [[-14, -44], [-2, -20], [10, 4], [20, 26]]) { c.beginPath(); c.moveTo(a * 0.5, -258); c.quadraticCurveTo(mix(a, b, 0.4), -215, b + vs * (b < 0 ? 0.5 : 0.1), -168); c.stroke(); }
 
-    // --- braço de trás (esquerda): desce solto ao lado do corpo, a mão meio escondida pela saia ---
+    // --- braço de trás (esquerda): desce solto ao lado do corpo; a mão é só a ponta do braço ---
     peca(c, [[-30, -316], ['q', -42, -290, -40, -262], ['q', -40, -246, -36, -236], ['q', -30, -232, -28, -240], ['q', -30, -262, -26, -300]],
       mixc(COR.pele, COR.peleSombra, 0.35), COR.peleSombra, (q) => q.fillRect(-44, -320, 8, 90), null, null, 2);
     // --- tronco: blusa branca, ombros caídos e cintura fina ---
@@ -350,7 +356,7 @@ const Anime = (() => {
     const w = (i, a) => a * v(i * 1.7, 1.1) * vento;
     const P = [[34, -50], [0, -60], [-40, -50], [-60, -30], [-92 + w(1, 8), -22 + w(2, 4)], [-70, -14], [-100 + w(3, 9), 0 + w(4, 4)], [-74, 2],
       [-98 + w(5, 8), 22 + w(6, 5)], [-72, 22], [-84 + w(7, 7), 44 + w(8, 4)], [-56, 38], [-54 + w(9, 4), 60], [-30, 48], [-8, 30], [20, 0]];
-    c.beginPath(); pontas(c, P, 0.18); c.fillStyle = rgb(COR.cabeloSombra); c.fill(); linha(c, 2.6); c.stroke();
+    c.beginPath(); pontas(c, P, 0.18); c.fillStyle = rgb(CEL.sombra ? COR.cabeloSombra : COR.cabelo); c.fill(); linha(c, 2.6); c.stroke();
     // umas mechas mais claras dentro da massa, pra dar volume
     c.save(); c.beginPath(); pontas(c, P, 0.18); c.clip();
     c.fillStyle = rgb(COR.cabelo);
@@ -372,7 +378,7 @@ const Anime = (() => {
       COR.peleLuz, (q) => { q.beginPath(); q.moveTo(47, 6); q.quadraticCurveTo(52, 24, 44, 42); q.lineTo(56, 42); q.lineTo(56, 6); q.fill(); }, 2.6);
     // olhos (o de perto grande, o de longe comprimido pela perspectiva)
     const pisca = ((t + 0.7) % 4.3) < 0.13;
-    olho(c, 10, 24, 1.9, 1, pisca); olho(c, 39, 24, 1.9, 0.5, pisca);
+    olho(c, 10, 24, 1.9, 1, pisca, OLHO); olho(c, 39, 24, 1.9, 0.5, pisca, OLHO);
     // sobrancelhas finas, por cima da franja (como no anime)
     linha(c, 1.8); c.beginPath(); c.moveTo(-2, 2); c.quadraticCurveTo(10, -2, 22, 1); c.stroke(); c.beginPath(); c.moveTo(36, 1); c.quadraticCurveTo(42, -1, 47, 1); c.stroke();
     // nariz: só um risquinho e a sombra embaixo; boca pequena; bochecha corada
@@ -390,38 +396,42 @@ const Anime = (() => {
     caminho(); c.fillStyle = rgb(COR.cabelo); c.fill();
     c.save(); caminho(); c.clip();
     c.fillStyle = rgb(COR.cabeloSombra);                           // sombra: lado esquerdo e embaixo do brilho
+    if (CEL.sombra) {
     c.beginPath(); c.moveTo(-60, -70); c.lineTo(-22, -70); c.quadraticCurveTo(-30, -10, -18, 70); c.lineTo(-60, 70); c.fill();
-    c.beginPath(); c.moveTo(-40, -18); c.quadraticCurveTo(0, -30, 52, -16); c.lineTo(60, 10); c.lineTo(-40, 10); c.fill();
+    c.beginPath(); c.moveTo(-40, -18); c.quadraticCurveTo(0, -30, 52, -16); c.lineTo(60, 10); c.lineTo(-40, 10); c.fill(); }
+    if (CEL.luz) {
     // faixa de brilho ("anel"), com a borda de baixo em zigue-zague
     c.fillStyle = rgb(COR.cabeloBrilho); c.beginPath(); c.moveTo(-20, -48); c.quadraticCurveTo(14, -60, 46, -40);
     for (let k = 0; k <= 8; k++) { const x = mix(46, -20, k / 8), y = mix(-40, -46, k / 8) + 8 + (k % 2 ? 6 : 0) + Math.sin(k * 1.3) * 2; c.lineTo(x, y); } c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.ellipse(16, -50, 9, 2.2, -0.15, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.ellipse(16, -50, 9, 2.2, -0.15, 0, TAU); c.fill(); }
     // fios: riscos finos que seguem as mechas
     linha(c, 1.4); for (const [a, b, d, e] of [[-6, -50, 4, 4], [12, -50, 22, 6], [30, -46, 38, 4], [-24, -40, -34, 40], [40, -40, 48, -2]]) { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo((a + d) / 2 + 3, (b + e) / 2, d, e); c.stroke(); }
     c.restore();
     linha(c, 2.6); caminho(); c.stroke();
     // luz de borda dourada (o sol está à direita)
+    if (CEL.luz) {
     c.strokeStyle = rgb(COR.aro); c.lineWidth = 3.2; c.beginPath(); c.moveTo(20, -62); c.quadraticCurveTo(50, -56, 57, -20); c.stroke();
-    c.strokeStyle = rgb(COR.aro, 0.8); c.lineWidth = 2.4; c.beginPath(); c.moveTo(51, 6); c.quadraticCurveTo(53, 24, 46, 41); c.stroke();
+    c.strokeStyle = rgb(COR.aro, 0.8); c.lineWidth = 2.4; c.beginPath(); c.moveTo(51, 6); c.quadraticCurveTo(53, 24, 46, 41); c.stroke(); }
     // grampo vermelho (o acento quente)
     c.save(); c.translate(-14, -30); c.rotate(-0.6); c.fillStyle = rgb(COR.vermelho); c.fillRect(-12, -3, 24, 6); linha(c, 1.6); c.strokeRect(-12, -3, 24, 6); c.restore();
   }
   // olho de anime: branco, íris grande com degradê (escuro em cima, reflexo quente embaixo), pupila, dois brilhos, cílio grosso.
   // sz: tamanho; k: compressão na horizontal (o olho de longe, em 3/4, fica mais estreito)
-  function olho(c, x, y, sz, k, pisca) {
+  function olho(c, x, y, sz, k, pisca, etapa = 9) {      // etapa: 1 branco, 2 íris, 3 pupila, 4 sombra da pálpebra, 5 brilhos, 6 cílio
     c.save(); c.translate(x, y); c.scale(sz * k, sz);
     if (pisca) { c.fillStyle = rgb(COR.linha); c.beginPath(); c.moveTo(-9, 1); c.quadraticCurveTo(0, 6, 8, 1); c.lineTo(8, 2.6); c.quadraticCurveTo(0, 7.6, -9, 2.6); c.fill(); c.restore(); return; }
     const contorno = () => { c.beginPath(); c.moveTo(-8, -5); c.quadraticCurveTo(0, -10, 8, -7); c.lineTo(7.5, 5); c.quadraticCurveTo(0, 9.5, -7, 5); c.closePath(); };
     contorno(); c.fillStyle = '#fbf8ff'; c.fill();
     c.save(); contorno(); c.clip();
     const g = c.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, '#141a44'); g.addColorStop(0.45, '#33509e'); g.addColorStop(0.8, '#6f8fd0'); g.addColorStop(1, '#f2b874');
-    c.fillStyle = g; c.beginPath(); c.ellipse(1.5, 0.5, 5.6, 8.2, 0, 0, TAU); c.fill();
-    c.strokeStyle = '#141a44'; c.lineWidth = 0.7; c.stroke();
-    c.fillStyle = '#0c0e24'; c.beginPath(); c.ellipse(1.8, 0, 2.4, 3.8, 0, 0, TAU); c.fill();
-    c.fillStyle = 'rgba(110,100,170,0.45)'; c.beginPath(); c.ellipse(0, -9, 12, 5, 0, 0, TAU); c.fill();      // sombra da pálpebra no branco
+    if (etapa >= 2) { c.fillStyle = g; c.beginPath(); c.ellipse(1.5, 0.5, 5.6, 8.2, 0, 0, TAU); c.fill();
+    c.strokeStyle = '#141a44'; c.lineWidth = 0.7; c.stroke(); }
+    if (etapa >= 3) { c.fillStyle = '#0c0e24'; c.beginPath(); c.ellipse(1.8, 0, 2.4, 3.8, 0, 0, TAU); c.fill(); }
+    if (etapa >= 4) c.fillStyle = 'rgba(110,100,170,0.45)'; else c.fillStyle = 'rgba(0,0,0,0)'; c.beginPath(); c.ellipse(0, -9, 12, 5, 0, 0, TAU); c.fill();      // sombra da pálpebra no branco
     c.restore();
-    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-0.8, -3.2, 2.3, 2.9, -0.3, 0, TAU); c.fill();
-    c.beginPath(); c.arc(4, 4, 1.1, 0, TAU); c.fill();
+    if (etapa >= 5) { c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-0.8, -3.2, 2.3, 2.9, -0.3, 0, TAU); c.fill();
+    c.beginPath(); c.arc(4, 4, 1.1, 0, TAU); c.fill(); }
+    if (etapa < 6) { c.strokeStyle = 'rgba(60,50,80,0.5)'; c.lineWidth = 0.5; contorno(); c.stroke(); c.restore(); return; }
     // cílio de cima grosso, mais grosso no canto de fora (à esquerda), com a pontinha
     c.fillStyle = rgb(COR.linha); c.beginPath(); c.moveTo(-10.5, -2.5); c.quadraticCurveTo(-5, -12.5, 9, -8.2); c.lineTo(8.6, -5.8); c.quadraticCurveTo(-1, -9.6, -7.6, -3.6); c.lineTo(-9, -1); c.closePath(); c.fill();
     c.lineWidth = 0.8; c.strokeStyle = rgb(COR.linha); c.beginPath(); c.moveTo(-5, 6.4); c.quadraticCurveTo(0, 8.4, 5.6, 6); c.stroke();
@@ -462,21 +472,22 @@ const Anime = (() => {
   let GRAO = null, TEX = null;
   function posProc(cv, c, W, H, t) {
     const b = off(W / 8, H / 8), bc = b.getContext('2d'); bc.filter = 'blur(3px) brightness(0.75) contrast(2.2)'; bc.drawImage(cv, 0, 0, b.width, b.height);
-    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.26; c.drawImage(b, 0, 0, W, H); c.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.globalAlpha = LUZ.brilho ? 0.26 : 0; c.drawImage(b, 0, 0, W, H); c.restore();
     // textura de pincel: ruído esticado na horizontal, como pinceladas, por cima de tudo (soft-light)
+    if (LUZ.textura) {
     if (!TEX) { TEX = off(640, 360); const tc = TEX.getContext('2d'), im = tc.createImageData(640, 360);
       for (let y = 0; y < 360; y++) for (let x = 0; x < 640; x++) { const n = fbm(x * 0.012, y * 0.06, 4) * 0.7 + fbm(x * 0.05, y * 0.2, 2) * 0.3, i = (y * 640 + x) * 4, v = clamp(n * 255 * 1.4 - 50, 0, 255);
         im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } tc.putImageData(im, 0, 0); }
-    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.32; c.drawImage(TEX, 0, 0, W, H); c.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.32; c.drawImage(TEX, 0, 0, W, H); c.restore(); }
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
-    const lk = c.createLinearGradient(W, 0, W * 0.6, 0); lk.addColorStop(0, 'rgba(255,170,110,0.22)'); lk.addColorStop(1, 'rgba(255,170,110,0)'); c.globalCompositeOperation = 'screen'; c.fillStyle = lk; c.fillRect(0, 0, W, H);
+    const lk = c.createLinearGradient(W, 0, W * 0.6, 0); lk.addColorStop(0, 'rgba(255,170,110,0.22)'); lk.addColorStop(1, 'rgba(255,170,110,0)'); c.globalCompositeOperation = 'screen'; c.fillStyle = lk; if (LUZ.vazamento) c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'source-over';
     const v = c.createRadialGradient(W * 0.6, H * 0.5, H * 0.4, W * 0.5, H * 0.5, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(14,10,40,0.5)');
-    c.fillStyle = v; c.fillRect(0, 0, W, H);
+    c.fillStyle = v; if (LUZ.vinheta) c.fillRect(0, 0, W, H);
     if (!GRAO) { GRAO = off(256, 256); const gc = GRAO.getContext('2d'), im = gc.createImageData(256, 256); let s = 5;
       for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const n = (s / 2147483647) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } gc.putImageData(im, 0, 0); }
     c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.05; const p = c.createPattern(GRAO, 'repeat');
-    p.setTransform(new DOMMatrix().translate((Math.floor(t * 24) * 37) % 256, (Math.floor(t * 24) * 91) % 256)); c.fillStyle = p; c.fillRect(0, 0, W, H);
+    p.setTransform(new DOMMatrix().translate((Math.floor(t * 24) * 37) % 256, (Math.floor(t * 24) * 91) % 256)); c.fillStyle = p; if (LUZ.grao) c.fillRect(0, 0, W, H);
     c.restore();
   }
 
@@ -489,20 +500,35 @@ const Anime = (() => {
     const M = (q) => q.setTransform(S, 0, 0, S, ox, oy);
     const so = (k) => !o.mostra || o.mostra.includes(k);
     const aceso = o.aceso ?? true;
+    CEL = { sombra: true, luz: true, linha: true, ...(o.cel || {}) }; OLHO = o.olho ?? 9; NUV = o.nuvem ?? 9;
+    const todas = { raios: true, lente: true, brilho: true, vazamento: true, vinheta: true, grao: true, textura: true };
+    LUZ = o.luz === false ? Object.fromEntries(Object.keys(todas).map(k => [k, false])) : { ...todas, ...(o.luz || {}) };   // luz: false tira tudo; ou liga/desliga cada efeito
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = '#0c0a1c'; c.fillRect(0, 0, W, H);
     M(c);
     if (so('ceu')) ceu(c, t);
     if (so('nuvens')) { const [lc, l] = camada(W, H, 'n'); M(l); nuvens(l, lc, t, -cam * 0.1); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lc, 0, 0); M(c); }
-    if (so('ceu')) { raios(c, t); passaros(c, t); }
+    if (so('ceu')) { if (LUZ.raios) raios(c, t); passaros(c, t); }
     if (so('mar')) mar(c, t, -cam * 0.2);
     if (so('trilho')) { postes(c, t, -cam * 0.45); trem(c, t, o.trem); aterro(c, t, -cam * 0.5); }
     if (so('passagem')) { estrada(c, -cam * 0.6); capim(c, t, -300, 470, TRILHO + 34, 60, 140, 5); capim(c, t, 880, 1500, TRILHO + 34, 60, 120, 6); flores(c, t, 900, 1400, TRILHO + 40, 10, 7); sinal(c, t, -cam * 0.6, aceso); }
     if (so('aoi') && o.aoi !== false) aoi(c, 400 - cam * 0.8, 690, 1, t, o);
-    if (so('frente')) { const [lc, l] = camada(W, H, 'f'); M(l); capim(l, t, -260, 260, 760, 210, 90, 9, -1); capim(l, t, 1040, 1520, 760, 230, 90, 10, -1);
+    if (so('frente')) { const [lc, l] = camada(W, H, 'f'); M(l); const fx = -cam * 1.3; capim(l, t, -260 + fx, 260 + fx, 760, 210, 90, 9, -1); capim(l, t, 1040 + fx, 1520 + fx, 760, 230, 90, 10, -1);
       c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${2.2 * S}px)`; c.drawImage(lc, 0, 0); c.filter = 'none'; M(c); }
-    if (so('ceu')) { particulas(c, t); lente(c, t, cam); }
+    if (so('ceu')) { particulas(c, t); if (LUZ.lente) lente(c, t, cam); }
     if (o.pos !== false) posProc(cv, c, W, H, t);
   }
-  return { draw, aoi, olho, COR, SOL };
+  // onde fica um ponto da cabeça (na grade de 100 da cabeça) no mundo, com a Aoi em x 400, pés em y 690 (mesmos números de aoi() e draw())
+  function cabecaMundo(ux, uy, cam = 0) { return [400 - cam * 0.8 + 6 + 0.66 * ux, 690 - 392 + 0.66 * uy]; }
+  // as pontas do cabelo no tempo t: as mesmas contas de cabeca() e cabeloTras(), pra marcar no vídeo
+  function pontasCabelo(t, vento = 1) {
+    const tc = Math.floor(t * 8) / 8, v = (k, f = 1) => Math.sin(tc * 3.1 * f + k);
+    const w = (i, a) => a * v(i * 1.3, 1.4) * vento, wb = (i, a) => a * v(i * 1.7, 1.1) * vento;
+    return { franja: [[54, 6 + w(1, 1)], [38, 6 + w(2, 1.5)], [22, 8 + w(3, 1.5)], [4, 6 + w(4, 1.5)], [-14, 4 + w(5, 2)]],
+      lado: [[-24 + w(6, 3), 58], [-38 + w(7, 3), 50]],
+      tras: [[-92 + wb(1, 8), -22 + wb(2, 4)], [-100 + wb(3, 9), wb(4, 4)], [-98 + wb(5, 8), 22 + wb(6, 5)], [-84 + wb(7, 7), 44 + wb(8, 4)], [-54 + wb(9, 4), 60]] };
+  }
+  // pinta a forma de uma nuvem (todos os círculos) com o fillStyle atual: serve pro slide do truque da borda
+  function nuvemForma(c, i, sx = 0, sy = 0) { for (const [x, y, r] of NUVENS[i].cs) { c.beginPath(); c.arc(x + sx, y + sy, r, 0, TAU); c.fill(); } }
+  return { draw, aoi, olho, nuvemForma, cabecaMundo, pontasCabelo, NUVENS, COR, SOL };
 })();
 if (typeof module !== 'undefined') module.exports = Anime;

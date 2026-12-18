@@ -1,0 +1,123 @@
+Essa cena de anime é código. A garota, as nuvens, o trem, o pôr do sol.
+
+Nenhuma imagem, nenhum desenho feito à mão. Só um arquivo de JavaScript desenhando num canvas.
+
+E o que deixa ela com cara de anime não é mágica. São umas poucas regras de desenho.
+
+Eu vou te mostrar quais são essas regras, como o Claude Code colocou cada uma no código, e os erros do caminho.
+
+Esse vídeo deu trabalho. Se você curtir, deixa o like e se inscreve. Isso ajuda o canal a continuar.
+
+Parte um. A cena.
+
+Eu pedi pro Claude Code um vídeo ensinando a fazer anime. Ele começou pela cena.
+
+Um fim de tarde numa passagem de trem, na beira do mar. E a Aoi, uma garota de cabelo curto, olhando o sol.
+
+A cena é feita de sete camadas, uma na frente da outra.
+
+O céu com o sol. As nuvens. O mar com a ilha. O trilho com os postes e os fios. A passagem, com o sinal e a cancela. A Aoi. E o capim da frente, desfocado.
+
+Quando a câmera anda, cada camada anda numa velocidade. As nuvens, dez por cento. A Aoi, oitenta. O capim da frente, cento e trinta.
+
+E as cores são poucas. Duas dominam: o azul do céu e do mar, e o dourado do sol.
+
+E um acento quente, o vermelho forte. Ele só aparece em quatro lugares: a fita do uniforme, o grampo, a fita do chapéu e as luzes do sinal.
+
+Parte dois. A sombra.
+
+Essa é a regra mais importante. No anime, a sombra não é um degradê. É uma segunda cor, com a borda dura.
+
+Olha a Aoi sem nada. Só a cor de base, sem sombra, sem contorno. Parece um recorte de papel.
+
+Agora a sombra. Uma cor mais escura, recortada dentro de cada peça. O sol está à direita, então a sombra fica do lado esquerdo.
+
+No rosto tem mais uma: a sombra da franja, que cai em zigue-zague em cima da testa.
+
+Depois, a luz de borda. Uma faixa dourada do lado do sol, no cabelo, no rosto, no braço.
+
+E por último, o contorno. Uma linha escura, mais grossa por fora, e mais fina nos detalhes de dentro, como as dobras da roupa.
+
+No código, isso tudo é uma função só, chamada peça. Ela recebe a forma, a cor de base, a sombra e a luz. Pinta nessa ordem, e passa o contorno por cima.
+
+Parte três. O rosto.
+
+O olho é o que mais grita anime. Ele é grande, e é montado em camadas.
+
+Primeiro, o branco. Depois, a íris, num degradê. Azul escuro em cima, azul claro no meio, e um laranja embaixo, que é o reflexo do pôr do sol.
+
+Depois a pupila. Uma sombra da pálpebra em cima do branco. Dois brilhos brancos, um grande e um pequeno.
+
+E o cílio de cima, grosso, mais grosso no canto de fora.
+
+Ela está virada de lado, em três quartos. Então o olho de longe é o mesmo desenho, só que espremido pela metade.
+
+E ela pisca. A cada quatro vírgula três segundos, o olho vira uma linha por um instante.
+
+O cabelo não é desenhado fio por fio. São mechas: formas pontudas que se juntam. Cinco pontas na franja, duas do lado, e cinco atrás, que o vento joga pra esquerda.
+
+Em cima, uma faixa de brilho, com a borda de baixo em zigue-zague. É o brilho clássico do cabelo de anime.
+
+E as mãos são simples. A de trás é só a ponta do braço. A da frente segura o chapéu, com os dedos dobrados por cima da aba.
+
+Parte quatro. As nuvens.
+
+Nuvem gigante de verão é a cara do anime. E aqui cada nuvem é só um monte de círculos.
+
+Primeiro, todos os círculos na cor da sombra, um lilás.
+
+Depois, os mesmos círculos de novo, menores, e empurrados na direção do sol, em rosa.
+
+E mais uma vez, menores ainda, em dourado. Essas duas passadas só pintam onde já tem nuvem.
+
+Pronto. Três tons, com a borda dura, igual à sombra da Aoi.
+
+A borda acesa é um truque. Pega a nuvem inteira, e tira dela a mesma nuvem, empurrada uns pixels pra longe do sol. Sobra só a beirada virada pro sol.
+
+Parte cinco. Em três.
+
+Agora o movimento. No anime, a personagem muitas vezes não muda a cada quadro.
+
+O cinema tem vinte e quatro quadros por segundo. Muita animação desenha a personagem só a cada três quadros. Oito desenhos por segundo. Isso se chama animar em três.
+
+O código faz igual. O tempo da Aoi anda em degraus de um oitavo de segundo. O cabelo, a fita e a saia mudam oito vezes por segundo.
+
+Mas o resto anda liso, a cada quadro. As nuvens, o mar, o capim, o brilho na água.
+
+Olha os dois lado a lado. À esquerda, a Aoi lisa. À direita, em três. O fundo é o mesmo.
+
+Esse contraste, o fundo liso e a personagem em degraus, faz parte da cara de anime.
+
+Parte seis. A luz.
+
+Por último, a luz. Ela vem toda por cima, depois que a cena está pronta.
+
+Raios saindo do sol. E o reflexo da lente: uns hexágonos coloridos, numa linha que passa pelo meio da tela.
+
+Um brilho que espalha as partes claras. Um vazamento de luz quente na borda direita. A borda escurecida, e um grão.
+
+E uma textura de pincel: um ruído esticado na horizontal, que tira a cara de cor chapada.
+
+Olha a diferença. Sem a luz, e com a luz.
+
+Parte sete. Os erros.
+
+Nada disso saiu certo de primeira.
+
+Erro um: o primeiro rosto. O pescoço era um retângulo comprido, a cabeça era pequena, e o cabelo, que era pra ser curto, virou um monte de pontas compridas.
+
+A cabeça foi redesenhada do zero, numa grade própria. E depois foi aumentada.
+
+Erro dois: as nuvens. Cada círculo era iluminado na direção do sol, um por um. A luz cobria quase tudo. E a borda acesa era desenhada em cada círculo, até por dentro. Parecia rabisco.
+
+A correção: uma direção de luz só pra nuvem inteira, e a borda pelo truque da nuvem menos ela mesma.
+
+Erro três: o corpo era uma caixa. Ombros retos, e os braços eram duas varetas.
+
+Virou ombro caído, cintura fina, manga bufante, e um braço de cada lado do corpo.
+
+Então é isso. Sete camadas, a sombra de duas cores, o olho em camadas, as mechas, as nuvens em três tons, e a personagem em três.
+
+Tudo num arquivo só, sem nenhuma imagem.
+
+Se você quer ver a próxima cena, se inscreve. E comenta aqui: que cena você quer ver feita só com código?
